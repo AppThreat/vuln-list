@@ -1,0 +1,149 @@
+{
+  "Title": "Security update for perl-XML-Parser",
+  "Tracking": {
+    "ID": "SUSE-SU-2026:6296-1",
+    "Status": "Final",
+    "Version": "1",
+    "InitialReleaseDate": "2026-12-28T16:39:50Z",
+    "CurrentReleaseDate": "2026-12-28T16:39:50Z",
+    "RevisionHistory": [
+      {
+        "Number": "1",
+        "Date": "2026-12-28T16:39:50Z",
+        "Description": "current"
+      }
+    ]
+  },
+  "Notes": [
+    {
+      "Text": "Security update for perl-XML-Parser",
+      "Title": "Topic",
+      "Type": "Summary"
+    },
+    {
+      "Text": "This update for perl-XML-Parser fixes the following issue:\n\n- CVE-2026-149992: Information disclosure via out-of-bounds read in custom encoding map (bsc#1296007).\n",
+      "Title": "Details",
+      "Type": "General"
+    },
+    {
+      "Text": "The CVRF data is provided by SUSE under the Creative Commons License 4.0 with Attribution (CC-BY-4.0).",
+      "Title": "Terms of Use",
+      "Type": "Legal Disclaimer"
+    },
+    {
+      "Text": "Container suse/kiosk/tigervnc-x11vnc:1-2026-6296,Container suse/kiosk/xorg:latest-2026-6296,SUSE-2026-6296,SUSE-SLE-Module-Basesystem-15-SP7-2026-6296,SUSE-SLE-Product-HPC-15-SP5-ESPOS-2026-6296,SUSE-SLE-Product-HPC-15-SP5-LTSS-2026-6296,SUSE-SLE-Product-SLES-15-SP5-LTSS-2026-6296,SUSE-SLE-Product-SLES-15-SP6-LTSS-2026-6296,SUSE-SLE-Product-SLES_SAP-15-SP5-2026-6296,SUSE-SLE-Product-SLES_SAP-15-SP6-2026-6296",
+      "Title": "Patchnames",
+      "Type": "Details"
+    }
+  ],
+  "ProductTree": {
+    "Relationships": [
+      {
+        "ProductReference": "perl-XML-Parser-2.44-150000.3.6.1",
+        "RelatesToProductReference": "Container suse/kiosk/tigervnc-x11vnc:1",
+        "RelationType": "Default Component Of"
+      },
+      {
+        "ProductReference": "perl-XML-Parser-2.44-150000.3.6.1",
+        "RelatesToProductReference": "Container suse/kiosk/xorg:latest",
+        "RelationType": "Default Component Of"
+      },
+      {
+        "ProductReference": "perl-XML-Parser-2.44-150000.3.6.1",
+        "RelatesToProductReference": "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS",
+        "RelationType": "Default Component Of"
+      },
+      {
+        "ProductReference": "perl-XML-Parser-2.44-150000.3.6.1",
+        "RelatesToProductReference": "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS",
+        "RelationType": "Default Component Of"
+      },
+      {
+        "ProductReference": "perl-XML-Parser-2.44-150000.3.6.1",
+        "RelatesToProductReference": "SUSE Linux Enterprise Module for Basesystem 15 SP7",
+        "RelationType": "Default Component Of"
+      },
+      {
+        "ProductReference": "perl-XML-Parser-2.44-150000.3.6.1",
+        "RelatesToProductReference": "SUSE Linux Enterprise Server 15 SP5-LTSS",
+        "RelationType": "Default Component Of"
+      },
+      {
+        "ProductReference": "perl-XML-Parser-2.44-150000.3.6.1",
+        "RelatesToProductReference": "SUSE Linux Enterprise Server 15 SP6-LTSS",
+        "RelationType": "Default Component Of"
+      },
+      {
+        "ProductReference": "perl-XML-Parser-2.44-150000.3.6.1",
+        "RelatesToProductReference": "SUSE Linux Enterprise Server for SAP Applications 15 SP5",
+        "RelationType": "Default Component Of"
+      },
+      {
+        "ProductReference": "perl-XML-Parser-2.44-150000.3.6.1",
+        "RelatesToProductReference": "SUSE Linux Enterprise Server for SAP Applications 15 SP6",
+        "RelationType": "Default Component Of"
+      }
+    ]
+  },
+  "References": [
+    {
+      "URL": "https://www.suse.com/support/update/announcement/2026/suse-su-20266296-1/",
+      "Description": "Link for SUSE-SU-2026:6296-1"
+    },
+    {
+      "URL": "https://www.suse.com/support/update/announcement/2026/suse-su-20266296-1/",
+      "Description": "E-Mail link for SUSE-SU-2026:6296-1"
+    },
+    {
+      "URL": "https://www.suse.com/support/security/rating/",
+      "Description": "SUSE Security Ratings"
+    },
+    {
+      "URL": "https://bugzilla.suse.com/1296007",
+      "Description": "SUSE Bug 1296007"
+    },
+    {
+      "URL": "https://www.suse.com/security/cve/CVE-2026-149992/",
+      "Description": "SUSE CVE CVE-2026-149992 page"
+    }
+  ],
+  "Vulnerabilities": [
+    {
+      "CVE": "CVE-2026-149992",
+      "Description": "XML::Parser versions before 2.61 for Perl read out of bounds when a document names a crafted encoding map in the current working directory.\n\nXML::Parser is a Perl module for parsing XML documents.\n\nWhen a document's XML declaration names an encoding expat does not support, its map is loaded from a .enc file found through @Encoding_Path. That list ends with the current working directory. convert_to_unicode uses prefix indexes and bytemap offsets from the file without bounds checks.\n\nAn attacker who supplies the document and can write a file into the parser's working directory can crash the process or read heap memory into the parsed character data.",
+      "Threats": [
+        {
+          "Type": "Impact",
+          "Severity": "important"
+        }
+      ],
+      "References": [
+        {
+          "URL": "https://www.suse.com/security/cve/CVE-2026-149992.html",
+          "Description": "CVE-2026-149992"
+        },
+        {
+          "URL": "https://bugzilla.suse.com/1296007",
+          "Description": "SUSE Bug 1296007"
+        }
+      ],
+      "ProductStatuses": [
+        {
+          "Type": "Fixed",
+          "ProductID": [
+            "Container suse/kiosk/tigervnc-x11vnc:1:perl-XML-Parser-2.44-150000.3.6.1",
+            "Container suse/kiosk/xorg:latest:perl-XML-Parser-2.44-150000.3.6.1",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS:perl-XML-Parser-2.44-150000.3.6.1",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:perl-XML-Parser-2.44-150000.3.6.1",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:perl-XML-Parser-2.44-150000.3.6.1",
+            "SUSE Linux Enterprise Server 15 SP5-LTSS:perl-XML-Parser-2.44-150000.3.6.1",
+            "SUSE Linux Enterprise Server 15 SP6-LTSS:perl-XML-Parser-2.44-150000.3.6.1",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:perl-XML-Parser-2.44-150000.3.6.1",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:perl-XML-Parser-2.44-150000.3.6.1"
+          ]
+        }
+      ],
+      "CVSSScoreSets": {}
+    }
+  ]
+}

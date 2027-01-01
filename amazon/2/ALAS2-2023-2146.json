@@ -1,0 +1,280 @@
+{
+  "id": "ALAS2-2023-2146",
+  "title": "Amazon Linux 2 2017.12 - ALAS2-2023-2146: important priority package update for grub2",
+  "issued": {
+    "date": "2023-07-17 17:40:00"
+  },
+  "updated": {
+    "date": "2023-07-19 22:18:00"
+  },
+  "severity": "important",
+  "description": "Package updates are available for Amazon Linux 2 that fix the following vulnerabilities:\nCVE-2022-3775:\n\tWhen rendering certain unicode sequences, grub2's font code doesn't proper validate if the informed glyph's width and height is constrained within bitmap size. As consequence an attacker can craft an input which will lead to a out-of-bounds write into grub2's heap, leading to memory corruption and availability issues. Although complex, arbitrary code execution could not be discarded.\n\nCVE-2022-28736:\n\tThere's a use-after-free vulnerability in grub_cmd_chainloader() function; The chainloader command is used to boot up operating systems that doesn't support multiboot and do not have direct support from GRUB2. When executing chainloader more than once a use-after-free vulnerability is triggered. If an attacker can control the GRUB2's memory allocation pattern sensitive data may be exposed and arbitrary code execution can be achieved.\n\nCVE-2022-28735:\n\tThe GRUB2's shim_lock verifier allows non-kernel files to be loaded on shim-powered secure boot systems. Allowing such files to be loaded may lead to unverified code and modules to be loaded in GRUB2 breaking the secure boot trust-chain.\n\nCVE-2022-28734:\n\tOut-of-bounds write when handling split HTTP headers; When handling split HTTP headers, GRUB2 HTTP code accidentally moves its internal data buffer point by one position. This can lead to a out-of-bound write further when parsing the HTTP request, writing a NULL byte past the buffer. It's conceivable that an attacker controlled set of packets can lead to corruption of the GRUB2's internal memory metadata.\n\nCVE-2022-28733:\n\tInteger underflow in grub_net_recv_ip4_packets; A malicious crafted IP packet can lead to an integer underflow in grub_net_recv_ip4_packets() function on rsm-\u003etotal_len value. Under certain circumstances the total_len value may end up wrapping around to a small integer number which will be used in memory allocation. If the attack succeeds in such way, subsequent operations can write past the end of the buffer.\n\nCVE-2022-2601:\n\tA buffer overflow was found in grub_font_construct_glyph(). A malicious crafted pf2 font can lead to an overflow when calculating the max_glyph_size value, allocating a smaller than needed buffer for the glyph, this further leads to a buffer overflow and a heap based out-of-bounds write. An attacker may use this vulnerability to circumvent the secure boot mechanism.\n\nCVE-2021-3697:\n\tA crafted JPEG image may lead the JPEG reader to underflow its data pointer, allowing user-controlled data to be written in heap. To a successful to be performed the attacker needs to perform some triage over the heap layout and craft an image with a malicious format and payload. This vulnerability can lead to data corruption and eventual code execution or secure boot circumvention. This flaw affects grub2 versions prior grub-2.12.\n\nCVE-2021-3696:\n\tA heap out-of-bounds write may heppen during the handling of Huffman tables in the PNG reader. This may lead to data corruption in the heap space. Confidentiality, Integrity and Availablity impact may be considered Low as it's very complex to an attacker control the encoding and positioning of corrupted Huffman entries to achieve results such as arbitrary code execution and/or secure boot circumvention. This flaw affects grub2 versions prior grub-2.12.\n\nCVE-2021-3695:\n\tA crafted 16-bit grayscale PNG image may lead to a out-of-bounds write in the heap area. An attacker may take advantage of that to cause heap data corruption or eventually arbitrary code execution and circumvent secure boot protections. This issue has a high complexity to be exploited as an attacker needs to perform some triage over the heap layout to achieve signifcant results, also the values written into the memory are repeated three times in a row making difficult to produce valid payloads. This flaw affects grub2 versions prior grub-2.12.\n",
+  "packages": [
+    {
+      "name": "grub2",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "aarch64",
+      "filename": "Packages/grub2-2.06-14.amzn2.aarch64.rpm"
+    },
+    {
+      "name": "grub2",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "x86_64",
+      "filename": "Packages/grub2-2.06-14.amzn2.x86_64.rpm"
+    },
+    {
+      "name": "grub2-common",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "noarch",
+      "filename": "Packages/grub2-common-2.06-14.amzn2.noarch.rpm"
+    },
+    {
+      "name": "grub2-debuginfo",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "aarch64",
+      "filename": "Packages/grub2-debuginfo-2.06-14.amzn2.aarch64.rpm"
+    },
+    {
+      "name": "grub2-debuginfo",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "x86_64",
+      "filename": "Packages/grub2-debuginfo-2.06-14.amzn2.x86_64.rpm"
+    },
+    {
+      "name": "grub2-efi-aa64",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "aarch64",
+      "filename": "Packages/grub2-efi-aa64-2.06-14.amzn2.aarch64.rpm"
+    },
+    {
+      "name": "grub2-efi-aa64-cdboot",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "aarch64",
+      "filename": "Packages/grub2-efi-aa64-cdboot-2.06-14.amzn2.aarch64.rpm"
+    },
+    {
+      "name": "grub2-efi-aa64-ec2",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "aarch64",
+      "filename": "Packages/grub2-efi-aa64-ec2-2.06-14.amzn2.aarch64.rpm"
+    },
+    {
+      "name": "grub2-efi-aa64-modules",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "noarch",
+      "filename": "Packages/grub2-efi-aa64-modules-2.06-14.amzn2.noarch.rpm"
+    },
+    {
+      "name": "grub2-efi-x64",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "x86_64",
+      "filename": "Packages/grub2-efi-x64-2.06-14.amzn2.x86_64.rpm"
+    },
+    {
+      "name": "grub2-efi-x64-cdboot",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "x86_64",
+      "filename": "Packages/grub2-efi-x64-cdboot-2.06-14.amzn2.x86_64.rpm"
+    },
+    {
+      "name": "grub2-efi-x64-ec2",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "x86_64",
+      "filename": "Packages/grub2-efi-x64-ec2-2.06-14.amzn2.x86_64.rpm"
+    },
+    {
+      "name": "grub2-efi-x64-modules",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "noarch",
+      "filename": "Packages/grub2-efi-x64-modules-2.06-14.amzn2.noarch.rpm"
+    },
+    {
+      "name": "grub2-emu",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "aarch64",
+      "filename": "Packages/grub2-emu-2.06-14.amzn2.aarch64.rpm"
+    },
+    {
+      "name": "grub2-emu",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "x86_64",
+      "filename": "Packages/grub2-emu-2.06-14.amzn2.x86_64.rpm"
+    },
+    {
+      "name": "grub2-emu-modules",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "aarch64",
+      "filename": "Packages/grub2-emu-modules-2.06-14.amzn2.aarch64.rpm"
+    },
+    {
+      "name": "grub2-emu-modules",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "x86_64",
+      "filename": "Packages/grub2-emu-modules-2.06-14.amzn2.x86_64.rpm"
+    },
+    {
+      "name": "grub2-pc",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "x86_64",
+      "filename": "Packages/grub2-pc-2.06-14.amzn2.x86_64.rpm"
+    },
+    {
+      "name": "grub2-pc-modules",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "noarch",
+      "filename": "Packages/grub2-pc-modules-2.06-14.amzn2.noarch.rpm"
+    },
+    {
+      "name": "grub2-tools",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "aarch64",
+      "filename": "Packages/grub2-tools-2.06-14.amzn2.aarch64.rpm"
+    },
+    {
+      "name": "grub2-tools",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "x86_64",
+      "filename": "Packages/grub2-tools-2.06-14.amzn2.x86_64.rpm"
+    },
+    {
+      "name": "grub2-tools-efi",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "x86_64",
+      "filename": "Packages/grub2-tools-efi-2.06-14.amzn2.x86_64.rpm"
+    },
+    {
+      "name": "grub2-tools-extra",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "aarch64",
+      "filename": "Packages/grub2-tools-extra-2.06-14.amzn2.aarch64.rpm"
+    },
+    {
+      "name": "grub2-tools-extra",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "x86_64",
+      "filename": "Packages/grub2-tools-extra-2.06-14.amzn2.x86_64.rpm"
+    },
+    {
+      "name": "grub2-tools-minimal",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "aarch64",
+      "filename": "Packages/grub2-tools-minimal-2.06-14.amzn2.aarch64.rpm"
+    },
+    {
+      "name": "grub2-tools-minimal",
+      "epoch": "1",
+      "version": "2.06",
+      "release": "14.amzn2",
+      "arch": "x86_64",
+      "filename": "Packages/grub2-tools-minimal-2.06-14.amzn2.x86_64.rpm"
+    }
+  ],
+  "references": [
+    {
+      "href": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-3695",
+      "id": "CVE-2021-3695",
+      "type": "cve"
+    },
+    {
+      "href": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-3696",
+      "id": "CVE-2021-3696",
+      "type": "cve"
+    },
+    {
+      "href": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-3697",
+      "id": "CVE-2021-3697",
+      "type": "cve"
+    },
+    {
+      "href": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-2601",
+      "id": "CVE-2022-2601",
+      "type": "cve"
+    },
+    {
+      "href": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-28733",
+      "id": "CVE-2022-28733",
+      "type": "cve"
+    },
+    {
+      "href": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-28734",
+      "id": "CVE-2022-28734",
+      "type": "cve"
+    },
+    {
+      "href": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-28735",
+      "id": "CVE-2022-28735",
+      "type": "cve"
+    },
+    {
+      "href": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-28736",
+      "id": "CVE-2022-28736",
+      "type": "cve"
+    },
+    {
+      "href": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-3775",
+      "id": "CVE-2022-3775",
+      "type": "cve"
+    }
+  ],
+  "cveids": [
+    "CVE-2021-3695",
+    "CVE-2021-3696",
+    "CVE-2021-3697",
+    "CVE-2022-2601",
+    "CVE-2022-28733",
+    "CVE-2022-28734",
+    "CVE-2022-28735",
+    "CVE-2022-28736",
+    "CVE-2022-3775"
+  ]
+}
