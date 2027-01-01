@@ -1,0 +1,173 @@
+{
+  "id": "ANSA-2026:0968",
+  "title": "ANSA-2026:0968: kernel  security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-07-17",
+  "updated": "2026-07-17 16:10:27",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2025-71066:\nIn the Linux kernel, the following vulnerability has been resolved:\nnet/sched: ets: Always remove class from active list before deleting in ets_qdisc_change\nzdi-disclosures@trendmicro.com says:\nThe vulnerability is a race condition between `ets_qdisc_dequeue` and\n`ets_qdisc_change`.  It leads to UAF on `struct Qdisc` object.\nAttacker requires the capability to create new user and network namespace\nin order to trigger the bug.\nSee my additional commentary at the end of the analysis.\nAnalysis:\nstatic int ets_qdisc_change(struct Qdisc *sch, struct nlattr *opt,\nstruct netlink_ext_ack *extack)\n{\n...\n// (1) this lock is preventing .change handler (`ets_qdisc_change`)\n//to race with .dequeue handler (`ets_qdisc_dequeue`)\nsch_tree_lock(sch);\nfor (i = nbands; i \u003c oldbands; i++) {\nif (i \u003e= q-\u003enstrict \u0026\u0026 q-\u003eclasses[i].qdisc-\u003eq.qlen)\nlist_del_init(\u0026q-\u003eclasses[i].alist);\nqdisc_purge_queue(q-\u003eclasses[i].qdisc);\n}\nWRITE_ONCE(q-\u003enbands, nbands);\nfor (i = nstrict; i \u003c q-\u003enstrict; i++) {\nif (q-\u003eclasses[i].qdisc-\u003eq.qlen) {\n// (2) the class is added to the q-\u003eactive\nlist_add_tail(\u0026q-\u003eclasses[i].alist, \u0026q-\u003eactive);\nq-\u003eclasses[i].deficit = quanta[i];\n}\n}\nWRITE_ONCE(q-\u003enstrict, nstrict);\nmemcpy(q-\u003eprio2band, priomap, sizeof(priomap));\nfor (i = 0; i \u003c q-\u003enbands; i++)\nWRITE_ONCE(q-\u003eclasses[i].quantum, quanta[i]);\nfor (i = oldbands; i \u003c q-\u003enbands; i++) {\nq-\u003eclasses[i].qdisc = queues[i];\nif (q-\u003eclasses[i].qdisc != \u0026noop_qdisc)\nqdisc_hash_add(q-\u003eclasses[i].qdisc, true);\n}\n// (3) the qdisc is unlocked, now dequeue can be called in parallel\n// to the rest of .change handler\nsch_tree_unlock(sch);\nets_offload_change(sch);\nfor (i = q-\u003enbands; i \u003c oldbands; i++) {\n// (4) we're reducing the refcount for our class's qdisc and\n//  freeing it\nqdisc_put(q-\u003eclasses[i].qdisc);\n// (5) If we call .dequeue between (4) and (5), we will have\n// a strong UAF and we can control RIP\nq-\u003eclasses[i].qdisc = NULL;\nWRITE_ONCE(q-\u003eclasses[i].quantum, 0);\nq-\u003eclasses[i].deficit = 0;\ngnet_stats_basic_sync_init(\u0026q-\u003eclasses[i].bstats);\nmemset(\u0026q-\u003eclasses[i].qstats, 0, sizeof(q-\u003eclasses[i].qstats));\n}\nreturn 0;\n}\nComment:\nThis happens because some of the classes have their qdiscs assigned to\nNULL, but remain in the active list. This commit fixes this issue by always\nremoving the class from the active list before deleting and freeing its\nassociated qdisc\nReproducer Steps\n(trimmed version of what was sent by zdi-disclosures@trendmicro.com)\n```\nDEV=\"${DEV:-lo}\"\nROOT_HANDLE=\"${ROOT_HANDLE:-1:}\"\nBAND2_HANDLE=\"${BAND2_HANDLE:-20:}\"   # child under 1:2\nPING_BYTES=\"${PING_BYTES:-48}\"\nPING_COUNT=\"${PING_COUNT:-200000}\"\nPING_DST=\"${PING_DST:-127.0.0.1}\"\nSLOW_TBF_RATE=\"${SLOW_TBF_RATE:-8bit}\"\nSLOW_TBF_BURST=\"${SLOW_TBF_BURST:-100b}\"\nSLOW_TBF_LAT=\"${SLOW_TBF_LAT:-1s}\"\ncleanup() {\ntc qdisc del dev \"$DEV\" root 2\u003e/dev/null\n}\ntrap cleanup EXIT\nip link set \"$DEV\" up\ntc qdisc del dev \"$DEV\" root 2\u003e/dev/null || true\ntc qdisc add dev \"$DEV\" root handle \"$ROOT_HANDLE\" ets bands 2 strict 2\ntc qdisc add dev \"$DEV\" parent 1:2 handle \"$BAND2_HANDLE\" \\\ntbf rate \"$SLOW_TBF_RATE\" burst \"$SLOW_TBF_BURST\" latency \"$SLOW_TBF_LAT\"\ntc filter add dev \"$DEV\" parent 1: protocol all prio 1 u32 match u32 0 0 flowid 1:2\ntc -s qdisc ls dev $DEV\nping -I \"$DEV\" -f -c \"$PING_COUNT\" -s \"$PING_BYTES\" -W 0.001 \"$PING_DST\" \\\n\u003e/dev/null 2\u003e\u00261 \u0026\ntc qdisc change dev \"$DEV\" root handle \"$ROOT_HANDLE\" ets bands 2 strict 0\ntc qdisc change dev \"$DEV\" root handle \"$ROOT_HANDLE\" ets bands 2 strict 2\ntc -s qdisc ls dev $DEV\ntc qdisc del dev \"$DEV\" parent \n---truncated---\n\nCVE-2025-71089:\nIn the Linux kernel, the following vulnerability has been resolved:\niommu: disable SVA when CONFIG_X86 is set\nPatch series \"Fix stale IOTLB entries for kernel address space\", v7.\nThis proposes a fix for a security vulnerability related to IOMMU Shared\nVirtual Addressing (SVA).  In an SVA context, an IOMMU can cache kernel\npage table entries.  When a kernel page table page is freed and\nreallocated for another purpose, the IOMMU might still hold stale,\nincorrect entries.  This can be exploited to cause a use-after-free or\nwrite-after-free condition, potentially leading to privilege escalation or\ndata corruption.\nThis solution introduces a deferred freeing mechanism for kernel page\ntable pages, which provides a safe window to notify the IOMMU to\ninvalidate its caches before the page is reused.\nThis patch (of 8):\nIn the IOMMU Shared Virtual Addressing (SVA) context, the IOMMU hardware\nshares and walks the CPU's page tables.  The x86 architecture maps the\nkernel's virtual address space into the upper portion of every process's\npage table.  Consequently, in an SVA context, the IOMMU hardware can walk\nand cache kernel page table entries.\nThe Linux kernel currently lacks a notification mechanism for kernel page\ntable changes, specifically when page table pages are freed and reused. \nThe IOMMU driver is only notified of changes to user virtual address\nmappings.  This can cause the IOMMU's internal caches to retain stale\nentries for kernel VA.\nUse-After-Free (UAF) and Write-After-Free (WAF) conditions arise when\nkernel page table pages are freed and later reallocated.  The IOMMU could\nmisinterpret the new data as valid page table entries.  The IOMMU might\nthen walk into attacker-controlled memory, leading to arbitrary physical\nmemory DMA access or privilege escalation.  This is also a\nWrite-After-Free issue, as the IOMMU will potentially continue to write\nAccessed and Dirty bits to the freed memory while attempting to walk the\nstale page tables.\nCurrently, SVA contexts are unprivileged and cannot access kernel\nmappings.  However, the IOMMU will still walk kernel-only page tables all\nthe way down to the leaf entries, where it realizes the mapping is for the\nkernel and errors out.  This means the IOMMU still caches these\nintermediate page table entries, making the described vulnerability a real\nconcern.\nDisable SVA on x86 architecture until the IOMMU can receive notification\nto flush the paging cache before freeing the CPU kernel page table pages.\n\nCVE-2026-31411:\nIn the Linux kernel, the following vulnerability has been resolved:\nnet: atm: fix crash due to unvalidated vcc pointer in sigd_send()\nReproducer available at [1].\nThe ATM send path (sendmsg -\u003e vcc_sendmsg -\u003e sigd_send) reads the vcc\npointer from msg-\u003evcc and uses it directly without any validation. This\npointer comes from userspace via sendmsg() and can be arbitrarily forged:\nint fd = socket(AF_ATMSVC, SOCK_DGRAM, 0);\nioctl(fd, ATMSIGD_CTRL);  // become ATM signaling daemon\nstruct msghdr msg = { .msg_iov = \u0026iov, ... };\n*(unsigned long *)(buf + 4) = 0xdeadbeef;  // fake vcc pointer\nsendmsg(fd, \u0026msg, 0);  // kernel dereferences 0xdeadbeef\nIn normal operation, the kernel sends the vcc pointer to the signaling\ndaemon via sigd_enq() when processing operations like connect(), bind(),\nor listen(). The daemon is expected to return the same pointer when\nresponding. However, a malicious daemon can send arbitrary pointer values.\nFix this by introducing find_get_vcc() which validates the pointer by\nsearching through vcc_hash (similar to how sigd_close() iterates over\nall VCCs), and acquires a reference via sock_hold() if found.\nSince struct atm_vcc embeds struct sock as its first member, they share\nthe same lifetime. Therefore using sock_hold/sock_put is sufficient to\nkeep the vcc alive while it is being used.\nNote that there may be a race with sigd_close() which could mark the vcc\nwith various flags (e.g., ATM_VF_RELEASED) after find_get_vcc() returns.\nHowever, sock_hold() guarantees the memory remains valid, so this race\nonly affects the logical state, not memory safety.\n[1]: https://gist.github.com/mrpre/1ba5949c45529c511152e2f4c755b0f3\n\nCVE-2026-43499:\nIn the Linux kernel, the following vulnerability has been resolved:\nrtmutex: Use waiter::task instead of current in remove_waiter()\nremove_waiter() is used by the slowlock paths, but it is also used for\nproxy-lock rollback in rt_mutex_start_proxy_lock() when invoked from\nfutex_requeue().\nIn the latter case waiter::task is not current, but remove_waiter()\noperates on current for the dequeue operation. That results in several\nproblems:\n1) the rbtree dequeue happens without waiter::task::pi_lock being held\n2) the waiter task's pi_blocked_on state is not cleared, which leaves a\ndangling pointer primed for UAF around.\n3) rt_mutex_adjust_prio_chain() operates on the wrong top priority waiter\ntask\nUse waiter::task instead of current in all related operations in\nremove_waiter() to cure those problems.\n[ tglx: Fixup rt_mutex_adjust_prio_chain(), add a comment and amend the\nchangelog ]\n\nCVE-2026-46086:\nIn the Linux kernel, the following vulnerability has been resolved:\nnet: bridge: use a stable FDB dst snapshot in RCU readers\nLocal FDB entries can be rewritten in place by `fdb_delete_local()`, which\nupdates `f-\u003edst` to another port or to `NULL` while keeping the entry\nalive. Several bridge RCU readers inspect `f-\u003edst`, including\n`br_fdb_fillbuf()` through the `brforward_read()` sysfs path.\nThese readers currently load `f-\u003edst` multiple times and can therefore\nobserve inconsistent values across the check and later dereference.\nIn `br_fdb_fillbuf()`, this means a concurrent local-FDB update can change\n`f-\u003edst` after the NULL check and before the `port_no` dereference,\nleading to a NULL-ptr-deref.\nFix this by taking a single `READ_ONCE()` snapshot of `f-\u003edst` in each\naffected RCU reader and using that snapshot for the rest of the access\nsequence. Also publish the in-place `f-\u003edst` updates in `fdb_delete_local()`\nwith `WRITE_ONCE()` so the readers and writer use matching access patterns.\n\nCVE-2026-46113:\nIn the Linux kernel, the following vulnerability has been resolved:\nKVM: x86: Fix shadow paging use-after-free due to unexpected GFN\nThe shadow MMU computes GFNs for direct shadow pages using sp-\u003egfn plus\nthe SPTE index. This assumption breaks for shadow paging if the guest\npage tables are modified between VM entries (similar to commit\naad885e77496, \"KVM: x86/mmu: Drop/zap existing present SPTE even\nwhen creating an MMIO SPTE\", 2026-03-27).  The flow is as follows:\n- a PDE is installed for a 2MB mapping, and a page in that area is\naccessed.  KVM creates a kvm_mmu_page consisting of 512 4KB pages;\nthe kvm_mmu_page is marked by FNAME(fetch) as direct-mapped because\nthe guest's mapping is a huge page (and thus contiguous).\n- the PDE mapping is changed from outside the guest.\n- the guest accesses another page in the same 2MB area.  KVM installs\na new leaf SPTE and rmap entry; the SPTE uses the \"correct\" GFN\n(i.e. based on the new mapping, as changed in the previous step) but\nthat GFN is outside of the [sp-\u003egfn, sp-\u003egfn + 511] range; therefore\nthe rmap entry cannot be found and removed when the kvm_mmu_page\nis zapped.\n- the memslot that covers the first 2MB mapping is deleted, and the\nkvm_mmu_page for the now-invalid GPA is zapped.  However, rmap_remove()\nonly looks at the [sp-\u003egfn, sp-\u003egfn + 511] range established in step 1,\nand fails to find the rmap entry that was recorded by step 3.\n- any operation that causes an rmap walk for the same page accessed\nby step 3 then walks a stale rmap and dereferences a freed kvm_mmu_page.\nThis includes dirty logging or MMU notifier invalidations (e.g., from\nMADV_DONTNEED).\nThe underlying issue is that KVM's walking of shadow PTEs assumes that\nif a SPTE is present when KVM wants to install a non-leaf SPTE, then the\nexisting kvm_mmu_page must be for the correct gfn.  Because the only way\nfor the gfn to be wrong is if KVM messed up and failed to zap a SPTE...\nwhich shouldn't happen, but *actually* only happens in response to a\nguest write.\nThat bug dates back literally forever, as even the first version of KVM\nassumes that the GFN matches and walks into the \"wrong\" shadow page.\nHowever, that was only an imprecision until 2032a93d66fa (\"KVM: MMU:\nDon't allocate gfns page for direct mmu pages\") came along.\nFix it by checking for a target gfn mismatch and zapping the existing\nSPTE.  That way the old SP and rmap entries are gone, KVM installs\nthe rmap in the right location, and everyone is happy.\n\nCVE-2026-46116:\nIn the Linux kernel, the following vulnerability has been resolved:\nxfrm: defensively unhash xfrm_state lists in __xfrm_state_delete\nKASAN reproduces a slab-use-after-free in __xfrm_state_delete()'s\nhlist_del_rcu calls under syzkaller load on linux-6.12.y stable\n(reproduced on 6.12.47, also reachable via the same code path on\ntorvalds/master and on the ipsec tree). Nine unique signatures cluster\nin the xfrm_state lifecycle, the load-bearing one being:\nBUG: KASAN: slab-use-after-free in __hlist_del include/linux/list.h:990 [inline]\nBUG: KASAN: slab-use-after-free in hlist_del_rcu include/linux/rculist.h:516 [inline]\nBUG: KASAN: slab-use-after-free in __xfrm_state_delete net/xfrm/xfrm_state.c\nWrite of size 8 at addr ffff8881198bcb70 by task kworker/u8:9/435\nWorkqueue: netns cleanup_net\nCall Trace:\n__hlist_del / hlist_del_rcu\n__xfrm_state_delete\nxfrm_state_delete\nxfrm_state_flush\nxfrm_state_fini\nops_exit_list\ncleanup_net\nThe other observed signatures hit the same slab object from\n__xfrm_state_lookup, xfrm_alloc_spi, __xfrm_state_insert and an OOB\nwrite variant of __xfrm_state_delete, all on the byseq/byspi\nhash chains.\n__xfrm_state_delete() guards its byseq and byspi unhashes with\nvalue-based predicates:\nif (x-\u003ekm.seq)\nhlist_del_rcu(\u0026x-\u003ebyseq);\nif (x-\u003eid.spi)\nhlist_del_rcu(\u0026x-\u003ebyspi);\nwhile everywhere else in the file (e.g. state_cache, state_cache_input)\nthe safer hlist_unhashed() check is used. xfrm_alloc_spi() sets\nx-\u003eid.spi = newspi inside xfrm_state_lock and then immediately inserts\ninto byspi, but a path that observes x-\u003eid.spi != 0 outside of\nxfrm_state_lock can still skip-or-hit the byspi unhash inconsistently\nwith whether x is actually on the list. The same holds for x-\u003ekm.seq\nversus byseq, and the bydst/bysrc unhashes have no predicate at all,\nso a second __xfrm_state_delete() on the same object writes through\nLIST_POISON pprev.\nThe defensive change here:\n- Use hlist_del_init_rcu() instead of hlist_del_rcu() on bydst,\nbysrc, byseq and byspi so a second deletion is a no-op rather\nthan a write through LIST_POISON pprev. The byseq/byspi nodes\nare already initialised in xfrm_state_alloc().\n- Test hlist_unhashed() rather than the value predicate for\nbyseq/byspi, so the unhash decision tracks list state rather than\nmutable scalar fields.\nEmpirical verification: applied this patch on top of v6.12.47, rebuilt,\nand re-ran the same syzkaller harness for 1h16m on a previously-crashy\nconfiguration that produced ~100 hits each of slab-use-after-free\nRead in xfrm_alloc_spi / Read in __xfrm_state_lookup / Write in\n__xfrm_state_delete. After the patch, 7.1M execs across 32 VMs at\n~1550 exec/sec produced zero xfrm_state UAF/OOB hits. /proc/slabinfo\nconfirms the xfrm_state slab is actively allocated and freed during\nthe run (~143 KiB resident), so the fuzzer is still exercising those\ncode paths -- they just no longer crash.\nReproduction:\n- Linux 6.12.47 x86_64 + KASAN_GENERIC + KASAN_INLINE + KCOV\n- syzkaller @ 746545b8b1e4c3a128db8652b340d3df90ce61db\n- 32 QEMU/KVM VMs x 2 vCPU on AWS c5.metal bare metal\n- 9 unique signatures collected in ~9h, all within xfrm_state\nlifecycle\n\nCVE-2026-53166:\nIn the Linux kernel, the following vulnerability has been resolved:\nfutex/requeue: Prevent NULL pointer dereference in remove_waiter() on self-deadlock\nWhen FUTEX_CMP_REQUEUE_PI requeues a non-top waiter that already owns the\ntarget PI futex, task_blocks_on_rt_mutex() returns -EDEADLK before setting\nwaiter-\u003etask.\nThe subsequent remove_waiter() in rt_mutex_start_proxy_lock() dereferences\nthe NULL waiter-\u003etask, causing a kernel crash.\nAdd a self-deadlock check for non-top waiters before calling\nrt_mutex_start_proxy_lock(), analogous to the top-waiter check in\nfutex_lock_pi_atomic().\n\nCVE-2026-53266:\nIn the Linux kernel, the following vulnerability has been resolved:\nnetfilter: bridge: make ebt_snat ARP rewrite writable\nThe ebtables SNAT target keeps the Ethernet source address rewrite\nbehind skb_ensure_writable(skb, 0).  This is intentional: at the bridge\nebtables hooks the Ethernet header is addressed through\nskb_mac_header()/eth_hdr(), while skb-\u003edata points at the Ethernet\npayload.  Asking skb_ensure_writable() for ETH_HLEN bytes would check\nthe payload, not the Ethernet header, and would reintroduce the small\npacket regression fixed by commit 63137bc5882a.\nHowever, the optional ARP sender hardware address rewrite is different.\nIt writes through skb_store_bits() at an offset relative to skb-\u003edata:\nskb_store_bits(skb, sizeof(struct arphdr), info-\u003emac, ETH_ALEN)\nskb_header_pointer() only safely reads the ARP header; it does not make\nthe later sender hardware address range writable.  If that range is\nstill held in a nonlinear skb fragment backed by a splice-imported file\npage, skb_store_bits() maps the frag page and copies the new MAC address\ndirectly into it.\nEnsure the ARP SHA range is writable before reading the ARP header and\nbefore calling skb_store_bits().\n\nCVE-2026-53359:\nIn the Linux kernel, the following vulnerability has been resolved:\nKVM: x86: Fix shadow paging use-after-free due to unexpected role\nCommit 0cb2af2ea66ad (\"KVM: x86: Fix shadow paging use-after-free due\nto unexpected GFN\") fixed a shadow paging mismatch between stored and\ncomputed GFNs; the bug could be triggered by changing a PDE mapping from\noutside the guest, and then deleting a memslot.  The rmap_remove()\ncall would miss entries created after the PDE change because the GFN\nof the leaf SPTE does not match the GFN of the struct kvm_mmu_page.\nA similar hole however remains if the modified PDE points to a non-leaf\npage.  In this case the gfn can be made to match, but the role does not\nmatch: the original large 2MB page creates a kvm_mmu_page with direct=1,\nwhile the new 4KB needs a kvm_mmu_page with direct=0.  However,\nkvm_mmu_get_child_sp() does not compare the role, and therefore reuses\nthe page.\nThe next step is installing a leaf (4KB) SPTE on the new path which\nrecords an rmap entry under the gfn resolved by the walk.  But when\nthat child is zapped its parent kvm_mmu_page has direct=1 and\nkvm_mmu_page_get_gfn() computes the gfn for the 4KB page as\nsp-\u003egfn + index instead of using sp-\u003eshadowed_translation[] (or sp-\u003egfns[]\nin older kernels).  It therefore fails to remove the recorded entry.\nWhen the memslot is dropped the shadow page is freed but the rmap\nentry survives, as in the scenario that was already fixed.  Code that\nlater walks that gfn (dirty logging, MMU notifier invalidation, and\nso on) dereferences an sptep that lies in the freed page, causing the\nuse-after-free.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2025-71066",
+      "cvss3": "6.2/CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:H"
+    },
+    {
+      "id": "CVE-2025-71089",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-31411",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-43499",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-46086",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-46113",
+      "cvss3": "5.8/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-46116",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-53166",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-53266",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-53359",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-abi-stablelists",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-cross-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-doc",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.144.1.0.1.an8"
+    }
+  ]
+}

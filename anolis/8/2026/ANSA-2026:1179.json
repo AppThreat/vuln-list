@@ -1,0 +1,65 @@
+{
+  "id": "ANSA-2026:1179",
+  "title": "ANSA-2026:1179: freerdp security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-08-18",
+  "updated": "2026-08-18 17:15:32",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-64624:\nFreeRDP before 3.28.0 treats lines beginning with forward slash in RDP files as raw command-line options, exposing the entire CLI parser surface to untrusted files. Attackers can craft malicious RDP files with /rdp2tcp, /cert:ignore, or /drive options to execute arbitrary commands, bypass certificate validation, or expose local filesystems without user interaction.\n\nCVE-2026-67289:\nFreeRDP before 3.29.0 (affected versions \u003c= 3.28.0) does not validate CRLF and control characters in the server-controlled RDP redirection TargetNetAddress field. This value is copied into the client's ServerHostname and, when the client connects through an HTTP proxy, is written directly into the proxy CONNECT request line and Host header by http_proxy_connect() without filtering. A malicious or compromised RDP server can send a crafted redirection PDU containing embedded control characters to inject arbitrary headers/requests into the HTTP proxy CONNECT request.\n\nCVE-2026-67299:\nFreeRDP before 3.29.0 contains a client-side heap use-after-free in the async update message proxy for WINDOW_ICON_ORDER when AsyncUpdate is enabled (e.g. xfreerdp /async-update). In update_message_WindowIcon() a shallow CopyMemory() overwrites a freshly allocated lParam-\u003eiconInfo with the parser-owned windowIcon-\u003eiconInfo pointer. After the parser callback returns, update_recv_window_info_order() frees window_icon.iconInfo, but the queued async message still retains and later dispatches that stale pointer. A malicious or compromised RDP server sending a crafted RAIL Window Alternate Secondary Order with WINDOW_ORDER_ICON can trigger use-after-free, leading to memory corruption and client crash.\n\nCVE-2026-68580:\nFreeRDP before 3.29.0 contains integer overflow vulnerabilities in the audio input redirection channel (audin) across ALSA, sndio, WinMM, and OpenSL ES backends that fail to validate the FramesPerPacket parameter from RDP servers. Attackers can supply a malicious FramesPerPacket value causing allocation size wraparound, resulting in heap-based buffer overflow on ALSA or denial of service on all platforms.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-64624",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:L"
+    },
+    {
+      "id": "CVE-2026-67289",
+      "cvss3": "5.0/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2026-67299",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-68580",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "freerdp",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "11.0.1.an8"
+    },
+    {
+      "name": "freerdp-devel",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "11.0.1.an8"
+    },
+    {
+      "name": "freerdp-doc",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "11.0.1.an8"
+    },
+    {
+      "name": "freerdp-libs",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "11.0.1.an8"
+    },
+    {
+      "name": "libwinpr",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "11.0.1.an8"
+    },
+    {
+      "name": "libwinpr-devel",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "11.0.1.an8"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ANSA-2025:0386",
+  "title": "ANSA-2025:0386: perl-File-Find-Rule  security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2025-06-26",
+  "updated": "2025-06-26 10:39:46",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2011-10007:\nFile::Find::Rule through 0.34 for Perl is vulnerable to Arbitrary Code Execution when `grep()` encounters a crafted filename.\nA file handle is opened with the 2 argument form of `open()` allowing an attacker controlled filename to provide the MODE parameter to `open()`, turning the filename into a command to be executed.\nExample:\n$ mkdir /tmp/poc; echo \u003e \"/tmp/poc/|id\"\n$ perl -MFile::Find::Rule \\\n    -E 'File::Find::Rule-\u003egrep(\"foo\")-\u003ein(\"/tmp/poc\")'\nuid=1000(user) gid=1000(user) groups=1000(user),100(users)\n  ",
+  "cves": [
+    {
+      "id": "CVE-2011-10007",
+      "cvss3": "7.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-File-Find-Rule",
+      "epoch": "0",
+      "version": "0.34",
+      "release": "9.an8"
+    }
+  ]
+}

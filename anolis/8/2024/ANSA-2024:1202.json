@@ -1,0 +1,169 @@
+{
+  "id": "ANSA-2024:1202",
+  "title": "ANSA-2024:1202: kernel security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2024-12-16",
+  "updated": "2024-12-16 15:26:54",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2024-46695:\nIn the Linux kernel, the following vulnerability has been resolved:\nselinux,smack: don't bypass permissions check in inode_setsecctx hook\nMarek Gresko reports that the root user on an NFS client is able to\nchange the security labels on files on an NFS filesystem that is\nexported with root squashing enabled.\nThe end of the kerneldoc comment for __vfs_setxattr_noperm() states:\n*  This function requires the caller to lock the inode's i_mutex before it\n*  is executed. It also assumes that the caller will make the appropriate\n*  permission checks.\nnfsd_setattr() does do permissions checking via fh_verify() and\nnfsd_permission(), but those don't do all the same permissions checks\nthat are done by security_inode_setxattr() and its related LSM hooks do.\nSince nfsd_setattr() is the only consumer of security_inode_setsecctx(),\nsimplest solution appears to be to replace the call to\n__vfs_setxattr_noperm() with a call to __vfs_setxattr_locked().  This\nfixes the above issue and has the added benefit of causing nfsd to\nrecall conflicting delegations on a file when a client tries to change\nits security label.\n\nCVE-2024-49949:\nIn the Linux kernel, the following vulnerability has been resolved:\nnet: avoid potential underflow in qdisc_pkt_len_init() with UFO\nAfter commit 7c6d2ecbda83 (\"net: be more gentle about silly gso\nrequests coming from user\") virtio_net_hdr_to_skb() had sanity check\nto detect malicious attempts from user space to cook a bad GSO packet.\nThen commit cf9acc90c80ec (\"net: virtio_net_hdr_to_skb: count\ntransport header in UFO\") while fixing one issue, allowed user space\nto cook a GSO packet with the following characteristic :\nIPv4 SKB_GSO_UDP, gso_size=3, skb-\u003elen = 28.\nWhen this packet arrives in qdisc_pkt_len_init(), we end up\nwith hdr_len = 28 (IPv4 header + UDP header), matching skb-\u003elen\nThen the following sets gso_segs to 0 :\ngso_segs = DIV_ROUND_UP(skb-\u003elen - hdr_len,\nshinfo-\u003egso_size);\nThen later we set qdisc_skb_cb(skb)-\u003epkt_len to back to zero :/\nqdisc_skb_cb(skb)-\u003epkt_len += (gso_segs - 1) * hdr_len;\nThis leads to the following crash in fq_codel [1]\nqdisc_pkt_len_init() is best effort, we only want an estimation\nof the bytes sent on the wire, not crashing the kernel.\nThis patch is fixing this particular issue, a following one\nadds more sanity checks for another potential bug.\n[1]\n[   70.724101] BUG: kernel NULL pointer dereference, address: 0000000000000000\n[   70.724561] #PF: supervisor read access in kernel mode\n[   70.724561] #PF: error_code(0x0000) - not-present page\n[   70.724561] PGD 10ac61067 P4D 10ac61067 PUD 107ee2067 PMD 0\n[   70.724561] Oops: Oops: 0000 [#1] SMP NOPTI\n[   70.724561] CPU: 11 UID: 0 PID: 2163 Comm: b358537762 Not tainted 6.11.0-virtme #991\n[   70.724561] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014\n[   70.724561] RIP: 0010:fq_codel_enqueue (net/sched/sch_fq_codel.c:120 net/sched/sch_fq_codel.c:168 net/sched/sch_fq_codel.c:230) sch_fq_codel\n[ 70.724561] Code: 24 08 49 c1 e1 06 44 89 7c 24 18 45 31 ed 45 31 c0 31 ff 89 44 24 14 4c 03 8b 90 01 00 00 eb 04 39 ca 73 37 4d 8b 39 83 c7 01 \u003c49\u003e 8b 17 49 89 11 41 8b 57 28 45 8b 5f 34 49 c7 07 00 00 00 00 49\nAll code\n========\n0:24 08                and    $0x8,%al\n2:49 c1 e1 06          shl    $0x6,%r9\n6:44 89 7c 24 18       mov    %r15d,0x18(%rsp)\nb:45 31 ed             xor    %r13d,%r13d\ne:45 31 c0             xor    %r8d,%r8d\n11:31 ff                xor    %edi,%edi\n13:89 44 24 14          mov    %eax,0x14(%rsp)\n17:4c 03 8b 90 01 00 00 add    0x190(%rbx),%r9\n1e:eb 04                jmp    0x24\n20:39 ca                cmp    %ecx,%edx\n22:73 37                jae    0x5b\n24:4d 8b 39             mov    (%r9),%r15\n27:83 c7 01             add    $0x1,%edi\n2a:*49 8b 17             mov    (%r15),%rdx\u003c-- trapping instruction\n2d:49 89 11             mov    %rdx,(%r9)\n30:41 8b 57 28          mov    0x28(%r15),%edx\n34:45 8b 5f 34          mov    0x34(%r15),%r11d\n38:49 c7 07 00 00 00 00 movq   $0x0,(%r15)\n3f:49                   rex.WB\nCode starting with the faulting instruction\n===========================================\n0:49 8b 17             mov    (%r15),%rdx\n3:49 89 11             mov    %rdx,(%r9)\n6:41 8b 57 28          mov    0x28(%r15),%edx\na:45 8b 5f 34          mov    0x34(%r15),%r11d\ne:49 c7 07 00 00 00 00 movq   $0x0,(%r15)\n15:49                   rex.WB\n[   70.724561] RSP: 0018:ffff95ae85e6fb90 EFLAGS: 00000202\n[   70.724561] RAX: 0000000002000000 RBX: ffff95ae841de000 RCX: 0000000000000000\n[   70.724561] RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000001\n[   70.724561] RBP: ffff95ae85e6fbf8 R08: 0000000000000000 R09: ffff95b710a30000\n[   70.724561] R10: 0000000000000000 R11: bdf289445ce31881 R12: ffff95ae85e6fc58\n[   70.724561] R13: 0000000000000000 R14: 0000000000000040 R15: 0000000000000000\n[   70.724561] FS:  000000002c5c1380(0000) GS:ffff95bd7fcc0000(0000) knlGS:0000000000000000\n[   70.724561] CS:  0010 DS: 0000 ES: 0000 C\n---truncated---\n\nCVE-2024-50082:\nIn the Linux kernel, the following vulnerability has been resolved:\nblk-rq-qos: fix crash on rq_qos_wait vs. rq_qos_wake_function race\nWe're seeing crashes from rq_qos_wake_function that look like this:\nBUG: unable to handle page fault for address: ffffafe180a40084\n#PF: supervisor write access in kernel mode\n#PF: error_code(0x0002) - not-present page\nPGD 100000067 P4D 100000067 PUD 10027c067 PMD 10115d067 PTE 0\nOops: Oops: 0002 [#1] PREEMPT SMP PTI\nCPU: 17 UID: 0 PID: 0 Comm: swapper/17 Not tainted 6.12.0-rc3-00013-geca631b8fe80 #11\nHardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.16.0-0-gd239552ce722-prebuilt.qemu.org 04/01/2014\nRIP: 0010:_raw_spin_lock_irqsave+0x1d/0x40\nCode: 90 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f 1e fa 0f 1f 44 00 00 41 54 9c 41 5c fa 65 ff 05 62 97 30 4c 31 c0 ba 01 00 00 00 \u003cf0\u003e 0f b1 17 75 0a 4c 89 e0 41 5c c3 cc cc cc cc 89 c6 e8 2c 0b 00\nRSP: 0018:ffffafe180580ca0 EFLAGS: 00010046\nRAX: 0000000000000000 RBX: ffffafe180a3f7a8 RCX: 0000000000000011\nRDX: 0000000000000001 RSI: 0000000000000003 RDI: ffffafe180a40084\nRBP: 0000000000000000 R08: 00000000001e7240 R09: 0000000000000011\nR10: 0000000000000028 R11: 0000000000000888 R12: 0000000000000002\nR13: ffffafe180a40084 R14: 0000000000000000 R15: 0000000000000003\nFS:  0000000000000000(0000) GS:ffff9aaf1f280000(0000) knlGS:0000000000000000\nCS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033\nCR2: ffffafe180a40084 CR3: 000000010e428002 CR4: 0000000000770ef0\nDR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000\nDR3: 0000000000000000 DR6: 00000000fffe0ff0 DR7: 0000000000000400\nPKRU: 55555554\nCall Trace:\n\u003cIRQ\u003e\ntry_to_wake_up+0x5a/0x6a0\nrq_qos_wake_function+0x71/0x80\n__wake_up_common+0x75/0xa0\n__wake_up+0x36/0x60\nscale_up.part.0+0x50/0x110\nwb_timer_fn+0x227/0x450\n...\nSo rq_qos_wake_function() calls wake_up_process(data-\u003etask), which calls\ntry_to_wake_up(), which faults in raw_spin_lock_irqsave(\u0026p-\u003epi_lock).\np comes from data-\u003etask, and data comes from the waitqueue entry, which\nis stored on the waiter's stack in rq_qos_wait(). Analyzing the core\ndump with drgn, I found that the waiter had already woken up and moved\non to a completely unrelated code path, clobbering what was previously\ndata-\u003etask. Meanwhile, the waker was passing the clobbered garbage in\ndata-\u003etask to wake_up_process(), leading to the crash.\nWhat's happening is that in between rq_qos_wake_function() deleting the\nwaitqueue entry and calling wake_up_process(), rq_qos_wait() is finding\nthat it already got a token and returning. The race looks like this:\nrq_qos_wait()                           rq_qos_wake_function()\n==============================================================\nprepare_to_wait_exclusive()\ndata-\u003egot_token = true;\nlist_del_init(\u0026curr-\u003eentry);\nif (data.got_token)\nbreak;\nfinish_wait(\u0026rqw-\u003ewait, \u0026data.wq);\n^- returns immediately because\nlist_empty_careful(\u0026wq_entry-\u003eentry)\nis true\n... return, go do something else ...\nwake_up_process(data-\u003etask)\n(NO LONGER VALID!)-^\nNormally, finish_wait() is supposed to synchronize against the waker.\nBut, as noted above, it is returning immediately because the waitqueue\nentry has already been removed from the waitqueue.\nThe bug is that rq_qos_wake_function() is accessing the waitqueue entry\nAFTER deleting it. Note that autoremove_wake_function() wakes the waiter\nand THEN deletes the waitqueue entry, which is the proper order.\nFix it by swapping the order. We also need to use\nlist_del_init_careful() to match the list_empty_careful() in\nfinish_wait().\n\nCVE-2024-50099:\nIn the Linux kernel, the following vulnerability has been resolved:\narm64: probes: Remove broken LDR (literal) uprobe support\nThe simulate_ldr_literal() and simulate_ldrsw_literal() functions are\nunsafe to use for uprobes. Both functions were originally written for\nuse with kprobes, and access memory with plain C accesses. When uprobes\nwas added, these were reused unmodified even though they cannot safely\naccess user memory.\nThere are three key problems:\n1) The plain C accesses do not have corresponding extable entries, and\nthus if they encounter a fault the kernel will treat these as\nunintentional accesses to user memory, resulting in a BUG() which\nwill kill the kernel thread, and likely lead to further issues (e.g.\nlockup or panic()).\n2) The plain C accesses are subject to HW PAN and SW PAN, and so when\neither is in use, any attempt to simulate an access to user memory\nwill fault. Thus neither simulate_ldr_literal() nor\nsimulate_ldrsw_literal() can do anything useful when simulating a\nuser instruction on any system with HW PAN or SW PAN.\n3) The plain C accesses are privileged, as they run in kernel context,\nand in practice can access a small range of kernel virtual addresses.\nThe instructions they simulate have a range of +/-1MiB, and since the\nsimulated instructions must itself be a user instructions in the\nTTBR0 address range, these can address the final 1MiB of the TTBR1\nacddress range by wrapping downwards from an address in the first\n1MiB of the TTBR0 address range.\nIn contemporary kernels the last 8MiB of TTBR1 address range is\nreserved, and accesses to this will always fault, meaning this is no\nworse than (1).\nHistorically, it was theoretically possible for the linear map or\nvmemmap to spill into the final 8MiB of the TTBR1 address range, but\nin practice this is extremely unlikely to occur as this would\nrequire either:\n* Having enough physical memory to fill the entire linear map all the\nway to the final 1MiB of the TTBR1 address range.\n* Getting unlucky with KASLR randomization of the linear map such\nthat the populated region happens to overlap with the last 1MiB of\nthe TTBR address range.\n... and in either case if we were to spill into the final page there\nwould be larger problems as the final page would alias with error\npointers.\nPractically speaking, (1) and (2) are the big issues. Given there have\nbeen no reports of problems since the broken code was introduced, it\nappears that no-one is relying on probing these instructions with\nuprobes.\nAvoid these issues by not allowing uprobes on LDR (literal) and LDRSW\n(literal), limiting the use of simulate_ldr_literal() and\nsimulate_ldrsw_literal() to kprobes. Attempts to place uprobes on LDR\n(literal) and LDRSW (literal) will be rejected as\narm_probe_decode_insn() will return INSN_REJECTED. In future we can\nconsider introducing working uprobes support for these instructions, but\nthis will require more significant work.\n\nCVE-2024-50110:\nIn the Linux kernel, the following vulnerability has been resolved:\nxfrm: fix one more kernel-infoleak in algo dumping\nDuring fuzz testing, the following issue was discovered:\nBUG: KMSAN: kernel-infoleak in _copy_to_iter+0x598/0x2a30\n_copy_to_iter+0x598/0x2a30\n__skb_datagram_iter+0x168/0x1060\nskb_copy_datagram_iter+0x5b/0x220\nnetlink_recvmsg+0x362/0x1700\nsock_recvmsg+0x2dc/0x390\n__sys_recvfrom+0x381/0x6d0\n__x64_sys_recvfrom+0x130/0x200\nx64_sys_call+0x32c8/0x3cc0\ndo_syscall_64+0xd8/0x1c0\nentry_SYSCALL_64_after_hwframe+0x79/0x81\nUninit was stored to memory at:\ncopy_to_user_state_extra+0xcc1/0x1e00\ndump_one_state+0x28c/0x5f0\nxfrm_state_walk+0x548/0x11e0\nxfrm_dump_sa+0x1e0/0x840\nnetlink_dump+0x943/0x1c40\n__netlink_dump_start+0x746/0xdb0\nxfrm_user_rcv_msg+0x429/0xc00\nnetlink_rcv_skb+0x613/0x780\nxfrm_netlink_rcv+0x77/0xc0\nnetlink_unicast+0xe90/0x1280\nnetlink_sendmsg+0x126d/0x1490\n__sock_sendmsg+0x332/0x3d0\n____sys_sendmsg+0x863/0xc30\n___sys_sendmsg+0x285/0x3e0\n__x64_sys_sendmsg+0x2d6/0x560\nx64_sys_call+0x1316/0x3cc0\ndo_syscall_64+0xd8/0x1c0\nentry_SYSCALL_64_after_hwframe+0x79/0x81\nUninit was created at:\n__kmalloc+0x571/0xd30\nattach_auth+0x106/0x3e0\nxfrm_add_sa+0x2aa0/0x4230\nxfrm_user_rcv_msg+0x832/0xc00\nnetlink_rcv_skb+0x613/0x780\nxfrm_netlink_rcv+0x77/0xc0\nnetlink_unicast+0xe90/0x1280\nnetlink_sendmsg+0x126d/0x1490\n__sock_sendmsg+0x332/0x3d0\n____sys_sendmsg+0x863/0xc30\n___sys_sendmsg+0x285/0x3e0\n__x64_sys_sendmsg+0x2d6/0x560\nx64_sys_call+0x1316/0x3cc0\ndo_syscall_64+0xd8/0x1c0\nentry_SYSCALL_64_after_hwframe+0x79/0x81\nBytes 328-379 of 732 are uninitialized\nMemory access of size 732 starts at ffff88800e18e000\nData copied to user address 00007ff30f48aff0\nCPU: 2 PID: 18167 Comm: syz-executor.0 Not tainted 6.8.11 #1\nHardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014\nFixes copying of xfrm algorithms where some random\ndata of the structure fields can end up in userspace.\nPadding in structures may be filled with random (possibly sensitve)\ndata and should never be given directly to user-space.\nA similar issue was resolved in the commit\n8222d5910dae (\"xfrm: Zero padding when dumping algos and encap\")\nFound by Linux Verification Center (linuxtesting.org) with Syzkaller.\n\nCVE-2024-50142:\nIn the Linux kernel, the following vulnerability has been resolved:\nxfrm: validate new SA's prefixlen using SA family when sel.family is unset\nThis expands the validation introduced in commit 07bf7908950a (\"xfrm:\nValidate address prefix lengths in the xfrm selector.\")\nsyzbot created an SA with\nusersa.sel.family = AF_UNSPEC\nusersa.sel.prefixlen_s = 128\nusersa.family = AF_INET\nBecause of the AF_UNSPEC selector, verify_newsa_info doesn't put\nlimits on prefixlen_{s,d}. But then copy_from_user_state sets\nx-\u003esel.family to usersa.family (AF_INET). Do the same conversion in\nverify_newsa_info before validating prefixlen_{s,d}, since that's how\nprefixlen is going to be used later on.\n\nCVE-2024-50192:\nIn the Linux kernel, the following vulnerability has been resolved:\nirqchip/gic-v4: Don't allow a VMOVP on a dying VPE\nKunkun Jiang reported that there is a small window of opportunity for\nuserspace to force a change of affinity for a VPE while the VPE has already\nbeen unmapped, but the corresponding doorbell interrupt still visible in\n/proc/irq/.\nPlug the race by checking the value of vmapp_count, which tracks whether\nthe VPE is mapped ot not, and returning an error in this case.\nThis involves making vmapp_count common to both GICv4.1 and its v4.0\nancestor.\n\nCVE-2024-50256:\nIn the Linux kernel, the following vulnerability has been resolved:\nnetfilter: nf_reject_ipv6: fix potential crash in nf_send_reset6()\nI got a syzbot report without a repro [1] crashing in nf_send_reset6()\nI think the issue is that dev-\u003ehard_header_len is zero, and we attempt\nlater to push an Ethernet header.\nUse LL_MAX_HEADER, as other functions in net/ipv6/netfilter/nf_reject_ipv6.c.\n[1]\nskbuff: skb_under_panic: text:ffffffff89b1d008 len:74 put:14 head:ffff88803123aa00 data:ffff88803123a9f2 tail:0x3c end:0x140 dev:syz_tun\nkernel BUG at net/core/skbuff.c:206 !\nOops: invalid opcode: 0000 [#1] PREEMPT SMP KASAN PTI\nCPU: 0 UID: 0 PID: 7373 Comm: syz.1.568 Not tainted 6.12.0-rc2-syzkaller-00631-g6d858708d465 #0\nHardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 09/13/2024\nRIP: 0010:skb_panic net/core/skbuff.c:206 [inline]\nRIP: 0010:skb_under_panic+0x14b/0x150 net/core/skbuff.c:216\nCode: 0d 8d 48 c7 c6 60 a6 29 8e 48 8b 54 24 08 8b 0c 24 44 8b 44 24 04 4d 89 e9 50 41 54 41 57 41 56 e8 ba 30 38 02 48 83 c4 20 90 \u003c0f\u003e 0b 0f 1f 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 f3\nRSP: 0018:ffffc900045269b0 EFLAGS: 00010282\nRAX: 0000000000000088 RBX: dffffc0000000000 RCX: cd66dacdc5d8e800\nRDX: 0000000000000000 RSI: 0000000000000200 RDI: 0000000000000000\nRBP: ffff88802d39a3d0 R08: ffffffff8174afec R09: 1ffff920008a4ccc\nR10: dffffc0000000000 R11: fffff520008a4ccd R12: 0000000000000140\nR13: ffff88803123aa00 R14: ffff88803123a9f2 R15: 000000000000003c\nFS:  00007fdbee5ff6c0(0000) GS:ffff8880b8600000(0000) knlGS:0000000000000000\nCS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033\nCR2: 0000000000000000 CR3: 000000005d322000 CR4: 00000000003526f0\nDR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000\nDR3: 0000000000000000 DR6: 00000000fffe0ff0 DR7: 0000000000000400\nCall Trace:\n\u003cTASK\u003e\nskb_push+0xe5/0x100 net/core/skbuff.c:2636\neth_header+0x38/0x1f0 net/ethernet/eth.c:83\ndev_hard_header include/linux/netdevice.h:3208 [inline]\nnf_send_reset6+0xce6/0x1270 net/ipv6/netfilter/nf_reject_ipv6.c:358\nnft_reject_inet_eval+0x3b9/0x690 net/netfilter/nft_reject_inet.c:48\nexpr_call_ops_eval net/netfilter/nf_tables_core.c:240 [inline]\nnft_do_chain+0x4ad/0x1da0 net/netfilter/nf_tables_core.c:288\nnft_do_chain_inet+0x418/0x6b0 net/netfilter/nft_chain_filter.c:161\nnf_hook_entry_hookfn include/linux/netfilter.h:154 [inline]\nnf_hook_slow+0xc3/0x220 net/netfilter/core.c:626\nnf_hook include/linux/netfilter.h:269 [inline]\nNF_HOOK include/linux/netfilter.h:312 [inline]\nbr_nf_pre_routing_ipv6+0x63e/0x770 net/bridge/br_netfilter_ipv6.c:184\nnf_hook_entry_hookfn include/linux/netfilter.h:154 [inline]\nnf_hook_bridge_pre net/bridge/br_input.c:277 [inline]\nbr_handle_frame+0x9fd/0x1530 net/bridge/br_input.c:424\n__netif_receive_skb_core+0x13e8/0x4570 net/core/dev.c:5562\n__netif_receive_skb_one_core net/core/dev.c:5666 [inline]\n__netif_receive_skb+0x12f/0x650 net/core/dev.c:5781\nnetif_receive_skb_internal net/core/dev.c:5867 [inline]\nnetif_receive_skb+0x1e8/0x890 net/core/dev.c:5926\ntun_rx_batched+0x1b7/0x8f0 drivers/net/tun.c:1550\ntun_get_user+0x3056/0x47e0 drivers/net/tun.c:2007\ntun_chr_write_iter+0x10d/0x1f0 drivers/net/tun.c:2053\nnew_sync_write fs/read_write.c:590 [inline]\nvfs_write+0xa6d/0xc90 fs/read_write.c:683\nksys_write+0x183/0x2b0 fs/read_write.c:736\ndo_syscall_x64 arch/x86/entry/common.c:52 [inline]\ndo_syscall_64+0xf3/0x230 arch/x86/entry/common.c:83\nentry_SYSCALL_64_after_hwframe+0x77/0x7f\nRIP: 0033:0x7fdbeeb7d1ff\nCode: 89 54 24 18 48 89 74 24 10 89 7c 24 08 e8 c9 8d 02 00 48 8b 54 24 18 48 8b 74 24 10 41 89 c0 8b 7c 24 08 b8 01 00 00 00 0f 05 \u003c48\u003e 3d 00 f0 ff ff 77 31 44 89 c7 48 89 44 24 08 e8 1c 8e 02 00 48\nRSP: 002b:00007fdbee5ff000 EFLAGS: 00000293 ORIG_RAX: 0000000000000001\nRAX: ffffffffffffffda RBX: 00007fdbeed36058 RCX: 00007fdbeeb7d1ff\nRDX: 000000000000008e RSI: 0000000020000040 RDI: 00000000000000c8\nRBP: 00007fdbeebf12be R08: 0000000\n---truncated---\n\nCVE-2024-50264:\nIn the Linux kernel, the following vulnerability has been resolved:\nvsock/virtio: Initialization of the dangling pointer occurring in vsk-\u003etrans\nDuring loopback communication, a dangling pointer can be created in\nvsk-\u003etrans, potentially leading to a Use-After-Free condition.  This\nissue is resolved by initializing vsk-\u003etrans to NULL.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-46695",
+      "cvss3": "6.3/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:L"
+    },
+    {
+      "id": "CVE-2024-49949",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-50082",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-50099",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-50110",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2024-50142",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-50192",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-50256",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-50264",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-abi-stablelists",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-cross-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-doc",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.32.1.0.1.an8"
+    }
+  ]
+}

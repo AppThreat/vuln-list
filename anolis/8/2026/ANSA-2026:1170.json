@@ -1,0 +1,137 @@
+{
+  "id": "ANSA-2026:1170",
+  "title": "ANSA-2026:1170: kernel security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2026-08-18",
+  "updated": "2026-08-18 17:07:01",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-52923:\nIn the Linux kernel, the following vulnerability has been resolved:\nipc: limit next_id allocation to the valid ID range\nThe checkpoint/restore sysctl path can request the next SysV IPC id\nthrough ids-\u003enext_id.  ipc_idr_alloc() currently forwards that request to\nidr_alloc() with an open-ended upper bound.\nIf the valid tail of the SysV IPC id space is full, the allocation can\nspill beyond ipc_mni.  The returned SysV IPC id still uses the normal\nindex encoding, so later lookup and removal can target the wrong slot. \nThis leaves the real IDR entry behind and breaks the IDR state for the\nobject.\nThe bug is in ipc_idr_alloc() in the checkpoint/restore path.\n1. ids-\u003enext_id is passed to:\nidr_alloc(\u0026ids-\u003eipcs_idr, new, ipcid_to_idx(next_id), 0, ...)\n2. The zero upper bound makes the allocation effectively open-ended.\nOnce the valid SysV IPC tail is occupied, idr_alloc() can spill past\nipc_mni and allocate an entry beyond the valid IPC id range.\n3. The new object id is still encoded with the narrower SysV IPC index\nwidth:\nnew-\u003eid = (new-\u003eseq \u003c\u003c ipcmni_seq_shift()) + idx\n4. Later removal goes through ipc_rmid(), which uses:\nipcid_to_idx(ipcp-\u003eid)\nThat truncates the real IDR index. An object actually stored at a\nhigh index can then be removed as if it lived at a low in-range\nindex.\n5. For shared memory, shm_destroy() frees the current object anyway, but\nthe real high IDR slot is left behind as a dangling pointer.\n6. A subsequent walk of /proc/sysvipc/shm reaches the stale IDR entry\nand dereferences freed memory.\nPrevent this by bounding the requested allocation to ipc_mni so the\ncheckpoint/restore path fails once the valid range is exhausted.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-52923",
+      "cvss3": "5.8/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-abi-stablelists",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-cross-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-doc",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.151.1.0.1.an8"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "ANSA-2024:0810",
+  "title": "ANSA-2024:0810: openssl security update (Low)",
+  "product": "Anolis 23",
+  "issued": "2024-08-15",
+  "updated": "2024-08-15 17:59:56",
+  "severity": "Low",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2024-4603:\nIssue summary: Checking excessively long DSA keys or parameters may be very\nslow.\nImpact summary: Applications that use the functions EVP_PKEY_param_check()\nor EVP_PKEY_public_check() to check a DSA public key or DSA parameters may\nexperience long delays. Where the key or parameters that are being checked\nhave been obtained from an untrusted source this may lead to a Denial of\nService.\nThe functions EVP_PKEY_param_check() or EVP_PKEY_public_check() perform\nvarious checks on DSA parameters. Some of those computations take a long time\nif the modulus (`p` parameter) is too large.\nTrying to use a very large modulus is slow and OpenSSL will not allow using\npublic keys with a modulus which is over 10,000 bits in length for signature\nverification. However the key and parameter check functions do not limit\nthe modulus size when performing the checks.\nAn application that calls EVP_PKEY_param_check() or EVP_PKEY_public_check()\nand supplies a key or parameters obtained from an untrusted source could be\nvulnerable to a Denial of Service attack.\nThese functions are not called by OpenSSL itself on untrusted DSA keys so\nonly applications that directly call these functions may be vulnerable.\nAlso vulnerable are the OpenSSL pkey and pkeyparam command line applications\nwhen using the `-check` option.\nThe OpenSSL SSL/TLS implementation is not affected by this issue.\nThe OpenSSL 3.0 and 3.1 FIPS providers are affected by this issue.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-4603",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "openssl",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "6.an23"
+    },
+    {
+      "name": "openssl-devel",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "6.an23"
+    },
+    {
+      "name": "openssl-doc",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "6.an23"
+    },
+    {
+      "name": "openssl-libs",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "6.an23"
+    },
+    {
+      "name": "openssl-perl",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "6.an23"
+    }
+  ]
+}

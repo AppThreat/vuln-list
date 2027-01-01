@@ -1,0 +1,77 @@
+{
+  "id": "ANSA-2026:1430",
+  "title": "ANSA-2026:1430: vim security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-09-23",
+  "updated": "2026-09-23 13:40:10",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-28420:\nVim is an open source, command line text editor. Prior to version 9.2.0076, a heap-based buffer overflow WRITE and an out-of-bounds READ exist in Vim's terminal emulator when processing maximum combining characters from Unicode supplementary planes. Version 9.2.0076 fixes the issue.\n\nCVE-2026-52859:\nVim is an open source, command line text editor. Prior to version 9.2.0565, the update_snapshot() function in src/terminal.c copies the visible terminal screen into the scrollback buffer when a snapshot is taken. For each screen cell it walks the cell's chars[] array with no upper bound, stopping only when it encounters a NUL terminator. When a cell legitimately fills all VTERM_MAX_CHARS_PER_CELL (6) slots — a base character plus five combining marks — the bundled libvterm returns the array without a terminating NUL, so the loop reads past the fixed six-element array and appends the out-of-bounds values to a buffer reserved for only six characters. A program whose output is rendered inside a :terminal window can trigger this with a short byte sequence and no Vim scripting, leading to a crash. This issue has been patched in version 9.2.0565.\n\nCVE-2026-55892:\nVim is an open source, command line text editor. Prior to 9.2.0662, the dump_prefixes() function in src/spell.c walks a spell-file prefix trie iteratively with a depth counter while dumping the prefixes that apply to a word. The counter is bounded only by the trie structure itself; it is never checked against the size of the fixed MAXWLEN-element stack arrays it indexes (prefix[], arridx[], curi[]). A crafted .spl file, loaded when the user dumps the word list, can drive the descent arbitrarily deep, so the function writes past the end of those arrays. This is a stack out-of-bounds write that corrupts the call frame and crashes the editor. This vulnerability is fixed in 9.2.0662.\n\nCVE-2026-59857:\nVim is an open source, command line text editor. Prior to 9.2.0725, the single-byte branch of spell_soundfold_sal() in src/spell.c translates a word through a spell file's SAL sound-folding rules into a caller-owned result buffer, but its result writes are guarded with reslen \u003c MAXWLEN, allowing reslen to reach MAXWLEN before res[reslen] = NUL writes one byte past the end of the MAXWLEN-element stack buffer. A boundary-length word passed to soundfold(), or reached via sound-based spell suggestion while a SAL-based spell language is active under a non-multibyte 8-bit encoding, can corrupt the eval_soundfold() stack frame and crash the editor. This issue is fixed in version 9.2.0725.\n\nCVE-2026-73072:\nVim is an open source, command line text editor. Prior to 9.2.0846, set_sofo() in src/spellfile.c reuses sl_sal_first[] without resetting values left by set_sal_first(), so a crafted spell file containing an SN_SAL section before an SN_SOFO section causes under-counted mapping lists and attacker-influenced writes beyond a heap allocation. This issue is fixed in version 9.2.0846.\n\nCVE-2026-73076:\nVim is an open source, command line text editor. Prior to 9.2.0847, runtime/autoload/vimball.vim allows a crafted vimball member named .VimballRecord to overwrite the installation record with attacker-chosen commands. When vimball#RmVimball() later processes the matching record entry, the stored Ex commands, including operating-system commands invoked through :!, execute with the privileges of the user running Vim. This issue is fixed in version 9.2.0847.\n\nCVE-2026-73078:\nVim is an open source, command line text editor. Prior to 9.2.0840, runtime/plugin/netrwPlugin.vim loads netrw and runtime/pack/dist/opt/netrw/autoload/netrw.vim constructs Bookmarks, History, and Targets menu entries by interpolating attacker-controlled directory paths into executed :menu commands. s:NetrwBookmarkMenu(), s:NetrwTgtMenu(), g:netrw_menu_escape, EX_TRLBAR, and netrw#MakeTgt() fail to neutralize the | command separator or single quotes at five construction sites, allowing a crafted path browsed or bookmarked in GUI Vim to execute arbitrary Ex and operating-system commands. This issue is fixed in version 9.2.0840.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-28420",
+      "cvss3": "4.4/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:L"
+    },
+    {
+      "id": "CVE-2026-52859",
+      "cvss3": "5.0/CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-55892",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-59857",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-73072",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-73076",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-73078",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "vim",
+      "epoch": "2",
+      "version": "8.0.1763",
+      "release": "31.0.1.an8.7"
+    },
+    {
+      "name": "vim-X11",
+      "epoch": "2",
+      "version": "8.0.1763",
+      "release": "31.0.1.an8.7"
+    },
+    {
+      "name": "vim-common",
+      "epoch": "2",
+      "version": "8.0.1763",
+      "release": "31.0.1.an8.7"
+    },
+    {
+      "name": "vim-enhanced",
+      "epoch": "2",
+      "version": "8.0.1763",
+      "release": "31.0.1.an8.7"
+    },
+    {
+      "name": "vim-filesystem",
+      "epoch": "2",
+      "version": "8.0.1763",
+      "release": "31.0.1.an8.7"
+    },
+    {
+      "name": "vim-minimal",
+      "epoch": "2",
+      "version": "8.0.1763",
+      "release": "31.0.1.an8.7"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "ANSA-2026:1243",
+  "title": "ANSA-2026:1243: rsync security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-09-10",
+  "updated": "2026-09-10 19:20:19",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-70454:\nrsync 3.2.0 through 3.2.3 (openssl mode) and rsync-ssl through 3.4.4 (stunnel mode) contain a TLS certificate validation vulnerability that allows on-path attackers to intercept encrypted sessions by presenting self-signed or otherwise invalid certificates. Attackers can exploit the failure to validate server TLS certificates against a trusted CA or verify certificate hostname matching to decrypt or tamper with rsync session content without detection by the client.\n\nCVE-2026-70458:\nrsync 3.0.0 before 3.5.0 contains an out-of-bounds write vulnerability that allows attackers to corrupt memory by triggering HLINK_BUMP processing on file entries with the FLAG_HLINKED flag set while the hard-link preservation option is inactive. Attackers can exploit the missing F_SUM field in the file_struct layout to access memory past the end of the allocated structure, corrupting adjacent heap or stack data.\n\nCVE-2026-70462:\nrsync 3.1.0 before 3.5.0 contains a signed integer overflow vulnerability in the I/O timeout implementation that allows attackers to permanently disable connection timeouts by injecting MSG_IO_TIMEOUT messages carrying non-positive (zero or negative) values. Attackers can craft malicious MSG_IO_TIMEOUT messages that cause the timeout variable to wrap to a non-positive value, preventing the timeout check from firing and enabling idle or stalled connections to hold daemon slots indefinitely, leading to resource exhaustion.\n\nCVE-2026-70463:\nrsync 3.1.0 before 3.5.0 contains an authorization bypass in auth users directive parsing. The auth users parser uses comma-only tokenization when splitting the user list, which fails to correctly handle entries of the form @Group Name where the group name contains a space. The space within the group name causes the parser to split the entry at the space boundary, discarding the deny rule associated with the group. An authenticated user whose username or group membership would be denied by an @Group Name auth users entry can connect to a restricted module because the deny rule is silently discarded during parsing.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-70454",
+      "cvss3": "6.8/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-70458",
+      "cvss3": "8.2/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-70462",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-70463",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "rsync",
+      "epoch": "0",
+      "version": "3.5.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "rsync-daemon",
+      "epoch": "0",
+      "version": "3.5.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "rsync-doc",
+      "epoch": "0",
+      "version": "3.5.0",
+      "release": "1.an23"
+    }
+  ]
+}

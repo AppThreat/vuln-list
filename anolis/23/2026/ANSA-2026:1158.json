@@ -1,0 +1,35 @@
+{
+  "id": "ANSA-2026:1158",
+  "title": "ANSA-2026:1158: libssh2 security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-08-12",
+  "updated": "2026-08-12 18:40:27",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-66034:\nlibssh2 through 1.11.1, fixed in commit a13bb6c, contains a missing bounds check vulnerability that allows a malicious SSH server to trigger an arbitrary-length heap out-of-bounds read and a free of an uninitialized pointer via the publickey subsystem. In libssh2_publickey_list_fetch(), the version 1 response parser reads a server-controlled comment_len value and advances the parse pointer without verifying sufficient bytes remain in the buffer, causing the out-of-bounds read to leak heap pointers from adjacent allocations defeating ASLR, followed by heap allocator state corruption when the error cleanup path frees an uninitialized pointer from a non-zeroed realloc() region.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-66034",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "libssh2",
+      "epoch": "0",
+      "version": "1.11.1",
+      "release": "3.an23"
+    },
+    {
+      "name": "libssh2-devel",
+      "epoch": "0",
+      "version": "1.11.1",
+      "release": "3.an23"
+    },
+    {
+      "name": "libssh2-docs",
+      "epoch": "0",
+      "version": "1.11.1",
+      "release": "3.an23"
+    }
+  ]
+}

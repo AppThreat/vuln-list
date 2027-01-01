@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:1744",
+  "title": "ANSA-2026:1744: libreswan security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-11-13",
+  "updated": "2026-11-13 16:44:45",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-94453:\nLibreswan's pluto daemon has a use-after-free vulnerability when a client connecting using IKE over TCP closes the connection and another packet (retransmit or malicious) is received for the same tuple. IKE state is retained in memory after the client closes the connection, storing a pointer to iface_endpoint inside ike_sa.sa-\u003est_iface_endpoint. Once this invalid pointer is used, the daemon crashes and restarts. This vulnerability can be triggered before the remote peer has authenticated itself. Continued exploitation can lead to a denial of service. Remote code execution could be possible. The IKE over TCP option is not enabled by default; only configurations that contain listen-tcp=yes are affected.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-94453",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "libreswan",
+      "epoch": "0",
+      "version": "5.1",
+      "release": "3.an23"
+    },
+    {
+      "name": "libreswan-doc",
+      "epoch": "0",
+      "version": "5.1",
+      "release": "3.an23"
+    }
+  ]
+}

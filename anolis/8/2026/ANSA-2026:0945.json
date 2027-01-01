@@ -1,0 +1,259 @@
+{
+  "id": "ANSA-2026:0945",
+  "title": "ANSA-2026:0945: container-tools:an8 security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-07-10",
+  "updated": "2026-07-10 16:49:22",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-25679:\nurl.Parse insufficiently validated the host/authority component and accepted some invalid URLs.\n\nCVE-2026-32280:\nDuring chain building, the amount of work that is done is not correctly limited when a large number of intermediate certificates are passed in VerifyOptions.Intermediates, which can lead to a denial of service. This affects both direct users of crypto/x509 and users of crypto/tls.\n\nCVE-2026-32281:\nValidating certificate chains which use policies is unexpectedly inefficient when certificates in the chain contain a very large number of policy mappings, possibly causing denial of service. This only affects validation of otherwise trusted certificate chains, issued by a root CA in the VerifyOptions.Roots CertPool, or in the system certificate pool.\n\nCVE-2026-32283:\nIf one side of the TLS connection sends multiple key update messages post-handshake in a single record, the connection can deadlock, causing uncontrolled consumption of resources. This can lead to a denial of service. This only affects TLS 1.3.\n\nCVE-2026-34986:\nGo JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.4 and 3.0.5, decrypting a JSON Web Encryption (JWE) object will panic if the alg field indicates a key wrapping algorithm (one ending in KW, with the exception of A128GCMKW, A192GCMKW, and A256GCMKW) and the encrypted_key field is empty. The panic happens when cipher.KeyUnwrap() in key_wrap.go attempts to allocate a slice with a zero or negative length based on the length of the encrypted_key. This code path is reachable from ParseEncrypted() / ParseEncryptedJSON() / ParseEncryptedCompact() followed by Decrypt() on the resulting object. Note that the parse functions take a list of accepted key algorithms. If the accepted key algorithms do not include any key wrapping algorithms, parsing will fail and the application will be unaffected. This panic is also reachable by calling cipher.KeyUnwrap() directly with any ciphertext parameter less than 16 bytes long, but calling this function directly is less common. Panics can lead to denial of service. This vulnerability is fixed in 4.1.4 and 3.0.5.\n\nCVE-2026-39829:\nThe RSA and DSA public key parsers did not enforce size limits on key parameters. A crafted public key with an excessively large modulus or DSA parameter could cause several minutes of CPU consumption during signature verification. This could be triggered by unauthenticated clients during public key authentication. RSA moduli are now limited to 8192 bits, and DSA parameters are validated per FIPS 186-2.\n\nCVE-2026-39830:\nA malicious SSH peer could send unsolicited global request responses to fill an internal buffer, blocking the connection's read loop. The blocked goroutine could not be released by calling Close(), resulting in a resource leak per connection. Unsolicited global responses are now discarded.\n\nCVE-2026-39832:\nWhen adding a key to a remote agent constraint extensions such as restrict-destination-v00@openssh.com were not serialized in the request. Destination restrictions were silently stripped when forwarding keys, allowing unrestricted use of the key on the remote host. The client now serializes all constraint extensions. Additionally, the in-memory keyring returned by NewKeyring() now rejects keys with unsupported constraint extensions instead of silently ignoring them.\n\nCVE-2026-42508:\nPreviously, a revoked 'SignatureKey' belonging to a CA was not correctly checked for revocation. Now, both the 'key' and 'key.SignatureKey' are checked for @revoked.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-25679",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-32280",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-32281",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-32283",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-34986",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-39829",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-39830",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-39832",
+      "cvss3": "8.7/CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-42508",
+      "cvss3": "7.4/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "aardvark-dns",
+      "epoch": "2",
+      "version": "1.10.1",
+      "release": "2.0.1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "buildah",
+      "epoch": "2",
+      "version": "1.33.14",
+      "release": "4.module+an8.10.0+11434+538e01af"
+    },
+    {
+      "name": "buildah-tests",
+      "epoch": "2",
+      "version": "1.33.14",
+      "release": "4.module+an8.10.0+11434+538e01af"
+    },
+    {
+      "name": "cockpit-podman",
+      "epoch": "0",
+      "version": "84.1",
+      "release": "1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "conmon",
+      "epoch": "3",
+      "version": "2.1.10",
+      "release": "1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "container-selinux",
+      "epoch": "2",
+      "version": "2.229.0",
+      "release": "3.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "containernetworking-plugins",
+      "epoch": "1",
+      "version": "1.4.0",
+      "release": "8.0.1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "containers-common",
+      "epoch": "2",
+      "version": "1",
+      "release": "82.0.1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "crit",
+      "epoch": "0",
+      "version": "3.18",
+      "release": "5.0.1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "criu",
+      "epoch": "0",
+      "version": "3.18",
+      "release": "5.0.1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "criu-devel",
+      "epoch": "0",
+      "version": "3.18",
+      "release": "5.0.1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "criu-libs",
+      "epoch": "0",
+      "version": "3.18",
+      "release": "5.0.1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "crun",
+      "epoch": "0",
+      "version": "1.14.3",
+      "release": "2.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "fuse-overlayfs",
+      "epoch": "0",
+      "version": "1.13",
+      "release": "1.0.1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "libslirp",
+      "epoch": "0",
+      "version": "4.4.0",
+      "release": "2.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "libslirp-devel",
+      "epoch": "0",
+      "version": "4.4.0",
+      "release": "2.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "netavark",
+      "epoch": "2",
+      "version": "1.10.3",
+      "release": "1.0.1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "oci-seccomp-bpf-hook",
+      "epoch": "0",
+      "version": "1.2.10",
+      "release": "1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "podman",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "32.0.1.module+an8.10.0+11434+538e01af"
+    },
+    {
+      "name": "podman-catatonit",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "32.0.1.module+an8.10.0+11434+538e01af"
+    },
+    {
+      "name": "podman-docker",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "32.0.1.module+an8.10.0+11434+538e01af"
+    },
+    {
+      "name": "podman-gvproxy",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "32.0.1.module+an8.10.0+11434+538e01af"
+    },
+    {
+      "name": "podman-plugins",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "32.0.1.module+an8.10.0+11434+538e01af"
+    },
+    {
+      "name": "podman-remote",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "32.0.1.module+an8.10.0+11434+538e01af"
+    },
+    {
+      "name": "podman-tests",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "32.0.1.module+an8.10.0+11434+538e01af"
+    },
+    {
+      "name": "python-podman",
+      "epoch": "0",
+      "version": "4.9.0",
+      "release": "3.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "python3-criu",
+      "epoch": "0",
+      "version": "3.18",
+      "release": "5.0.1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "python3-podman",
+      "epoch": "0",
+      "version": "4.9.0",
+      "release": "3.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "runc",
+      "epoch": "4",
+      "version": "1.2.9",
+      "release": "4.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "skopeo",
+      "epoch": "2",
+      "version": "1.14.6",
+      "release": "2.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "skopeo-tests",
+      "epoch": "2",
+      "version": "1.14.6",
+      "release": "2.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "slirp4netns",
+      "epoch": "0",
+      "version": "1.2.3",
+      "release": "1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "toolbox",
+      "epoch": "0",
+      "version": "0.0.99.5.1",
+      "release": "1.0.1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "toolbox-tests",
+      "epoch": "0",
+      "version": "0.0.99.5.1",
+      "release": "1.0.1.module+an8.10.0+11427+f88b498a"
+    },
+    {
+      "name": "udica",
+      "epoch": "0",
+      "version": "0.2.6",
+      "release": "21.module+an8.10.0+11427+f88b498a"
+    }
+  ]
+}

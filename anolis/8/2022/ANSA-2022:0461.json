@@ -1,0 +1,44 @@
+{
+  "id": "ANSA-2022:0461",
+  "title": "ANSA-2022:0461: Moderate: mod_auth_openidc:2.3 security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2022-06-15",
+  "updated": "2022-06-15 16:26:45",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2021-32786:\nmod_auth_openidc is an authentication/authorization module for the Apache 2.x HTTP server that functions as an OpenID Connect Relying Party, authenticating users against an OpenID Connect Provider. In versions prior to 2.4.9, `oidc_validate_redirect_url()` does not parse URLs the same way as most browsers do. As a result, this function can be bypassed and leads to an Open Redirect vulnerability in the logout functionality. This bug has been fixed in version 2.4.9 by replacing any backslash of the URL to redirect with slashes to address a particular breaking change between the different specifications (RFC2396 / RFC3986 and WHATWG). As a workaround, this vulnerability can be mitigated by configuring `mod_auth_openidc` to only allow redirection whose destination matches a given regular expression.\n\nCVE-2021-32791:\nmod_auth_openidc is an authentication/authorization module for the Apache 2.x HTTP server that functions as an OpenID Connect Relying Party, authenticating users against an OpenID Connect Provider. In mod_auth_openidc before version 2.4.9, the AES GCM encryption in mod_auth_openidc uses a static IV and AAD. It is important to fix because this creates a static nonce and since aes-gcm is a stream cipher, this can lead to known cryptographic issues, since the same key is being reused. From 2.4.9 onwards this has been patched to use dynamic values through usage of cjose AES encryption routines.\n\nCVE-2021-32792:\nmod_auth_openidc is an authentication/authorization module for the Apache 2.x HTTP server that functions as an OpenID Connect Relying Party, authenticating users against an OpenID Connect Provider. In mod_auth_openidc before version 2.4.9, there is an XSS vulnerability in when using `OIDCPreservePost On`.\n\nCVE-2021-39191:\nmod_auth_openidc is an authentication/authorization module for the Apache 2.x HTTP server that functions as an OpenID Connect Relying Party, authenticating users against an OpenID Connect Provider. In versions prior to 2.4.9.4, the 3rd-party init SSO functionality of mod_auth_openidc was reported to be vulnerable to an open redirect attack by supplying a crafted URL in the `target_link_uri` parameter. A patch in version 2.4.9.4 made it so that the `OIDCRedirectURLsAllowed` setting must be applied to the `target_link_uri` parameter. There are no known workarounds aside from upgrading to a patched version.",
+  "cves": [
+    {
+      "id": "CVE-2021-32786",
+      "cvss3": "6.1/CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2021-32791",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2021-32792",
+      "cvss3": "6.1/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2021-39191",
+      "cvss3": "6.1/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "cjose",
+      "version": "0.6.1",
+      "release": "2.module+el8.2.0+10158+56e46687"
+    },
+    {
+      "name": "cjose-devel",
+      "version": "0.6.1",
+      "release": "2.module+el8.2.0+10158+56e46687"
+    },
+    {
+      "name": "mod_auth_openidc",
+      "version": "2.3.7",
+      "release": "11.module+an8.6.0+10693+01877ee5"
+    }
+  ]
+}

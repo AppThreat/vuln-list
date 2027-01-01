@@ -1,0 +1,74 @@
+{
+  "id": "ANSA-2023:0624",
+  "title": "ANSA-2023:0624: nodejs:18 security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2023-10-26",
+  "updated": "2023-10-26 09:50:12",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2023-38552:\nWhen the Node.js policy feature checks the integrity of a resource against a trusted manifest, the application can intercept the operation and return a forged checksum to the node's policy implementation, thus effectively disabling the integrity check. Impacts: This vulnerability affects all users using the experimental policy mechanism in all active release lines: 18.x and, 20.x. Please note that at the time this CVE was issued, the policy mechanism is an experimental feature of Node.js.\n\nCVE-2023-39333:\nMaliciously crafted export names in an imported WebAssembly module can inject JavaScript code. The injected code may be able to access data and functions that the WebAssembly module itself does not have access to, similar to as if the WebAssembly module was a JavaScript module.\n\nCVE-2023-44487:\nThe HTTP/2 protocol allows a denial of service (server resource consumption) because request cancellation can reset many streams quickly, as exploited in the wild in August through October 2023.\n\nCVE-2023-45143:\nUndici is an HTTP/1.1 client written from scratch for Node.js. Prior to version 5.26.2, Undici already cleared Authorization headers on cross-origin redirects, but did not clear `Cookie` headers. By design, `cookie` headers are forbidden request headers, disallowing them to be set in RequestInit.headers in browser environments. Since undici handles headers more liberally than the spec, there was a disconnect from the assumptions the spec made, and undici's implementation of fetch. As such this may lead to accidental leakage of cookie to a third-party site or a malicious attacker who can control the redirection target (ie. an open redirector) to leak the cookie to the third party site. This was patched in version 5.26.2. There are no known workarounds.",
+  "cves": [
+    {
+      "id": "CVE-2023-38552",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2023-39333",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+    },
+    {
+      "id": "CVE-2023-44487",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2023-45143",
+      "cvss3": "3.9/CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:U/C:L/I:L/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "nodejs",
+      "epoch": "1",
+      "version": "18.18.2",
+      "release": "1.0.1.module+an8.8.0+11123+6df6285c"
+    },
+    {
+      "name": "nodejs-devel",
+      "epoch": "1",
+      "version": "18.18.2",
+      "release": "1.0.1.module+an8.8.0+11123+6df6285c"
+    },
+    {
+      "name": "nodejs-docs",
+      "epoch": "1",
+      "version": "18.18.2",
+      "release": "1.0.1.module+an8.8.0+11123+6df6285c"
+    },
+    {
+      "name": "nodejs-full-i18n",
+      "epoch": "1",
+      "version": "18.18.2",
+      "release": "1.0.1.module+an8.8.0+11123+6df6285c"
+    },
+    {
+      "name": "nodejs-nodemon",
+      "version": "3.0.1",
+      "release": "1.module+an8.8.0+11115+3f51f57f"
+    },
+    {
+      "name": "nodejs-packaging",
+      "version": "2021.06",
+      "release": "4.module+an8.7.0+10992+43538c76"
+    },
+    {
+      "name": "nodejs-packaging-bundler",
+      "version": "2021.06",
+      "release": "4.module+an8.7.0+10992+43538c76"
+    },
+    {
+      "name": "npm",
+      "epoch": "1",
+      "version": "9.8.1",
+      "release": "1.18.18.2.1.0.1.module+an8.8.0+11123+6df6285c"
+    }
+  ]
+}

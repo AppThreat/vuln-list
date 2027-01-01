@@ -1,0 +1,65 @@
+{
+  "id": "ANSA-2026:1439",
+  "title": "ANSA-2026:1439: 389-ds-base security update (Critical)",
+  "product": "Anolis 8",
+  "issued": "2026-09-23",
+  "updated": "2026-09-23 13:48:38",
+  "severity": "Critical",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-18355:\nA heap buffer overflow flaw was found in the SASL I/O layer of 389 Directory Server (389-ds-base). In sasl_io_start_packet(), the wrapped-record length read from the wire is validated only against an upper bound. A small wire length (0, 1, or 2) produces an encrypted_buffer_count below the already-consumed encrypted_buffer_offset, causing an unsigned subtraction underflow in sasl_io_read_packet(). PR_Recv is then requested to read approximately 4 GiB into a 1024-byte heap buffer, resulting in a heap buffer overflow with attacker-controlled content. After a successful SASL bind with integrity protection (SSF \u003e 0), a remote authenticated attacker can cause a denial of service or potentially achieve remote code execution. This flaw is distinct from CVE-2026-11774, whose fix only guards against upper-bound overflow.\n\nCVE-2026-18453:\nA flaw was found in 389 Directory Server. A missing NULL pointer check in the paged results handling of op_shared_search allows an unauthenticated remote attacker to crash the LDAP server by sending a crafted sequence of search requests using the USE_ONE_BACKEND control, resulting in denial of service.\n\nCVE-2026-18922:\nA flaw was found in 389 Directory Server. During SASL PLAIN authentication, a stale identity carried in a Cyrus SASL auxiliary property from a prior failed bind attempt can be installed on a connection following a subsequent, unrelated successful bind, regardless of which SASL mechanism completes that second bind. An attacker can send a SASL PLAIN bind as cn=Directory Manager with an incorrect password, then complete a SASL ANONYMOUS bind on the same connection, causing the server to grant Directory Manager authority without any valid credentials. A variant using a valid low-privileged account's own successful bind instead of an anonymous one is also possible.\n\nCVE-2026-76560:\nA flaw was found in 389 Directory Server. The SELFDN ACI bind-rule evaluator incorrectly matches an anonymous LDAP client's empty bind DN against an empty stored attribute value, allowing an unauthenticated client to satisfy access control checks intended to require a matching authenticated identity. This can allow an anonymous LDAP client to perform an operation, such as adding or modifying a directory entry, that a SELFDN-based ACI intended to restrict to a specific authenticated user.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-18355",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-18453",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-18922",
+      "cvss3": "9.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-76560",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "389-ds-base",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "28.0.1.module+an8.10.0+11467+8136e48c"
+    },
+    {
+      "name": "389-ds-base-devel",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "28.0.1.module+an8.10.0+11467+8136e48c"
+    },
+    {
+      "name": "389-ds-base-legacy-tools",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "28.0.1.module+an8.10.0+11467+8136e48c"
+    },
+    {
+      "name": "389-ds-base-libs",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "28.0.1.module+an8.10.0+11467+8136e48c"
+    },
+    {
+      "name": "389-ds-base-snmp",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "28.0.1.module+an8.10.0+11467+8136e48c"
+    },
+    {
+      "name": "python3-lib389",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "28.0.1.module+an8.10.0+11467+8136e48c"
+    }
+  ]
+}

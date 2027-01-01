@@ -1,0 +1,335 @@
+{
+  "id": "ANSA-2025:0645",
+  "title": "ANSA-2025:0645: qemu security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2025-09-18",
+  "updated": "2025-09-18 14:33:49",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2024-26327:\nAn issue was discovered in QEMU 7.1.0 through 8.2.1. register_vfs in hw/pci/pcie_sriov.c mishandles the situation where a guest writes NumVFs greater than TotalVFs, leading to a buffer overflow in VF implementations.\n\nCVE-2024-26328:\nAn issue was discovered in QEMU 7.1.0 through 8.2.1. register_vfs in hw/pci/pcie_sriov.c does not set NumVFs to PCI_SRIOV_TOTAL_VF, and thus interaction with hw/nvme/ctrl.c is mishandled.\n\nCVE-2024-3446:\nA double free vulnerability was found in QEMU virtio devices (virtio-gpu, virtio-serial-bus, virtio-crypto), where the mem_reentrancy_guard flag insufficiently protects against DMA reentrancy issues. This issue could allow a malicious privileged guest user to crash the QEMU process on the host, resulting in a denial of service or allow arbitrary code execution within the context of the QEMU process on the host.\n\nCVE-2024-3567:\nA flaw was found in QEMU. An assertion failure was present in the update_sctp_checksum() function in hw/net/net_tx_pkt.c when trying to calculate the checksum of a short-sized fragmented packet. This flaw allows a malicious guest to crash QEMU and cause a denial of service condition.\n\nCVE-2024-7409:\nA flaw was found in the QEMU NBD Server. This vulnerability allows a denial of service (DoS) attack via improper synchronization during socket closure when a client keeps a socket open as the server is taken offline.\n\nCVE-2024-7730:\nA heap buffer overflow was found in the virtio-snd device in QEMU. When reading input audio in the virtio-snd input callback, virtio_snd_pcm_in_cb, the function did not check whether the iov can fit the data buffer. This issue can trigger an out-of-bounds write if the size of the virtio queue element is equal to virtio_snd_pcm_status, which makes the available space for audio data zero.\n\nCVE-2024-6505:\nA flaw was found in the virtio-net device in QEMU. When enabling the RSS feature on the virtio-net network card, the indirections_table data within RSS becomes controllable. Setting excessively large values may cause an index out-of-bounds issue, potentially resulting in heap overflow access. This flaw allows a privileged user in the guest to crash the QEMU process on the host.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-26327",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-26328",
+      "cvss3": "4.7/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-3446",
+      "cvss3": "8.2/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2024-3567",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-6505",
+      "cvss3": "6.8/CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-7409",
+      "cvss3": "7.5/CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-7730",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "qemu",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-audio-alsa",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-audio-dbus",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-audio-oss",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-audio-pa",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-audio-spice",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-block-curl",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-block-dmg",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-block-gluster",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-block-iscsi",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-block-rbd",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-block-ssh",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-char-baum",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-char-spice",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-common",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-device-display-qxl",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-device-display-virtio-gpu",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-device-display-virtio-gpu-ccw",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-device-display-virtio-gpu-pci",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-device-display-virtio-vga",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-device-display-virtio-vga-gl",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-device-usb-host",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-device-usb-redirect",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-device-usb-smartcard",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-docs",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-guest-agent",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-img",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-kvm",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-kvm-core",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-pr-helper",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-system-aarch64",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-system-aarch64-core",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-system-loongarch64",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-system-loongarch64-core",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-system-riscv",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-system-riscv-core",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-system-x86",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-system-x86-core",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-tests",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-tools",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-ui-curses",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-ui-dbus",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-ui-egl-headless",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-ui-gtk",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-ui-opengl",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-ui-spice-app",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-ui-spice-core",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-user",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    },
+    {
+      "name": "qemu-user-binfmt",
+      "epoch": "2",
+      "version": "8.2.0",
+      "release": "33.an23"
+    }
+  ]
+}

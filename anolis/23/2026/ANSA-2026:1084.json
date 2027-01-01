@@ -1,0 +1,77 @@
+{
+  "id": "ANSA-2026:1084",
+  "title": "ANSA-2026:1084: krb5 security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-08-05",
+  "updated": "2026-08-05 12:09:13",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-11850:\nAn integer underflow vulnerability was found in MIT krb5 in the berval2tl_data() function in plugins/kdb/ldap/libkdb_ldap/ldap_principal2.c. The function performs an unsigned subtraction (bv_len - 2) without a prior bounds check. When bv_len is 0 or 1, the subtraction wraps to a large value which is then truncated to uint16_t, yielding 0xFFFE (65534) or 0xFFFF (65535). The subsequent malloc succeeds and memcpy reads up to 65534 bytes from a 0-1 byte buffer, resulting in a heap out-of-bounds read.\nThe attack vector involves a malicious or compromised LDAP KDB backend returning a krbExtraData attribute with bv_len \u003c 2, triggering the underflow when the KDC or kadmind reads principal data.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-11850",
+      "cvss3": "5.0/CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:L/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "krb5",
+      "epoch": "0",
+      "version": "1.21.2",
+      "release": "7.an23"
+    },
+    {
+      "name": "krb5-devel",
+      "epoch": "0",
+      "version": "1.21.2",
+      "release": "7.an23"
+    },
+    {
+      "name": "krb5-doc",
+      "epoch": "0",
+      "version": "1.21.2",
+      "release": "7.an23"
+    },
+    {
+      "name": "krb5-libs",
+      "epoch": "0",
+      "version": "1.21.2",
+      "release": "7.an23"
+    },
+    {
+      "name": "krb5-pkinit",
+      "epoch": "0",
+      "version": "1.21.2",
+      "release": "7.an23"
+    },
+    {
+      "name": "krb5-server",
+      "epoch": "0",
+      "version": "1.21.2",
+      "release": "7.an23"
+    },
+    {
+      "name": "krb5-server-ldap",
+      "epoch": "0",
+      "version": "1.21.2",
+      "release": "7.an23"
+    },
+    {
+      "name": "krb5-tests",
+      "epoch": "0",
+      "version": "1.21.2",
+      "release": "7.an23"
+    },
+    {
+      "name": "krb5-workstation",
+      "epoch": "0",
+      "version": "1.21.2",
+      "release": "7.an23"
+    },
+    {
+      "name": "libkadm5",
+      "epoch": "0",
+      "version": "1.21.2",
+      "release": "7.an23"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "ANSA-2024:0389",
+  "title": "ANSA-2024:0389: kernel security and bug fix update (Important)",
+  "product": "Anolis 7",
+  "issued": "2024-04-28",
+  "updated": "2024-04-28 14:57:30",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 7 that fix the following vulnerabilities:\n\nCVE-2022-42896:\nThere are use-after-free vulnerabilities in the Linux kernel's net/bluetooth/l2cap_core.c's l2cap_connect and l2cap_le_connect_req functions which may allow code execution and leaking kernel memory (respectively) remotely via Bluetooth. A remote attacker could execute code leaking kernel memory via Bluetooth if within proximity of the victim.\nWe recommend upgrading past commit   https://www.google.com/url  https://github.com/torvalds/linux/commit/711f8c3fb3db61897080468586b970c87c61d9e4 https://www.google.com/url\n\nCVE-2023-38409:\nAn issue was discovered in set_con2fb_map in drivers/video/fbdev/core/fbcon.c in the Linux kernel before 6.2.12. Because an assignment occurs only for the first vc, the fbcon_registered_fb and fbcon_display arrays can be desynchronized in fbcon_mode_deleted (the con2fb_map points at the old fb_info).\n\nCVE-2023-45871:\nAn issue was discovered in drivers/net/ethernet/intel/igb/igb_main.c in the IGB driver in the Linux kernel before 6.5.3. A buffer size may not be adequate for frames larger than the MTU.\n\nCVE-2023-4921:\nA use-after-free vulnerability in the Linux kernel's net/sched: sch_qfq component can be exploited to achieve local privilege escalation.\nWhen the plug qdisc is used as a class of the qfq qdisc, sending network packets triggers use-after-free in qfq_dequeue() due to the incorrect .peek handler of sch_plug and lack of error checking in agg_dequeue().\nWe recommend upgrading past commit 8fc134fee27f2263988ae38920bc03da416b03d8.\n\nCVE-2024-1086:\nA use-after-free vulnerability in the Linux kernel's netfilter: nf_tables component can be exploited to achieve local privilege escalation.\nThe nft_verdict_init() function allows positive values as drop error within the hook verdict, and hence the nf_hook_slow() function can cause a double free vulnerability when NF_DROP is issued with a drop error which resembles NF_ACCEPT.\nWe recommend upgrading past commit f342de4e2f33e0e39165d8639387aa6c19dff660.\n\nCVE-2024-26602:\nIn the Linux kernel, the following vulnerability has been resolved:\nsched/membarrier: reduce the ability to hammer on sys_membarrier\nOn some systems, sys_membarrier can be very expensive, causing overall\nslowdowns for everything.  So put a lock on the path in order to\nserialize the accesses to prevent the ability for this to be called at\ntoo high of a frequency and saturate the machine.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2022-42896",
+      "cvss3": "8.1/CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+    },
+    {
+      "id": "CVE-2023-38409",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2023-45871",
+      "cvss3": "7.5/CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2023-4921",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2024-1086",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2024-26602",
+      "cvss3": "4.7/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.114.2.0.1.an7"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.114.2.0.1.an7"
+    },
+    {
+      "name": "kernel-abi-whitelists",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.114.2.0.1.an7"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.114.2.0.1.an7"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.114.2.0.1.an7"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.114.2.0.1.an7"
+    },
+    {
+      "name": "kernel-doc",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.114.2.0.1.an7"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.114.2.0.1.an7"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.114.2.0.1.an7"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.114.2.0.1.an7"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.114.2.0.1.an7"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.114.2.0.1.an7"
+    },
+    {
+      "name": "python-perf",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.114.2.0.1.an7"
+    }
+  ]
+}

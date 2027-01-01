@@ -1,0 +1,23 @@
+{
+  "id": "ANSA-2024:0432",
+  "title": "ANSA-2024:0432: grafana-pcp security and bug fix update (Important)",
+  "product": "Anolis 8",
+  "issued": "2024-06-05",
+  "updated": "2024-06-05 14:12:11",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2024-1394:\nA memory leak flaw was found in Golang in the RSA encrypting/decrypting code, which might lead to a resource exhaustion vulnerability using attacker-controlled inputs​. The memory leak happens in github.com/golang-fips/openssl/openssl/rsa.go#L113. The objects leaked are pkey​ and ctx​. That function uses named return parameters to free pkey​ and ctx​ if there is an error initializing the context or setting the different properties. All return statements related to error cases follow the \"return nil, nil, fail(...)\" pattern, meaning that pkey​ and ctx​ will be nil inside the deferred function that should free them.",
+  "cves": [
+    {
+      "id": "CVE-2024-1394",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "grafana-pcp",
+      "epoch": "0",
+      "version": "5.1.1",
+      "release": "2.0.1.an8"
+    }
+  ]
+}

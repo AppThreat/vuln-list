@@ -1,0 +1,49 @@
+{
+  "id": "ANSA-2026:1931",
+  "title": "ANSA-2026:1931: libmodulemd security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2026-12-09",
+  "updated": "2026-12-09 14:54:23",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-92822:\nA flaw was found in libmodulemd. When parsing module metadata, the xmd field is converted into nested GVariant values through recursive YAML mapping and sequence helpers without a recursion-depth or node-count limit. An attacker who can supply crafted modulemd YAML with deeply nested xmd content can cause stack exhaustion or excessive resource consumption, resulting in a denial of service.\n\nCVE-2026-92823:\nA flaw was found in libmodulemd. In builds with rpmio support enabled, compressed modulemd YAML is decompressed through a custom read handler that does not enforce a cumulative decompressed-size limit before parsing. An attacker who can supply a highly compressible compressed YAML file can cause excessive CPU and memory consumption, resulting in a denial of service.\n\nCVE-2026-92824:\nA flaw was found in libmodulemd. In the module stream v2 rpm-map emission path, an inner loop incorrectly uses the count of digest algorithms as its bound instead of the number of checksums in the current digest table. Crafted modulemd v2 metadata with multiple digest types can trigger an out-of-bounds read during YAML serialization, typically causing a crash and resulting in a denial of service.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-92822",
+      "cvss3": "6.2/CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-92823",
+      "cvss3": "6.2/CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-92824",
+      "cvss3": "6.2/CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "libmodulemd",
+      "epoch": "0",
+      "version": "2.13.0",
+      "release": "2.0.1.an8"
+    },
+    {
+      "name": "libmodulemd-devel",
+      "epoch": "0",
+      "version": "2.13.0",
+      "release": "2.0.1.an8"
+    },
+    {
+      "name": "libmodulemd1",
+      "epoch": "0",
+      "version": "1.8.16",
+      "release": "0.2.13.0.2.0.1.an8"
+    },
+    {
+      "name": "python3-libmodulemd",
+      "epoch": "0",
+      "version": "2.13.0",
+      "release": "2.0.1.an8"
+    }
+  ]
+}

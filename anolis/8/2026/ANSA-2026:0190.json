@@ -1,0 +1,173 @@
+{
+  "id": "ANSA-2026:0190",
+  "title": "ANSA-2026:0190: kernel  security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2026-02-11",
+  "updated": "2026-02-11 15:45:07",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2022-50865:\nIn the Linux kernel, the following vulnerability has been resolved:\ntcp: fix a signed-integer-overflow bug in tcp_add_backlog()\nThe type of sk_rcvbuf and sk_sndbuf in struct sock is int, and\nin tcp_add_backlog(), the variable limit is caculated by adding\nsk_rcvbuf, sk_sndbuf and 64 * 1024, it may exceed the max value\nof int and overflow. This patch reduces the limit budget by\nhalving the sndbuf to solve this issue since ACK packets are much\nsmaller than the payload.\n\nCVE-2024-26766:\nIn the Linux kernel, the following vulnerability has been resolved:\nIB/hfi1: Fix sdma.h tx-\u003enum_descs off-by-one error\nUnfortunately the commit `fd8958efe877` introduced another error\ncausing the `descs` array to overflow. This reults in further crashes\neasily reproducible by `sendmsg` system call.\n[ 1080.836473] general protection fault, probably for non-canonical address 0x400300015528b00a: 0000 [#1] PREEMPT SMP PTI\n[ 1080.869326] RIP: 0010:hfi1_ipoib_build_ib_tx_headers.constprop.0+0xe1/0x2b0 [hfi1]\n--\n[ 1080.974535] Call Trace:\n[ 1080.976990]  \u003cTASK\u003e\n[ 1081.021929]  hfi1_ipoib_send_dma_common+0x7a/0x2e0 [hfi1]\n[ 1081.027364]  hfi1_ipoib_send_dma_list+0x62/0x270 [hfi1]\n[ 1081.032633]  hfi1_ipoib_send+0x112/0x300 [hfi1]\n[ 1081.042001]  ipoib_start_xmit+0x2a9/0x2d0 [ib_ipoib]\n[ 1081.046978]  dev_hard_start_xmit+0xc4/0x210\n--\n[ 1081.148347]  __sys_sendmsg+0x59/0xa0\ncrash\u003e ipoib_txreq 0xffff9cfeba229f00\nstruct ipoib_txreq {\ntxreq = {\nlist = {\nnext = 0xffff9cfeba229f00,\nprev = 0xffff9cfeba229f00\n},\ndescp = 0xffff9cfeba229f40,\ncoalesce_buf = 0x0,\nwait = 0xffff9cfea4e69a48,\ncomplete = 0xffffffffc0fe0760 \u003chfi1_ipoib_sdma_complete\u003e,\npacket_len = 0x46d,\ntlen = 0x0,\nnum_desc = 0x0,\ndesc_limit = 0x6,\nnext_descq_idx = 0x45c,\ncoalesce_idx = 0x0,\nflags = 0x0,\ndescs = {{\nqw = {0x8024000120dffb00, 0x4}  # SDMA_DESC0_FIRST_DESC_FLAG (bit 63)\n}, {\nqw = {  0x3800014231b108, 0x4}\n}, {\nqw = { 0x310000e4ee0fcf0, 0x8}\n}, {\nqw = {  0x3000012e9f8000, 0x8}\n}, {\nqw = {  0x59000dfb9d0000, 0x8}\n}, {\nqw = {  0x78000e02e40000, 0x8}\n}}\n},\nsdma_hdr =  0x400300015528b000,  \u003c\u003c\u003c invalid pointer in the tx request structure\nsdma_status = 0x0,                   SDMA_DESC0_LAST_DESC_FLAG (bit 62)\ncomplete = 0x0,\npriv = 0x0,\ntxq = 0xffff9cfea4e69880,\nskb = 0xffff9d099809f400\n}\nIf an SDMA send consists of exactly 6 descriptors and requires dword\npadding (in the 7th descriptor), the sdma_txreq descriptor array is not\nproperly expanded and the packet will overflow into the container\nstructure. This results in a panic when the send completion runs. The\nexact panic varies depending on what elements of the container structure\nget corrupted. The fix is to use the correct expression in\n_pad_sdma_tx_descs() to test the need to expand the descriptor array.\nWith this patch the crashes are no longer reproducible and the machine is\nstable.\n\nCVE-2025-38022:\nIn the Linux kernel, the following vulnerability has been resolved:\nRDMA/core: Fix \"KASAN: slab-use-after-free Read in ib_register_device\" problem\nCall Trace:\n__dump_stack lib/dump_stack.c:94 [inline]\ndump_stack_lvl+0x116/0x1f0 lib/dump_stack.c:120\nprint_address_description mm/kasan/report.c:408 [inline]\nprint_report+0xc3/0x670 mm/kasan/report.c:521\nkasan_report+0xe0/0x110 mm/kasan/report.c:634\nstrlen+0x93/0xa0 lib/string.c:420\n__fortify_strlen include/linux/fortify-string.h:268 [inline]\nget_kobj_path_length lib/kobject.c:118 [inline]\nkobject_get_path+0x3f/0x2a0 lib/kobject.c:158\nkobject_uevent_env+0x289/0x1870 lib/kobject_uevent.c:545\nib_register_device drivers/infiniband/core/device.c:1472 [inline]\nib_register_device+0x8cf/0xe00 drivers/infiniband/core/device.c:1393\nrxe_register_device+0x275/0x320 drivers/infiniband/sw/rxe/rxe_verbs.c:1552\nrxe_net_add+0x8e/0xe0 drivers/infiniband/sw/rxe/rxe_net.c:550\nrxe_newlink+0x70/0x190 drivers/infiniband/sw/rxe/rxe.c:225\nnldev_newlink+0x3a3/0x680 drivers/infiniband/core/nldev.c:1796\nrdma_nl_rcv_msg+0x387/0x6e0 drivers/infiniband/core/netlink.c:195\nrdma_nl_rcv_skb.constprop.0.isra.0+0x2e5/0x450\nnetlink_unicast_kernel net/netlink/af_netlink.c:1313 [inline]\nnetlink_unicast+0x53a/0x7f0 net/netlink/af_netlink.c:1339\nnetlink_sendmsg+0x8d1/0xdd0 net/netlink/af_netlink.c:1883\nsock_sendmsg_nosec net/socket.c:712 [inline]\n__sock_sendmsg net/socket.c:727 [inline]\n____sys_sendmsg+0xa95/0xc70 net/socket.c:2566\n___sys_sendmsg+0x134/0x1d0 net/socket.c:2620\n__sys_sendmsg+0x16d/0x220 net/socket.c:2652\ndo_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]\ndo_syscall_64+0xcd/0x260 arch/x86/entry/syscall_64.c:94\nentry_SYSCALL_64_after_hwframe+0x77/0x7f\nThis problem is similar to the problem that the\ncommit 1d6a9e7449e2 (\"RDMA/core: Fix use-after-free when rename device name\")\nfixes.\nThe root cause is: the function ib_device_rename() renames the name with\nlock. But in the function kobject_uevent(), this name is accessed without\nlock protection at the same time.\nThe solution is to add the lock protection when this name is accessed in\nthe function kobject_uevent().\n\nCVE-2025-38024:\nIn the Linux kernel, the following vulnerability has been resolved:\nRDMA/rxe: Fix slab-use-after-free Read in rxe_queue_cleanup bug\nCall Trace:\n\u003cTASK\u003e\n__dump_stack lib/dump_stack.c:94 [inline]\ndump_stack_lvl+0x7d/0xa0 lib/dump_stack.c:120\nprint_address_description mm/kasan/report.c:378 [inline]\nprint_report+0xcf/0x610 mm/kasan/report.c:489\nkasan_report+0xb5/0xe0 mm/kasan/report.c:602\nrxe_queue_cleanup+0xd0/0xe0 drivers/infiniband/sw/rxe/rxe_queue.c:195\nrxe_cq_cleanup+0x3f/0x50 drivers/infiniband/sw/rxe/rxe_cq.c:132\n__rxe_cleanup+0x168/0x300 drivers/infiniband/sw/rxe/rxe_pool.c:232\nrxe_create_cq+0x22e/0x3a0 drivers/infiniband/sw/rxe/rxe_verbs.c:1109\ncreate_cq+0x658/0xb90 drivers/infiniband/core/uverbs_cmd.c:1052\nib_uverbs_create_cq+0xc7/0x120 drivers/infiniband/core/uverbs_cmd.c:1095\nib_uverbs_write+0x969/0xc90 drivers/infiniband/core/uverbs_main.c:679\nvfs_write fs/read_write.c:677 [inline]\nvfs_write+0x26a/0xcc0 fs/read_write.c:659\nksys_write+0x1b8/0x200 fs/read_write.c:731\ndo_syscall_x64 arch/x86/entry/common.c:52 [inline]\ndo_syscall_64+0xaa/0x1b0 arch/x86/entry/common.c:83\nentry_SYSCALL_64_after_hwframe+0x77/0x7f\nIn the function rxe_create_cq, when rxe_cq_from_init fails, the function\nrxe_cleanup will be called to handle the allocated resources. In fact,\nsome memory resources have already been freed in the function\nrxe_cq_from_init. Thus, this problem will occur.\nThe solution is to let rxe_cleanup do all the work.\n\nCVE-2025-38415:\nIn the Linux kernel, the following vulnerability has been resolved:\nSquashfs: check return result of sb_min_blocksize\nSyzkaller reports an \"UBSAN: shift-out-of-bounds in squashfs_bio_read\" bug.\nSyzkaller forks multiple processes which after mounting the Squashfs\nfilesystem, issues an ioctl(\"/dev/loop0\", LOOP_SET_BLOCK_SIZE, 0x8000). \nNow if this ioctl occurs at the same time another process is in the\nprocess of mounting a Squashfs filesystem on /dev/loop0, the failure\noccurs.  When this happens the following code in squashfs_fill_super()\nfails.\n----\nmsblk-\u003edevblksize = sb_min_blocksize(sb, SQUASHFS_DEVBLK_SIZE);\nmsblk-\u003edevblksize_log2 = ffz(~msblk-\u003edevblksize);\n----\nsb_min_blocksize() returns 0, which means msblk-\u003edevblksize is set to 0.\nAs a result, ffz(~msblk-\u003edevblksize) returns 64, and msblk-\u003edevblksize_log2\nis set to 64.\nThis subsequently causes the\nUBSAN: shift-out-of-bounds in fs/squashfs/block.c:195:36\nshift exponent 64 is too large for 64-bit type 'u64' (aka\n'unsigned long long')\nThis commit adds a check for a 0 return by sb_min_blocksize().\n\nCVE-2025-38459:\nIn the Linux kernel, the following vulnerability has been resolved:\natm: clip: Fix infinite recursive call of clip_push().\nsyzbot reported the splat below. [0]\nThis happens if we call ioctl(ATMARP_MKIP) more than once.\nDuring the first call, clip_mkip() sets clip_push() to vcc-\u003epush(),\nand the second call copies it to clip_vcc-\u003eold_push().\nLater, when the socket is close()d, vcc_destroy_socket() passes\nNULL skb to clip_push(), which calls clip_vcc-\u003eold_push(),\ntriggering the infinite recursion.\nLet's prevent the second ioctl(ATMARP_MKIP) by checking\nvcc-\u003euser_back, which is allocated by the first call as clip_vcc.\nNote also that we use lock_sock() to prevent racy calls.\n[0]:\nBUG: TASK stack guard page was hit at ffffc9000d66fff8 (stack is ffffc9000d670000..ffffc9000d678000)\nOops: stack guard page: 0000 [#1] SMP KASAN NOPTI\nCPU: 0 UID: 0 PID: 5322 Comm: syz.0.0 Not tainted 6.16.0-rc4-syzkaller #0 PREEMPT(full)\nHardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2~bpo12+1 04/01/2014\nRIP: 0010:clip_push+0x5/0x720 net/atm/clip.c:191\nCode: e0 8f aa 8c e8 1c ad 5b fa eb ae 66 2e 0f 1f 84 00 00 00 00 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f 1e fa 55 \u003c41\u003e 57 41 56 41 55 41 54 53 48 83 ec 20 48 89 f3 49 89 fd 48 bd 00\nRSP: 0018:ffffc9000d670000 EFLAGS: 00010246\nRAX: 1ffff1100235a4a5 RBX: ffff888011ad2508 RCX: ffff8880003c0000\nRDX: 0000000000000000 RSI: 0000000000000000 RDI: ffff888037f01000\nRBP: dffffc0000000000 R08: ffffffff8fa104f7 R09: 1ffffffff1f4209e\nR10: dffffc0000000000 R11: ffffffff8a99b300 R12: ffffffff8a99b300\nR13: ffff888037f01000 R14: ffff888011ad2500 R15: ffff888037f01578\nFS:  000055557ab6d500(0000) GS:ffff88808d250000(0000) knlGS:0000000000000000\nCS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033\nCR2: ffffc9000d66fff8 CR3: 0000000043172000 CR4: 0000000000352ef0\nCall Trace:\n\u003cTASK\u003e\nclip_push+0x6dc/0x720 net/atm/clip.c:200\nclip_push+0x6dc/0x720 net/atm/clip.c:200\nclip_push+0x6dc/0x720 net/atm/clip.c:200\n...\nclip_push+0x6dc/0x720 net/atm/clip.c:200\nclip_push+0x6dc/0x720 net/atm/clip.c:200\nclip_push+0x6dc/0x720 net/atm/clip.c:200\nvcc_destroy_socket net/atm/common.c:183 [inline]\nvcc_release+0x157/0x460 net/atm/common.c:205\n__sock_release net/socket.c:647 [inline]\nsock_close+0xc0/0x240 net/socket.c:1391\n__fput+0x449/0xa70 fs/file_table.c:465\ntask_work_run+0x1d1/0x260 kernel/task_work.c:227\nresume_user_mode_work include/linux/resume_user_mode.h:50 [inline]\nexit_to_user_mode_loop+0xec/0x110 kernel/entry/common.c:114\nexit_to_user_mode_prepare include/linux/entry-common.h:330 [inline]\nsyscall_exit_to_user_mode_work include/linux/entry-common.h:414 [inline]\nsyscall_exit_to_user_mode include/linux/entry-common.h:449 [inline]\ndo_syscall_64+0x2bd/0x3b0 arch/x86/entry/syscall_64.c:100\nentry_SYSCALL_64_after_hwframe+0x77/0x7f\nRIP: 0033:0x7ff31c98e929\nCode: ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 40 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 \u003c48\u003e 3d 01 f0 ff ff 73 01 c3 48 c7 c1 a8 ff ff ff f7 d8 64 89 01 48\nRSP: 002b:00007fffb5aa1f78 EFLAGS: 00000246 ORIG_RAX: 00000000000001b4\nRAX: 0000000000000000 RBX: 0000000000012747 RCX: 00007ff31c98e929\nRDX: 0000000000000000 RSI: 000000000000001e RDI: 0000000000000003\nRBP: 00007ff31cbb7ba0 R08: 0000000000000001 R09: 0000000db5aa226f\nR10: 00007ff31c7ff030 R11: 0000000000000246 R12: 00007ff31cbb608c\nR13: 00007ff31cbb6080 R14: ffffffffffffffff R15: 00007fffb5aa2090\n\u003c/TASK\u003e\nModules linked in:\n\nCVE-2025-39760:\nIn the Linux kernel, the following vulnerability has been resolved:\nusb: core: config: Prevent OOB read in SS endpoint companion parsing\nusb_parse_ss_endpoint_companion() checks descriptor type before length,\nenabling a potentially odd read outside of the buffer size.\nFix this up by checking the size first before looking at any of the\nfields in the descriptor.\n\nCVE-2025-40258:\nIn the Linux kernel, the following vulnerability has been resolved:\nmptcp: fix race condition in mptcp_schedule_work()\nsyzbot reported use-after-free in mptcp_schedule_work() [1]\nIssue here is that mptcp_schedule_work() schedules a work,\nthen gets a refcount on sk-\u003esk_refcnt if the work was scheduled.\nThis refcount will be released by mptcp_worker().\n[A] if (schedule_work(...)) {\n[B]     sock_hold(sk);\nreturn true;\n}\nProblem is that mptcp_worker() can run immediately and complete before [B]\nWe need instead :\nsock_hold(sk);\nif (schedule_work(...))\nreturn true;\nsock_put(sk);\n[1]\nrefcount_t: addition on 0; use-after-free.\nWARNING: CPU: 1 PID: 29 at lib/refcount.c:25 refcount_warn_saturate+0xfa/0x1d0 lib/refcount.c:25\nCall Trace:\n\u003cTASK\u003e\n__refcount_add include/linux/refcount.h:-1 [inline]\n__refcount_inc include/linux/refcount.h:366 [inline]\nrefcount_inc include/linux/refcount.h:383 [inline]\nsock_hold include/net/sock.h:816 [inline]\nmptcp_schedule_work+0x164/0x1a0 net/mptcp/protocol.c:943\nmptcp_tout_timer+0x21/0xa0 net/mptcp/protocol.c:2316\ncall_timer_fn+0x17e/0x5f0 kernel/time/timer.c:1747\nexpire_timers kernel/time/timer.c:1798 [inline]\n__run_timers kernel/time/timer.c:2372 [inline]\n__run_timer_base+0x648/0x970 kernel/time/timer.c:2384\nrun_timer_base kernel/time/timer.c:2393 [inline]\nrun_timer_softirq+0xb7/0x180 kernel/time/timer.c:2403\nhandle_softirqs+0x22f/0x710 kernel/softirq.c:622\n__do_softirq kernel/softirq.c:656 [inline]\nrun_ktimerd+0xcf/0x190 kernel/softirq.c:1138\nsmpboot_thread_fn+0x542/0xa60 kernel/smpboot.c:160\nkthread+0x711/0x8a0 kernel/kthread.c:463\nret_from_fork+0x4bc/0x870 arch/x86/kernel/process.c:158\nret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245\n\nCVE-2025-40271:\nIn the Linux kernel, the following vulnerability has been resolved:\nfs/proc: fix uaf in proc_readdir_de()\nPde is erased from subdir rbtree through rb_erase(), but not set the node\nto EMPTY, which may result in uaf access.  We should use RB_CLEAR_NODE()\nset the erased node to EMPTY, then pde_subdir_next() will return NULL to\navoid uaf access.\nWe found an uaf issue while using stress-ng testing, need to run testcase\ngetdent and tun in the same time.  The steps of the issue is as follows:\n1) use getdent to traverse dir /proc/pid/net/dev_snmp6/, and current\npde is tun3;\n2) in the [time windows] unregister netdevice tun3 and tun2, and erase\nthem from rbtree.  erase tun3 first, and then erase tun2.  the\npde(tun2) will be released to slab;\n3) continue to getdent process, then pde_subdir_next() will return\npde(tun2) which is released, it will case uaf access.\nCPU 0                                      |    CPU 1\n-------------------------------------------------------------------------\ntraverse dir /proc/pid/net/dev_snmp6/      |   unregister_netdevice(tun-\u003edev)   //tun3 tun2\nsys_getdents64()                           |\niterate_dir()                            |\nproc_readdir()                         |\nproc_readdir_de()                    |     snmp6_unregister_dev()\npde_get(de);                       |       proc_remove()\nread_unlock(\u0026proc_subdir_lock);    |         remove_proc_subtree()\n|           write_lock(\u0026proc_subdir_lock);\n[time window]                      |           rb_erase(\u0026root-\u003esubdir_node, \u0026parent-\u003esubdir);\n|           write_unlock(\u0026proc_subdir_lock);\nread_lock(\u0026proc_subdir_lock);      |\nnext = pde_subdir_next(de);        |\npde_put(de);                       |\nde = next;    //UAF                |\nrbtree of dev_snmp6\n|\npde(tun3)\n/    \\\nNULL  pde(tun2)\n\nCVE-2025-40322:\nIn the Linux kernel, the following vulnerability has been resolved:\nfbdev: bitblit: bound-check glyph index in bit_putcs*\nbit_putcs_aligned()/unaligned() derived the glyph pointer from the\ncharacter value masked by 0xff/0x1ff, which may exceed the actual font's\nglyph count and read past the end of the built-in font array.\nClamp the index to the actual glyph count before computing the address.\nThis fixes a global out-of-bounds read reported by syzbot.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2022-50865",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-26766",
+      "cvss3": "4.4/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2025-38022",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2025-38024",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:H"
+    },
+    {
+      "id": "CVE-2025-38415",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-38459",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-39760",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2025-40258",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-40271",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-40322",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-abi-stablelists",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-cross-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-doc",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.100.1.0.1.an8"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ANSA-2023:0563",
+  "title": "ANSA-2023:0563: curl security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2023-10-12",
+  "updated": "2023-10-12 16:57:55",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2023-38039:\nWhen curl retrieves an HTTP response, it stores the incoming headers so that they can be accessed later via the libcurl headers API. However, curl did not have a limit in how many or how large headers it would accept in a response, allowing a malicious server to stream an endless series of headers and eventually cause curl to run out of heap memory.\n\nCVE-2023-38545:\nA heap-based buffer overflow flaw was found in the SOCKS5 proxy handshake in the Curl package. If Curl is unable to resolve the address itself, it passes the hostname to the SOCKS5 proxy. However, the maximum length of the hostname that can be passed is 255 bytes. If the hostname is longer, then Curl switches to the local name resolving and passes the resolved address only to the proxy. The local variable that instructs Curl to \"let the host resolve the name\" could obtain the wrong value during a slow SOCKS5 handshake, resulting in the too-long hostname being copied to the target buffer instead of the resolved address, which was not the intended behavior.\n\nCVE-2023-38546:\nA flaw was found in the Curl package. This flaw allows an attacker to insert cookies into a running program using libcurl if the specific series of conditions are met.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2023-38039",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2023-38545",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2023-38546",
+      "cvss3": "5.0/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "curl",
+      "version": "8.4.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "curl-doc",
+      "version": "8.4.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "curl-minimal",
+      "version": "8.4.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "libcurl",
+      "version": "8.4.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "libcurl-devel",
+      "version": "8.4.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "libcurl-minimal",
+      "version": "8.4.0",
+      "release": "1.an23"
+    }
+  ]
+}

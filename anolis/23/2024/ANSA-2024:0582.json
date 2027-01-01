@@ -1,0 +1,47 @@
+{
+  "id": "ANSA-2024:0582",
+  "title": "ANSA-2024:0582: openssl security update (Low)",
+  "product": "Anolis 23",
+  "issued": "2024-07-05",
+  "updated": "2024-07-05 18:22:13",
+  "severity": "Low",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2023-6237:\nIssue summary: Checking excessively long invalid RSA public keys may take\na long time.\nImpact summary: Applications that use the function EVP_PKEY_public_check()\nto check RSA public keys may experience long delays. Where the key that\nis being checked has been obtained from an untrusted source this may lead\nto a Denial of Service.\nWhen function EVP_PKEY_public_check() is called on RSA public keys,\na computation is done to confirm that the RSA modulus, n, is composite.\nFor valid RSA keys, n is a product of two or more large primes and this\ncomputation completes quickly. However, if n is an overly large prime,\nthen this computation would take a long time.\nAn application that calls EVP_PKEY_public_check() and supplies an RSA key\nobtained from an untrusted source could be vulnerable to a Denial of Service\nattack.\nThe function EVP_PKEY_public_check() is not called from other OpenSSL\nfunctions however it is called from the OpenSSL pkey command line\napplication. For that reason that application is also vulnerable if used\nwith the '-pubin' and '-check' options on untrusted data.\nThe OpenSSL SSL/TLS implementation is not affected by this issue.\nThe OpenSSL 3.0 and 3.1 FIPS providers are affected by this issue.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2023-6237",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "openssl",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "5.an23"
+    },
+    {
+      "name": "openssl-devel",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "5.an23"
+    },
+    {
+      "name": "openssl-doc",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "5.an23"
+    },
+    {
+      "name": "openssl-libs",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "5.an23"
+    },
+    {
+      "name": "openssl-perl",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "5.an23"
+    }
+  ]
+}

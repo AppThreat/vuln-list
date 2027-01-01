@@ -1,0 +1,279 @@
+{
+  "id": "ANSA-2026:1833",
+  "title": "ANSA-2026:1833: php:7.4 security update (Critical)",
+  "product": "Anolis 8",
+  "issued": "2026-12-02",
+  "updated": "2026-12-02 18:34:41",
+  "severity": "Critical",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-126714:\nPartially overwritten session files can lead to remote code execution.\nThe files session save handler, which is the default, writes updated session data into the existing session file without first clearing it. If a write is interrupted, the file can contain the beginning of the new session followed by the end of the old one, and bytes of an ordinary string can later be unserialized as objects. An attacker who can influence the session data, for example through session upload progress, and interrupt a write at a suitable point may inject objects, which can lead to code execution when the application contains a suitable gadget chain. Session data can also be corrupted.\nThis issue affects PHP versions before 8.2.36, 8.3.* before 8.3.37, 8.4.* before 8.4.28 and 8.5.* before 8.5.13.\n\nCVE-2026-127960:\nDenial of service through folded HTTP response headers.\nThe HTTP stream wrapper joins each continuation line of a folded response header to the accumulated value by allocating a new string and copying the whole value, so a response with many short continuation lines takes disproportionate CPU time to parse. An attacker who controls an HTTP or HTTPS response fetched through file_get_contents(), fopen() or other stream functions, by making the application request a chosen URL or by influencing a server it already contacts, can keep PHP workers busy. Repeated or concurrent requests can cause a denial of service.\nThis issue affects PHP versions from 8.1.32 through 8.1.34, from 8.2.28 before 8.2.36, from 8.3.18 before 8.3.37, from 8.4.5 before 8.4.28 and 8.5.* before 8.5.13.\n\nCVE-2026-128064:\nMixed-case HTTPS and FTPS URLs can expose data in plaintext.\nThe HTTP and FTP stream wrappers recognise URL schemes case-insensitively, but enable TLS only when the scheme contains a lowercase \"s\" at a fixed position. A URL such as HTTPS:// or FTPS:// passed to file_get_contents(), fopen() or other stream functions, or received as an HTTP redirect target, is therefore handled over unencrypted HTTP or FTP. An attacker able to observe the network traffic can read data the application expected TLS to protect, including credentials, request bodies and transferred files.\nThis issue affects PHP versions before 8.2.36, 8.3.* before 8.3.37, 8.4.* before 8.4.28 and 8.5.* before 8.5.13.\n\nCVE-2026-128090:\nPHAR OpenSSL signature bypass via algorithm downgrade.\nThe Phar extension selects the signature verification method from the signature type stored in the archive, and only the OpenSSL types consult the separate .pubkey file holding the trusted public key. An attacker who can modify an OpenSSL-signed Phar archive, but not its public key file, can switch the signature type to a keyless hash such as SHA-256 with a recomputed digest, so the altered archive passes verification even with phar.require_hash enabled. An application that loads the archive may then execute attacker-controlled PHP code. Native, tar-based and zip-based phars are affected.\nThis issue affects PHP versions before 8.2.36, 8.3.* before 8.3.37, 8.4.* before 8.4.28 and 8.5.* before 8.5.13.\n\nCVE-2026-129289:\nPHP-FPM request smuggling through an unread HTTP request body.\nPHP does not discard the unread part of an HTTP request body at request shutdown when the application has opened php://input without reading it to the end. When the front end reuses backend connections, which is not the default in nginx or Apache (for example nginx with fastcgi_keep_conn on, or Apache mod_proxy_fcgi with enablereuse=on), PHP-FPM can parse the leftover bytes as a new FastCGI request. An unauthenticated remote attacker can use a single crafted multipart/form-data request to forge a backend request with chosen parameters such as SCRIPT_FILENAME, REMOTE_ADDR and PHP_ADMIN_VALUE, which can lead to execution of attacker-controlled PHP code. With LSAPI, subsequent requests on the connection can be disrupted.\nThis issue affects PHP versions before 8.2.36, 8.3.* before 8.3.37, 8.4.* before 8.4.28 and 8.5.* before 8.5.13.\n\nCVE-2026-129291:\nPHP-FPM epoll use-after-free can lead to local privilege escalation.\nWhen catch_workers_output is enabled and the epoll event backend is used, the PHP-FPM master can close a worker's output pipe in fpm_child_close() without removing the associated event, and the delayed cleanup can free the worker record while its epoll registration is still active. A later event is then dispatched through a pointer into freed memory. A local attacker who can execute PHP code in an FPM worker can crash the master or execute code with its privileges, commonly root. catch_workers_output is disabled by default but enabled in the official PHP-FPM Docker images.\nThis issue affects PHP versions from 8.1.20 through 8.1.34, from 8.2.7 before 8.2.36, 8.3.* before 8.3.37, 8.4.* before 8.4.28 and 8.5.* before 8.5.13.\n\nCVE-2026-129292:\nPHP-FPM status endpoint XSS via unescaped user and script fields.\nThe PHP-FPM full status output includes the request method, authentication user and script filename of each worker without escaping them for the HTML, XML or JSON format. When the status endpoint is enabled, an unauthenticated remote attacker can store markup in a worker's scoreboard entry with an ordinary request, for example through the username of an HTTP Basic authentication header that the web server forwards to PHP-FPM, or through the script filename where the attacker can influence it. When a user views the full status page as HTML, the injected JavaScript runs in the origin of that page. The attacker does not need access to the status endpoint. Malformed XML or JSON output can also disrupt monitoring tools.\nThis issue affects PHP versions before 8.2.36, 8.3.* before 8.3.37, 8.4.* before 8.4.28 and 8.5.* before 8.5.13.\n\nCVE-2026-129496:\nTimezone cache use-after-free can lead to remote code execution.\nIn non-thread-safe builds, a diagnostic written to a file-based error_log during module startup, for example for an invalid date.timezone value or a session configuration warning, causes the timezone cache to be allocated in startup memory that is freed while a reference to it is kept. A diagnostic raised early in the first request of a worker, such as the max_input_vars warning, then accesses the freed cache. On such a deployment an unauthenticated remote attacker can crash PHP-FPM, Apache mod_php or CGI workers with a crafted request. Arbitrary code execution may be possible and has been demonstrated with known memory addresses.\nThis issue affects PHP versions before 8.2.36, 8.3.* before 8.3.37, 8.4.* before 8.4.28 and 8.5.* before 8.5.13.\n\nCVE-2026-129506:\nSOAP use-after-free when processing DTD entity references.\nThe SOAP extension frees the document type definition (DTD) of a parsed XML document while attribute values can still refer to entities it owns, and can then read freed memory. Removing the DTD also bypasses the SOAP server's rejection of documents that contain one. An unauthenticated remote attacker who can send a crafted request to a SOAP endpoint, or who controls a WSDL or schema document loaded by the application, can crash the PHP process and cause denial of service. Memory disclosure and code execution have not been confirmed.\nThis issue affects PHP versions before 8.2.36, 8.3.* before 8.3.37, 8.4.* before 8.4.28 and 8.5.* before 8.5.13.\n\nCVE-2026-129538:\nPHP-CGI out-of-bounds read and write during PATH_INFO correction.\nThe PHP CGI binary (php-cgi), in CGI and FastCGI mode with cgi.fix_pathinfo enabled (the default), can perform an out-of-bounds read and write when the path removed from SCRIPT_FILENAME or PATH_TRANSLATED is longer than the supplied PATH_INFO, or when PATH_INFO is empty. This requires a web server mapping that passes such inconsistent values, or a FastCGI listener reachable by untrusted clients. An unauthenticated remote attacker can crash the process, may obtain process memory if the application exposes PATH_INFO or PATH_TRANSLATED, and may corrupt memory. PHP-FPM and the Apache module are not affected.\nThis issue affects PHP versions before 8.2.36, 8.3.* before 8.3.37, 8.4.* before 8.4.28 and 8.5.* before 8.5.13.\n\nCVE-2026-15353:\nSOAP information disclosure through malformed array dimensions.\nThe SOAP extension reads an uninitialized array position when decoding an encoded array whose arraySize attribute is empty, whitespace-only or non-numeric, or when such dimensions come from a WSDL definition. Four bytes of unrelated heap data can then be used as an integer key in the decoded array. An unauthenticated remote client can trigger this with a crafted request to a SoapServer endpoint, and a malicious SOAP server with a response to SoapClient. Heap memory is disclosed only if the application returns or otherwise exposes the decoded array.\nThis issue affects PHP versions before 8.2.36, 8.3.* before 8.3.37, 8.4.* before 8.4.28 and 8.5.* before 8.5.13.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-126714",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-127960",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-128064",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-128090",
+      "cvss3": "7.1/CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-129289",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-129291",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-129292",
+      "cvss3": "6.1/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-129496",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-129506",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2026-129538",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-15353",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "apcu-panel",
+      "epoch": "0",
+      "version": "5.1.18",
+      "release": "1.module+an8.10.0+11426+7a9bd789"
+    },
+    {
+      "name": "libzip",
+      "epoch": "0",
+      "version": "1.6.1",
+      "release": "1.module+an8.7.0+10886+394d5055"
+    },
+    {
+      "name": "libzip-devel",
+      "epoch": "0",
+      "version": "1.6.1",
+      "release": "1.module+an8.7.0+10886+394d5055"
+    },
+    {
+      "name": "libzip-tools",
+      "epoch": "0",
+      "version": "1.6.1",
+      "release": "1.module+an8.7.0+10886+394d5055"
+    },
+    {
+      "name": "php",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-bcmath",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-cli",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-common",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-dba",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-dbg",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-devel",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-embedded",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-enchant",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-ffi",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-fpm",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-gd",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-gmp",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-intl",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-json",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-ldap",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-mbstring",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-mysqlnd",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-odbc",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-opcache",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-pdo",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-pear",
+      "epoch": "1",
+      "version": "1.10.13",
+      "release": "1.0.1.module+an8.10.0+11426+7a9bd789"
+    },
+    {
+      "name": "php-pecl-apcu",
+      "epoch": "0",
+      "version": "5.1.18",
+      "release": "1.module+an8.10.0+11426+7a9bd789"
+    },
+    {
+      "name": "php-pecl-apcu-devel",
+      "epoch": "0",
+      "version": "5.1.18",
+      "release": "1.module+an8.10.0+11426+7a9bd789"
+    },
+    {
+      "name": "php-pecl-rrd",
+      "epoch": "0",
+      "version": "2.0.1",
+      "release": "1.module+an8.10.0+11426+7a9bd789"
+    },
+    {
+      "name": "php-pecl-xdebug",
+      "epoch": "0",
+      "version": "2.9.5",
+      "release": "1.module+an8.10.0+11426+7a9bd789"
+    },
+    {
+      "name": "php-pecl-zip",
+      "epoch": "0",
+      "version": "1.18.2",
+      "release": "1.module+an8.10.0+11426+7a9bd789"
+    },
+    {
+      "name": "php-pgsql",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-process",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-snmp",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-soap",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-xml",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    },
+    {
+      "name": "php-xmlrpc",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "9.0.1.module+an8.10.0+11565+983e7a6b"
+    }
+  ]
+}

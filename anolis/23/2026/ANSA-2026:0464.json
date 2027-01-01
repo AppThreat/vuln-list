@@ -1,0 +1,87 @@
+{
+  "id": "ANSA-2026:0464",
+  "title": "ANSA-2026:0464: golang security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-04-15",
+  "updated": "2026-04-15 11:10:51",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-32281:\nValidating certificate chains which use policies is unexpectedly inefficient when certificates in the chain contain a very large number of policy mappings, possibly causing denial of service. This only affects validation of otherwise trusted certificate chains, issued by a root CA in the VerifyOptions.Roots CertPool, or in the system certificate pool.\n\nCVE-2026-32288:\ntar.Reader can allocate an unbounded amount of memory when reading a maliciously-crafted archive containing a large number of sparse regions encoded in the \"old GNU sparse map\" format.\n\nCVE-2026-32289:\nContext was not properly tracked across template branches for JS template literals, leading to possibly incorrect escaping of content when branches were used. Additionally template actions within JS template literals did not properly track the brace depth, leading to incorrect escaping being applied. These issues could cause actions within JS template literals to be incorrectly or improperly escaped, leading to XSS vulnerabilities.\n\nCVE-2026-27143:\nArithmetic over induction variables in loops were not correctly checked for underflow or overflow. As a result, the compiler would allow for invalid indexing to occur at runtime, potentially leading to memory corruption.\n\nCVE-2026-27144:\nThe compiler is meant to unwrap pointers which are the operands of a memory move; a no-op interface conversion prevented the compiler from making the correct determination about non-overlapping moves, potentially leading to memory corruption at runtime.\n\nCVE-2026-32280:\nDuring chain building, the amount of work that is done is not correctly limited when a large number of intermediate certificates are passed in VerifyOptions.Intermediates, which can lead to a denial of service. This affects both direct users of crypto/x509 and users of crypto/tls.\n\n\nCVE-2026-32282:\nOn Linux, if the target of Root.Chmod is replaced with a symlink while the chmod operation is in progress, Chmod can operate on the target of the symlink, even when the target lies outside the root. The Linux fchmodat syscall silently ignores the AT_SYMLINK_NOFOLLOW flag, which Root.Chmod uses to avoid symlink traversal. Root.Chmod checks its target before acting and returns an error if the target is a symlink lying outside the root, so the impact is limited to cases where the target is replaced with a symlink between the check and operation.\n\nCVE-2026-27140:\nSWIG file names containing 'cgo' and well-crafted payloads could lead to code smuggling and arbitrary code execution at build time due to trust layer bypass.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-27140",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-27143",
+      "cvss3": "9.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-27144",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-32280",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-32281",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-32282",
+      "cvss3": "6.4/CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-32288",
+      "cvss3": "4.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2026-32289",
+      "cvss3": "5.4/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "golang",
+      "epoch": "0",
+      "version": "1.25.9",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-bin",
+      "epoch": "0",
+      "version": "1.25.9",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-docs",
+      "epoch": "0",
+      "version": "1.25.9",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-misc",
+      "epoch": "0",
+      "version": "1.25.9",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-shared",
+      "epoch": "0",
+      "version": "1.25.9",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-src",
+      "epoch": "0",
+      "version": "1.25.9",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-tests",
+      "epoch": "0",
+      "version": "1.25.9",
+      "release": "1.an23"
+    }
+  ]
+}

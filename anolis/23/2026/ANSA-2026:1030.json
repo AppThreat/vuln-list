@@ -1,0 +1,43 @@
+{
+  "id": "ANSA-2026:1030",
+  "title": "ANSA-2026:1030: moby security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-07-24",
+  "updated": "2026-07-24 17:20:07",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-41567:\nMoby is an open source container framework. In versions prior to 29.5.1 and in moby/moby v2 prior to v2.0.0-beta.14, when a compressed archive is uploaded to a container via `PUT /containers/{id}/archive` or piped through `docker cp -`, the daemon resolves decompression binaries (such as `xz` or `unpigz`) from the container's filesystem rather than the host's due to incorrect ordering of operations. A malicious container image containing a trojanized decompression binary can achieve arbitrary code execution with full daemon privileges, including host root UID and unrestricted capabilities, when a user uploads a compressed (xz or gzip) archive into that container. This issue is fixed in Docker Engine 29.5.1 and moby/moby v2.0.0-beta.14. Workarounds include only running containers from trusted images, using authorization plugins to restrict access to the `PUT /containers/{id}/archive` endpoint, and avoiding piping compressed archives into containers created from untrusted images\n\nCVE-2026-41568:\nMoby is an open source container framework. In Docker Engine prior to version 29.5.1, Docker Daemon versions 28.5.2 and prior, and Moby Daemon prior to version 2.0.0-beta.14, a race condition during docker cp mount setup allows a malicious container to create empty files or directories at arbitrary absolute paths on the host filesystem. This issue has been patched in Docker Engine version 29.5.1 and Moby Daemon version 2.0.0-beta.14.\n\nCVE-2026-42306:\nMoby is an open source container framework. In Docker Engine prior to version 29.5.1, Docker Daemon versions 28.5.2 and prior, and Moby Daemon prior to version 2.0.0-beta.14, a race condition during docker cp mount setup allows a malicious container to redirect a bind mount target to an arbitrary host path, potentially overwriting host files or causing denial of service. This issue has been patched in Docker Engine version 29.5.1 and Moby Daemon version 2.0.0-beta.14.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-41567",
+      "cvss3": "7.5/CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-41568",
+      "cvss3": "3.9/CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:L/A:L"
+    },
+    {
+      "id": "CVE-2026-42306",
+      "cvss3": "7.2/CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "moby",
+      "epoch": "3",
+      "version": "29.5.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "moby-client",
+      "epoch": "3",
+      "version": "29.5.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "moby-engine",
+      "epoch": "3",
+      "version": "29.5.1",
+      "release": "1.an23"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "ANSA-2026:1698",
+  "title": "ANSA-2026:1698: curl security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-11-09",
+  "updated": "2026-11-09 16:38:23",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-11856:\nSuccessfully using libcurl to do a transfer to a specific HTTP origin\n(`hostA`) with **Digest** authentication and then changing the origin to a\ndifferent one (`hostB`) for a second transfer, reusing the same handle, makes\nlibcurl wrongly pass on the  `Authorization:` header field meant for `hostA`,\nto `hostB`.\n\nCVE-2026-8458:\nlibcurl might in some circumstances reuse the wrong connection when asked to\ndo Negotiate-authenticated ones, even when they are set to use different\n'services'.\nlibcurl features a pool of recent connections so that subsequent requests can\nreuse an existing connection to avoid overhead.\nWhen reusing a connection a range of criteria must be met. Due to a logical\nerror in the code, a request that was issued by an application could\nwrongfully reuse an existing connection to the same server that was\nauthenticated using different services.\n\nCVE-2026-8924:\nA flaw in curl’s cookie parsing logic allows a malicious HTTP server to set\n'super cookies' that bypass the Public Suffix List check. This enables an\nattacker-controlled origin to inject cookies that curl subsequently scopes and\ntransmits to unrelated third-party domains.\n\nCVE-2026-8927:\nWhen reusing a libcurl handle for sequential transfers driven by\nenvironment-variable proxy configuration, libcurl fails to clear the proxy\nauthentication state between requests. Specifically, if the initial transfer\nauthenticates against `proxyA` using Digest auth, a subsequent transfer routed\nthrough `proxyB` erroneously leaks the `Proxy-Authorization:` header intended\nsolely for `proxyA`.\n\nCVE-2026-8932:\nlibcurl would reuse a previously created connection even when some mTLS config\nrelated option had been changed that should have prohibited reuse.\nlibcurl keeps previously used connections in a connection pool for subsequent\ntransfers to reuse if one of them matches the setup. However, some TLS\nsettings related to client certificates were left out from the configuration\nmatch checks, making them match too easily. In particular options related to\nthe private key.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-11856",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-8458",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-8924",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-8927",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-8932",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "curl",
+      "epoch": "0",
+      "version": "7.61.1",
+      "release": "34.0.1.an8.18"
+    },
+    {
+      "name": "curl-doc",
+      "epoch": "0",
+      "version": "7.61.1",
+      "release": "34.0.1.an8.18"
+    },
+    {
+      "name": "curl-minimal",
+      "epoch": "0",
+      "version": "7.61.1",
+      "release": "34.0.1.an8.18"
+    },
+    {
+      "name": "libcurl",
+      "epoch": "0",
+      "version": "7.61.1",
+      "release": "34.0.1.an8.18"
+    },
+    {
+      "name": "libcurl-devel",
+      "epoch": "0",
+      "version": "7.61.1",
+      "release": "34.0.1.an8.18"
+    },
+    {
+      "name": "libcurl-minimal",
+      "epoch": "0",
+      "version": "7.61.1",
+      "release": "34.0.1.an8.18"
+    }
+  ]
+}

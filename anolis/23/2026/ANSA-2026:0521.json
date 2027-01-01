@@ -1,0 +1,47 @@
+{
+  "id": "ANSA-2026:0521",
+  "title": "ANSA-2026:0521: opensc security update (Low)",
+  "product": "Anolis 23",
+  "issued": "2026-04-24",
+  "updated": "2026-04-24 16:48:18",
+  "severity": "Low",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2025-49010:\nOpenSC is an open source smart card tools and middleware. Prior to version 0.27.0, an attacker with physical access to the computer at the time user or administrator uses a token can cause a stack-buffer-overflow write in GET RESPONSE. The attack requires crafted USB device or smart card that would present the system with specially crafted responses to the APDUs. This issue has been patched in version 0.27.0.\n\nCVE-2025-66037:\nOpenSC is an open source smart card tools and middleware. Prior to version 0.27.0, feeding a crafted input to the fuzz_pkcs15_reader harness causes OpenSC to perform an out-of-bounds heap read in the X.509/SPKI handling path. Specifically, sc_pkcs15_pubkey_from_spki_fields() allocates a zero-length buffer and then reads one byte past the end of that allocation. This issue has been patched in version 0.27.0.\n\nCVE-2025-66038:\nOpenSC is an open source smart card tools and middleware. Prior to version 0.27.0, sc_compacttlv_find_tag searches a compact-TLV buffer for a given tag. In compact-TLV, a single byte encodes the tag (high nibble) and value length (low nibble). With a 1-byte buffer {0x0A}, the encoded element claims tag=0 and length=10 but no value bytes follow. Calling sc_compacttlv_find_tag with search tag 0x00 returns a pointer equal to buf+1 and outlen=10 without verifying that the claimed value length fits within the remaining buffer. In cases where the sc_compacttlv_find_tag is provided untrusted data (such as being read from cards/files), attackers may be able to influence it to return out-of-bounds pointers leading to downstream memory corruption when subsequent code tries to dereference the pointer. This issue has been patched in version 0.27.0.\n\nCVE-2025-66215:\nOpenSC is an open source smart card tools and middleware. Prior to version 0.27.0, an attacker with physical access to the computer at the time user or administrator uses a token can cause a stack-buffer-overflow WRITE in card-oberthur. The attack requires crafted USB device or smart card that would present the system with specially crafted responses to the APDUs. This issue has been patched in version 0.27.0.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2025-49010",
+      "cvss3": "3.8/CVSS:3.1/AV:P/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2025-66037",
+      "cvss3": "3.9/CVSS:3.1/AV:P/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2025-66038",
+      "cvss3": "3.9/CVSS:3.1/AV:P/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2025-66215",
+      "cvss3": "3.8/CVSS:3.1/AV:P/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "opensc",
+      "epoch": "0",
+      "version": "0.26.1",
+      "release": "2.an23"
+    },
+    {
+      "name": "opensc-doc",
+      "epoch": "0",
+      "version": "0.26.1",
+      "release": "2.an23"
+    },
+    {
+      "name": "opensc-libs",
+      "epoch": "0",
+      "version": "0.26.1",
+      "release": "2.an23"
+    }
+  ]
+}

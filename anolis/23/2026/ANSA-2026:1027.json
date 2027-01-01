@@ -1,0 +1,107 @@
+{
+  "id": "ANSA-2026:1027",
+  "title": "ANSA-2026:1027: nodejs security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-07-24",
+  "updated": "2026-07-24 17:17:11",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-1528:\nImpactA server can reply with a WebSocket frame using the 64-bit length form and an extremely large length. undici's ByteParser overflows internal math, ends up in an invalid state, and throws a fatal TypeError that terminates the process.\nPatches\nPatched in the undici version v7.24.0 and v6.24.0. Users should upgrade to this version or later.\n\nCVE-2026-2581:\nThis is an uncontrolled resource consumption vulnerability (CWE-400) that can lead to Denial of Service (DoS).\nIn vulnerable Undici versions, when interceptors.deduplicate() is enabled, response data for deduplicated requests could be accumulated in memory for downstream handlers. An attacker-controlled or untrusted upstream endpoint can exploit this with large/chunked responses and concurrent identical requests, causing high memory usage and potential OOM process termination.\nImpacted users are applications that use Undici’s deduplication interceptor against endpoints that may produce large or long-lived response bodies.\nPatchesThe issue has been patched by changing deduplication behavior to stream response chunks to downstream handlers as they arrive (instead of full-body accumulation), and by preventing late deduplication when body streaming has already started.\nUsers should upgrade to the first official Undici (and Node.js, where applicable) releases that include this patch.\n\nCVE-2026-48615:\nA flaw in Node.js proxy tunnel error handling could expose proxy credentials in `ERR_PROXY_TUNNEL` error messages.\nWhen proxy credentials are embedded in the proxy URL, they may be exposed through error handling paths and captured by logs, diagnostics, or other error consumers.\nThis vulnerability affects all supported release lines: **Node.js 22**, **Node.js 24**, and **Node.js 26**.\n\nCVE-2026-48618:\nA flaw in Node.js TLS hostname handling can cause Node.js unicode dot separator handling can lead to tls wildcard-depth authentication bypass due to resolver and verifier hostname normalization mismat.\nThis can lead to confidentiality impact or bypass of the intended security boundary under affected configurations.\nThis vulnerability affects all supported release lines: **Node.js 22**, **Node.js 24**, and **Node.js 26**.\n\nCVE-2026-48619:\nA flaw in Node.js HTTP/2 client allows a server to send an unlimited number of ORIGIN frames, which could lead to an Out of Memory error on the client.\nThis vulnerability affects all supported release lines: **Node.js 22**, **Node.js 24**, and **Node.js 26**.\n\nCVE-2026-48928:\nA inconsistency in Node.js hostname matching can cause a trust-policy bypass in multi-context mTLS setups.\nThis vulnerability affects all supported release lines: **Node.js 22**, **Node.js 24**, and **Node.js 26**.\n\nCVE-2026-48930:\nA flaw in Node.js TLS hostname handling can cause Embedded-nul hostnames can lead to silent authority rebinding due to c-string truncation in resolver bindings.\nThis vulnerability affects all supported release lines: **Node.js 22**, **Node.js 24**, and **Node.js 26**.\n\nCVE-2026-48933:\nA flaw in Node.js WebCrypto implementation can crash the process if the input of `subtle.encrypt()` is a multiple of 2GiB.\nThis vulnerability affects all supported release lines: **Node.js 22**, **Node.js 24**, and **Node.js 26**.\n\nCVE-2026-48934:\nA flaw in Node.js TLS host verification can cause an attacker to bypass certification validation.\nThis vulnerability affects all supported release lines: **Node.js 22**, **Node.js 24**, and **Node.js 26**.\n\nCVE-2026-48935:\nA flaw in Node.js Permission API can cause a file metadata to be modified even on a path that was set as read-only with e.g. `--allow-fs-read`.\nThis vulnerability affects all supported release lines: **Node.js 22**, **Node.js 24**, and **Node.js 26**.\n\nCVE-2026-48937:\nA flaw in Node.js HTTP/2 server API can cause servers to keep accepting data even after sending a `GOAWAY` frame. This vulnerability affects two supported release lines: **Node.js 22** and **Node.js 24**.\nCVE-2026-48931:\nA flaw in Node.js HTTP Agent can cause a client to accept as valid a response that is send before the client has sent the request.\n\nThis vulnerability affects all supported release lines: **Node.js 22**, **Node.js 24**, and **Node.js 26**.\nCVE-2026-48617:\nA flaw in Node.js Permission Model enforcement allows Bypass via `process.report.writeReport()` Path Misvalidation. This can lead to confidentiality impact or bypass of the intended security boundary under affected configurations. This vulnerability affects all supported release lines: **Node.js 22**, **Node.js 24**, and **Node.js 26**.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-1528",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-2581",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-48615",
+      "cvss3": "5.9/CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-48617",
+      "cvss3": "1.8/CVSS:3.0/AV:L/AC:H/PR:H/UI:R/S:U/C:N/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-48618",
+      "cvss3": "7.7/CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-48619",
+      "cvss3": "5.3/CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2026-48928",
+      "cvss3": "4.2/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-48930",
+      "cvss3": "5.6/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2026-48931",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-48933",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-48934",
+      "cvss3": "4.3/CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-48935",
+      "cvss3": "3.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-48937",
+      "cvss3": "5.3/CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "nodejs",
+      "epoch": "1",
+      "version": "22.23.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "nodejs-devel",
+      "epoch": "1",
+      "version": "22.23.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "nodejs-docs",
+      "epoch": "1",
+      "version": "22.23.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "nodejs-full-i18n",
+      "epoch": "1",
+      "version": "22.23.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "nodejs-libs",
+      "epoch": "1",
+      "version": "22.23.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "nodejs-npm",
+      "epoch": "1",
+      "version": "10.9.8",
+      "release": "1.22.23.0.1.an23"
+    },
+    {
+      "name": "v8-12.4-devel",
+      "epoch": "3",
+      "version": "12.4.254.21",
+      "release": "1.22.23.0.1.an23"
+    }
+  ]
+}

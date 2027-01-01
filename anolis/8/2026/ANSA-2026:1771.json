@@ -1,0 +1,109 @@
+{
+  "id": "ANSA-2026:1771",
+  "title": "ANSA-2026:1771: util-linux security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2026-11-17",
+  "updated": "2026-11-17 18:46:00",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-13595:\nA flaw was found in the libblkid library of util-linux. During nested partition probing, the BSD, Minix, Solaris x86, and UnixWare partition probers cache a raw pointer to a parent partition entry in a dynamically allocated array. When subsequent partition additions cause the array to be reallocated, this pointer becomes stale, leading to a heap use-after-free read. An attacker who can present a crafted block device image (for example, via USB insertion or a loop-mounted disk image) can trigger this flaw without user interaction, as libblkid is invoked automatically by udev/udisks as root on block-device hot-plug events. This could lead to limited information disclosure or denial of service.\n\nCVE-2026-53613:\nutil-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the mount operation re-resolves that pathname. A local low-privileged user authorized by an fstab `user` or `users` entry whose target has an attacker-writable ancestor can use `renameat2(RENAME_EXCHANGE)` to swap a path component and redirect an authorized mount to a root-owned location, such as mounting attacker-controlled content over `/etc/sudoers.d`, and thereby gain root privileges. Versions 2.41.5 and 2.42.2 pin targets for the new mount API, and 2.42.4 pins legacy targets through `/proc/self/fd`; the documented legacy fallback without `/proc` remains affected.\n\nCVE-2026-53615:\nutil-linux is a random collection of Linux utilities. Before util-linux 2.41.4, `parse_dos_extended()` in `libblkid/src/partitions/dos.c` computes an extended-partition start sector with 32-bit addition and does not apply the extended-area bounds checks to the first two EBR entries. A local attacker who causes a crafted DOS extended-partition disk image or removable medium to be probed can wrap `cur_start + start` to sector zero and cause libblkid to report a false partition overlapping the MBR. This directly compromises the integrity of the reported partition metadata; disk modification or availability loss requires a separate downstream consumer to act on that metadata. This issue is fixed in 2.41.4.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-13595",
+      "cvss3": "6.8/CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-53613",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-53615",
+      "cvss3": "8.0/CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "libblkid",
+      "epoch": "0",
+      "version": "2.32.1",
+      "release": "50.0.1.an8"
+    },
+    {
+      "name": "libblkid-devel",
+      "epoch": "0",
+      "version": "2.32.1",
+      "release": "50.0.1.an8"
+    },
+    {
+      "name": "libfdisk",
+      "epoch": "0",
+      "version": "2.32.1",
+      "release": "50.0.1.an8"
+    },
+    {
+      "name": "libfdisk-devel",
+      "epoch": "0",
+      "version": "2.32.1",
+      "release": "50.0.1.an8"
+    },
+    {
+      "name": "libmount",
+      "epoch": "0",
+      "version": "2.32.1",
+      "release": "50.0.1.an8"
+    },
+    {
+      "name": "libmount-devel",
+      "epoch": "0",
+      "version": "2.32.1",
+      "release": "50.0.1.an8"
+    },
+    {
+      "name": "libsmartcols",
+      "epoch": "0",
+      "version": "2.32.1",
+      "release": "50.0.1.an8"
+    },
+    {
+      "name": "libsmartcols-devel",
+      "epoch": "0",
+      "version": "2.32.1",
+      "release": "50.0.1.an8"
+    },
+    {
+      "name": "libuuid",
+      "epoch": "0",
+      "version": "2.32.1",
+      "release": "50.0.1.an8"
+    },
+    {
+      "name": "libuuid-devel",
+      "epoch": "0",
+      "version": "2.32.1",
+      "release": "50.0.1.an8"
+    },
+    {
+      "name": "python3-libmount",
+      "epoch": "0",
+      "version": "2.32.1",
+      "release": "50.0.1.an8"
+    },
+    {
+      "name": "util-linux",
+      "epoch": "0",
+      "version": "2.32.1",
+      "release": "50.0.1.an8"
+    },
+    {
+      "name": "util-linux-user",
+      "epoch": "0",
+      "version": "2.32.1",
+      "release": "50.0.1.an8"
+    },
+    {
+      "name": "uuidd",
+      "epoch": "0",
+      "version": "2.32.1",
+      "release": "50.0.1.an8"
+    }
+  ]
+}

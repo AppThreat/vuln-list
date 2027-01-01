@@ -1,0 +1,73 @@
+{
+  "id": "ANSA-2026:0157",
+  "title": "ANSA-2026:0157: curl security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-02-06",
+  "updated": "2026-02-06 16:21:35",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2025-10966:\ncurl's code for managing SSH connections when SFTP was done using the wolfSSH\npowered backend was flawed and missed host verification mechanisms.\nThis prevents curl from detecting MITM attackers and more.\n\nCVE-2025-14017:\nWhen doing multi-threaded LDAPS transfers (LDAP over TLS) with libcurl,\nchanging TLS options in one thread would inadvertently change them globally\nand therefore possibly also affect other concurrently setup transfers.\nDisabling certificate verification for a specific transfer could\nunintentionally disable the feature for other threads as well.\n\nCVE-2025-15224:\nWhen doing SSH-based transfers using either SCP or SFTP, and asked to do public key authentication, curl would wrongly still ask and authenticate using a locally running SSH agent.\n\nCVE-2025-14819:\nWhen doing TLS related transfers with reused easy or multi handles and altering the \\`CURLSSLOPT_NO_PARTIALCHAIN\\` option, libcurl could accidentally reuse a CA store cached in memory for which the partial chain option was reversed. Contrary to the user's wishes and expectations. This could make libcurl find and accept a trust chain that it otherwise would not.\n\nCVE-2025-14524:\nWhen an OAuth2 bearer token is used for an HTTP(S) transfer, and that transfer performs a cross-protocol redirect to a second URL that uses an IMAP, LDAP, POP3 or SMTP scheme, curl might wrongly pass on the bearer token to the new target host.\n\nCVE-2025-15079:\nWhen doing SSH-based transfers using either SCP or SFTP, and setting the known_hosts file, libcurl could still mistakenly accept connecting to hosts *not present* in the specified file if they were added as recognized in the libssh *global* known_hosts file.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2025-10966",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2025-14017",
+      "cvss3": "4.8/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2025-14524",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2025-14819",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2025-15079",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2025-15224",
+      "cvss3": "3.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "curl",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "13.an23"
+    },
+    {
+      "name": "curl-doc",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "13.an23"
+    },
+    {
+      "name": "curl-minimal",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "13.an23"
+    },
+    {
+      "name": "libcurl",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "13.an23"
+    },
+    {
+      "name": "libcurl-devel",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "13.an23"
+    },
+    {
+      "name": "libcurl-minimal",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "13.an23"
+    }
+  ]
+}

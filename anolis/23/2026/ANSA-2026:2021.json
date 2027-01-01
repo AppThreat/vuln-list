@@ -1,0 +1,129 @@
+{
+  "id": "ANSA-2026:2021",
+  "title": "ANSA-2026:2021: glibc security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-12-17",
+  "updated": "2026-12-17 15:59:10",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-100290:\nThe regcomp and regexec functions in the GNU C Library version 2.3 to version 2.44 may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched. The re_dfa_add_node (the NFA node table) and build_range_exp (bracket ranges) grow several arrays with consecutive realloc calls and store the new pointers only after all of them succeed. When a later call fails, the pattern buffer keeps pointers to blocks that were already freed, and the error cleanup frees them again. In regexec, the back-reference cache (match_ctx_add_entry) frees its array when a realloc fails but keeps the pointer, which is freed again on the error path. An attacker does not need to supply a crafted regular expression: patterns large enough to grow these arrays are common. The failure has to hit a specific allocation, though, so the issue can only be reached when the system is already under memory pressure. An attacker who supplies the pattern or the subject string has little control over which allocation fails, so the expected impact is a crash of the process. This issue affects all architectures and ABIs supported by the GNU C Library.\n\nCVE-2026-84243:\nThe gettext family of functions in the GNU C Library version 2.0 and later accept LANGUAGE environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE). An attacker who can set LANGUAGE in the environment of a program that uses gettext can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program. That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program. The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this. The fix for CVE-2014-0475 rejects \"..\" path components in locale names passed to setlocale or taken from the LC_ALL, LC_* and LANG environment variables. gettext reads LANGUAGE directly and appends each colon-separated entry to the message catalog directory, so that fix did not cover LANGUAGE. LANGUAGE is only used when the LC_MESSAGES locale is not \"C\", \"C.\u003cencoding\u003e\" or \"POSIX\", so the attacker must also be able to select another installed locale, for example through LANG or LC_ALL. Exploitation also requires that the attacker can place the crafted file in a location readable by the target program, and that the environment crosses a trust boundary without the program running as AT_SECURE. An example is an SSH server that accepts LANGUAGE and LANG from clients through the AcceptEnv directive and restricts an account to a forced command; the attacker may use this to escape the restriction.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-100290",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2026-84243",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "compat-libpthread-nonshared",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "glibc",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "glibc-all-langpacks",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "glibc-benchtests",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "glibc-common",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "glibc-devel",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "glibc-doc",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "glibc-gconv-extra",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "glibc-langpack-en",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "glibc-langpack-zh",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "glibc-locale-source",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "glibc-minimal-langpack",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "glibc-nss-devel",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "glibc-static",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "glibc-utils",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "libnsl",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "nss_db",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    },
+    {
+      "name": "nss_hesiod",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "40.an23"
+    }
+  ]
+}

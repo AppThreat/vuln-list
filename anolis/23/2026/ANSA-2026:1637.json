@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:1637",
+  "title": "ANSA-2026:1637: perl-Text-CSV_XS security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-11-04",
+  "updated": "2026-11-04 17:26:27",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-110755:\nText::CSV_XS versions before 1.65 for Perl allow quadratic CPU use by copying the unparsed remainder per record of CR-only input in getline.\nWith eol unset, the default, getline reads with Perl's default line separator, so input with CR-only line endings arrives as one chunk. After each record the parser copies the whole unparsed remainder into a new buffer, which the next call parses and copies again, so the work grows with the square of the input size.\nA reader with default options that is sent CSV with classic Mac line endings spends seconds of CPU time on a megabyte of input.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-110755",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-Text-CSV_XS",
+      "epoch": "0",
+      "version": "1.64",
+      "release": "4.an23"
+    },
+    {
+      "name": "perl-Text-CSV_XS-doc",
+      "epoch": "0",
+      "version": "1.64",
+      "release": "4.an23"
+    }
+  ]
+}

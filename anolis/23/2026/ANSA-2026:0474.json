@@ -1,0 +1,39 @@
+{
+  "id": "ANSA-2026:0474",
+  "title": "ANSA-2026:0474: jq security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-04-17",
+  "updated": "2026-04-17 11:20:59",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-33947:\njq is a command-line JSON processor. In versions 1.8.1 and below, functions jv_setpath(), jv_getpath(), and delpaths_sorted() in jq's src/jv_aux.c use unbounded recursion whose depth is controlled by the length of a caller-supplied path array, with no depth limit enforced. An attacker can supply a JSON document containing a flat array of ~65,000 integers (~200 KB) that, when used as a path argument by a trusted jq filter, exhausts the C call stack and crashes the process with a segmentation fault (SIGSEGV). This bypass works because the existing MAX_PARSING_DEPTH (10,000) limit only protects the JSON parser, not runtime path operations where arrays can be programmatically constructed to arbitrary lengths. The impact is denial of service (unrecoverable crash) affecting any application or service that processes untrusted JSON input through jq's setpath, getpath, or delpaths builtins. This issue has been addressed in commit fb59f1491058d58bdc3e8dd28f1773d1ac690a1f.\n\nCVE-2026-39956:\nA flaw was found in jq, a command line JSON processor. In release builds, the `_strindices` builtin function calls the `jv_string_indexes` function without checking that the arguments are actually strings. This missing validation allows an attacker who can supply non-string inputs to cause an application crash and a limited memory read.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-33947",
+      "cvss3": "6.2/CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-39956",
+      "cvss3": "6.1/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "jq",
+      "epoch": "0",
+      "version": "1.8.1",
+      "release": "4.an23"
+    },
+    {
+      "name": "jq-devel",
+      "epoch": "0",
+      "version": "1.8.1",
+      "release": "4.an23"
+    },
+    {
+      "name": "jq-doc",
+      "epoch": "0",
+      "version": "1.8.1",
+      "release": "4.an23"
+    }
+  ]
+}

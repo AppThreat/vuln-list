@@ -1,0 +1,205 @@
+{
+  "id": "ANSA-2026:0785",
+  "title": "ANSA-2026:0785: kernel  security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-06-04",
+  "updated": "2026-06-04 14:05:51",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2025-39981:\nIn the Linux kernel, the following vulnerability has been resolved:\nBluetooth: MGMT: Fix possible UAFs\nThis attemps to fix possible UAFs caused by struct mgmt_pending being\nfreed while still being processed like in the following trace, in order\nto fix mgmt_pending_valid is introduce and use to check if the\nmgmt_pending hasn't been removed from the pending list, on the complete\ncallbacks it is used to check and in addtion remove the cmd from the list\nwhile holding mgmt_pending_lock to avoid TOCTOU problems since if the cmd\nis left on the list it can still be accessed and freed.\nBUG: KASAN: slab-use-after-free in mgmt_add_adv_patterns_monitor_sync+0x35/0x50 net/bluetooth/mgmt.c:5223\nRead of size 8 at addr ffff8880709d4dc0 by task kworker/u11:0/55\nCPU: 0 UID: 0 PID: 55 Comm: kworker/u11:0 Not tainted 6.16.4 #2 PREEMPT(full)\nHardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.10.2-1ubuntu1 04/01/2014\nWorkqueue: hci0 hci_cmd_sync_work\nCall Trace:\n\u003cTASK\u003e\ndump_stack_lvl+0x189/0x250 lib/dump_stack.c:120\nprint_address_description mm/kasan/report.c:378 [inline]\nprint_report+0xca/0x240 mm/kasan/report.c:482\nkasan_report+0x118/0x150 mm/kasan/report.c:595\nmgmt_add_adv_patterns_monitor_sync+0x35/0x50 net/bluetooth/mgmt.c:5223\nhci_cmd_sync_work+0x210/0x3a0 net/bluetooth/hci_sync.c:332\nprocess_one_work kernel/workqueue.c:3238 [inline]\nprocess_scheduled_works+0xade/0x17b0 kernel/workqueue.c:3321\nworker_thread+0x8a0/0xda0 kernel/workqueue.c:3402\nkthread+0x711/0x8a0 kernel/kthread.c:464\nret_from_fork+0x3fc/0x770 arch/x86/kernel/process.c:148\nret_from_fork_asm+0x1a/0x30 home/kwqcheii/source/fuzzing/kernel/kasan/linux-6.16.4/arch/x86/entry/entry_64.S:245\n\u003c/TASK\u003e\nAllocated by task 12210:\nkasan_save_stack mm/kasan/common.c:47 [inline]\nkasan_save_track+0x3e/0x80 mm/kasan/common.c:68\npoison_kmalloc_redzone mm/kasan/common.c:377 [inline]\n__kasan_kmalloc+0x93/0xb0 mm/kasan/common.c:394\nkasan_kmalloc include/linux/kasan.h:260 [inline]\n__kmalloc_cache_noprof+0x230/0x3d0 mm/slub.c:4364\nkmalloc_noprof include/linux/slab.h:905 [inline]\nkzalloc_noprof include/linux/slab.h:1039 [inline]\nmgmt_pending_new+0x65/0x1e0 net/bluetooth/mgmt_util.c:269\nmgmt_pending_add+0x35/0x140 net/bluetooth/mgmt_util.c:296\n__add_adv_patterns_monitor+0x130/0x200 net/bluetooth/mgmt.c:5247\nadd_adv_patterns_monitor+0x214/0x360 net/bluetooth/mgmt.c:5364\nhci_mgmt_cmd+0x9c9/0xef0 net/bluetooth/hci_sock.c:1719\nhci_sock_sendmsg+0x6ca/0xef0 net/bluetooth/hci_sock.c:1839\nsock_sendmsg_nosec net/socket.c:714 [inline]\n__sock_sendmsg+0x219/0x270 net/socket.c:729\nsock_write_iter+0x258/0x330 net/socket.c:1133\nnew_sync_write fs/read_write.c:593 [inline]\nvfs_write+0x5c9/0xb30 fs/read_write.c:686\nksys_write+0x145/0x250 fs/read_write.c:738\ndo_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]\ndo_syscall_64+0xfa/0x3b0 arch/x86/entry/syscall_64.c:94\nentry_SYSCALL_64_after_hwframe+0x77/0x7f\nFreed by task 12221:\nkasan_save_stack mm/kasan/common.c:47 [inline]\nkasan_save_track+0x3e/0x80 mm/kasan/common.c:68\nkasan_save_free_info+0x46/0x50 mm/kasan/generic.c:576\npoison_slab_object mm/kasan/common.c:247 [inline]\n__kasan_slab_free+0x62/0x70 mm/kasan/common.c:264\nkasan_slab_free include/linux/kasan.h:233 [inline]\nslab_free_hook mm/slub.c:2381 [inline]\nslab_free mm/slub.c:4648 [inline]\nkfree+0x18e/0x440 mm/slub.c:4847\nmgmt_pending_free net/bluetooth/mgmt_util.c:311 [inline]\nmgmt_pending_foreach+0x30d/0x380 net/bluetooth/mgmt_util.c:257\n__mgmt_power_off+0x169/0x350 net/bluetooth/mgmt.c:9444\nhci_dev_close_sync+0x754/0x1330 net/bluetooth/hci_sync.c:5290\nhci_dev_do_close net/bluetooth/hci_core.c:501 [inline]\nhci_dev_close+0x108/0x200 net/bluetooth/hci_core.c:526\nsock_do_ioctl+0xd9/0x300 net/socket.c:1192\nsock_ioctl+0x576/0x790 net/socket.c:1313\nvfs_ioctl fs/ioctl.c:51 [inline]\n__do_sys_ioctl fs/ioctl.c:907 [inline]\n__se_sys_ioctl+0xf9/0x170 fs/ioctl.c:893\ndo_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]\ndo_syscall_64+0xf\n---truncated---\n\nCVE-2025-68183:\nIn the Linux kernel, the following vulnerability has been resolved:\nima: don't clear IMA_DIGSIG flag when setting or removing non-IMA xattr\nCurrently when both IMA and EVM are in fix mode, the IMA signature will\nbe reset to IMA hash if a program first stores IMA signature in\nsecurity.ima and then writes/removes some other security xattr for the\nfile.\nFor example, on Fedora, after booting the kernel with \"ima_appraise=fix\nevm=fix ima_policy=appraise_tcb\" and installing rpm-plugin-ima,\ninstalling/reinstalling a package will not make good reference IMA\nsignature generated. Instead IMA hash is generated,\n# getfattr -m - -d -e hex /usr/bin/bash\n# file: usr/bin/bash\nsecurity.ima=0x0404...\nThis happens because when setting security.selinux, the IMA_DIGSIG flag\nthat had been set early was cleared. As a result, IMA hash is generated\nwhen the file is closed.\nSimilarly, IMA signature can be cleared on file close after removing\nsecurity xattr like security.evm or setting/removing ACL.\nPrevent replacing the IMA file signature with a file hash, by preventing\nthe IMA_DIGSIG flag from being reset.\nHere's a minimal C reproducer which sets security.selinux as the last\nstep which can also replaced by removing security.evm or setting ACL,\n#include \u003cstdio.h\u003e\n#include \u003csys/xattr.h\u003e\n#include \u003cfcntl.h\u003e\n#include \u003cunistd.h\u003e\n#include \u003cstring.h\u003e\n#include \u003cstdlib.h\u003e\nint main() {\nconst char* file_path = \"/usr/sbin/test_binary\";\nconst char* hex_string = \"030204d33204490066306402304\";\nint length = strlen(hex_string);\nchar* ima_attr_value;\nint fd;\nfd = open(file_path, O_WRONLY|O_CREAT|O_EXCL, 0644);\nif (fd == -1) {\nperror(\"Error opening file\");\nreturn 1;\n}\nima_attr_value = (char*)malloc(length / 2 );\nfor (int i = 0, j = 0; i \u003c length; i += 2, j++) {\nsscanf(hex_string + i, \"%2hhx\", \u0026ima_attr_value[j]);\n}\nif (fsetxattr(fd, \"security.ima\", ima_attr_value, length/2, 0) == -1) {\nperror(\"Error setting extended attribute\");\nclose(fd);\nreturn 1;\n}\nconst char* selinux_value= \"system_u:object_r:bin_t:s0\";\nif (fsetxattr(fd, \"security.selinux\", selinux_value, strlen(selinux_value), 0) == -1) {\nperror(\"Error setting extended attribute\");\nclose(fd);\nreturn 1;\n}\nclose(fd);\nreturn 0;\n}\n\nCVE-2025-68347:\nIn the Linux kernel, the following vulnerability has been resolved:\nALSA: firewire-motu: fix buffer overflow in hwdep read for DSP events\nThe DSP event handling code in hwdep_read() could write more bytes to\nthe user buffer than requested, when a user provides a buffer smaller\nthan the event header size (8 bytes).\nFix by using min_t() to clamp the copy size, This ensures we never copy\nmore than the user requested.\n\nCVE-2025-71116:\nIn the Linux kernel, the following vulnerability has been resolved:\nlibceph: make decode_pool() more resilient against corrupted osdmaps\nIf the osdmap is (maliciously) corrupted such that the encoded length\nof ceph_pg_pool envelope is less than what is expected for a particular\nencoding version, out-of-bounds reads may ensue because the only bounds\ncheck that is there is based on that length value.\nThis patch adds explicit bounds checks for each field that is decoded\nor skipped.\n\nCVE-2026-23243:\nIn the Linux kernel, the following vulnerability has been resolved:\nRDMA/umad: Reject negative data_len in ib_umad_write\nib_umad_write computes data_len from user-controlled count and the\nMAD header sizes. With a mismatched user MAD header size and RMPP\nheader length, data_len can become negative and reach ib_create_send_mad().\nThis can make the padding calculation exceed the segment size and trigger\nan out-of-bounds memset in alloc_send_rmpp_list().\nAdd an explicit check to reject negative data_len before creating the\nsend buffer.\nKASAN splat:\n[  211.363464] BUG: KASAN: slab-out-of-bounds in ib_create_send_mad+0xa01/0x11b0\n[  211.364077] Write of size 220 at addr ffff88800c3fa1f8 by task spray_thread/102\n[  211.365867] ib_create_send_mad+0xa01/0x11b0\n[  211.365887] ib_umad_write+0x853/0x1c80\n\nCVE-2026-23270:\nIn the Linux kernel, the following vulnerability has been resolved:\nnet/sched: Only allow act_ct to bind to clsact/ingress qdiscs and shared blocks\nAs Paolo said earlier [1]:\n\"Since the blamed commit below, classify can return TC_ACT_CONSUMED while\nthe current skb being held by the defragmentation engine. As reported by\nGangMin Kim, if such packet is that may cause a UaF when the defrag engine\nlater on tries to tuch again such packet.\"\nact_ct was never meant to be used in the egress path, however some users\nare attaching it to egress today [2]. Attempting to reach a middle\nground, we noticed that, while most qdiscs are not handling\nTC_ACT_CONSUMED, clsact/ingress qdiscs are. With that in mind, we\naddress the issue by only allowing act_ct to bind to clsact/ingress\nqdiscs and shared blocks. That way it's still possible to attach act_ct to\negress (albeit only with clsact).\n[1] https://lore.kernel.org/netdev/674b8cbfc385c6f37fb29a1de08d8fe5c2b0fbee.1771321118.git.pabeni@redhat.com/\n[2] https://lore.kernel.org/netdev/cc6bfb4a-4a2b-42d8-b9ce-7ef6644fb22b@ovn.org/\n\nCVE-2026-23455:\nIn the Linux kernel, the following vulnerability has been resolved:\nnetfilter: nf_conntrack_h323: check for zero length in DecodeQ931()\nIn DecodeQ931(), the UserUserIE code path reads a 16-bit length from\nthe packet, then decrements it by 1 to skip the protocol discriminator\nbyte before passing it to DecodeH323_UserInformation(). If the encoded\nlength is 0, the decrement wraps to -1, which is then passed as a\nlarge value to the decoder, leading to an out-of-bounds read.\nAdd a check to ensure len is positive after the decrement.\n\nCVE-2026-31408:\nIn the Linux kernel, the following vulnerability has been resolved:\nBluetooth: SCO: Fix use-after-free in sco_recv_frame() due to missing sock_hold\nsco_recv_frame() reads conn-\u003esk under sco_conn_lock() but immediately\nreleases the lock without holding a reference to the socket. A concurrent\nclose() can free the socket between the lock release and the subsequent\nsk-\u003esk_state access, resulting in a use-after-free.\nOther functions in the same file (sco_sock_timeout(), sco_conn_del())\ncorrectly use sco_sock_hold() to safely hold a reference under the lock.\nFix by using sco_sock_hold() to take a reference before releasing the\nlock, and adding sock_put() on all exit paths.\n\nCVE-2026-31532:\nIn the Linux kernel, the following vulnerability has been resolved:\ncan: raw: fix ro-\u003euniq use-after-free in raw_rcv()\nraw_release() unregisters raw CAN receive filters via can_rx_unregister(),\nbut receiver deletion is deferred with call_rcu(). This leaves a window\nwhere raw_rcv() may still be running in an RCU read-side critical section\nafter raw_release() frees ro-\u003euniq, leading to a use-after-free of the\npercpu uniq storage.\nMove free_percpu(ro-\u003euniq) out of raw_release() and into a raw-specific\nsocket destructor. can_rx_unregister() takes an extra reference to the\nsocket and only drops it from the RCU callback, so freeing uniq from\nsk_destruct ensures the percpu area is not released until the relevant\ncallbacks have drained.\n[mkl: applied manually]\n\nCVE-2026-31684:\nIn the Linux kernel, the following vulnerability has been resolved:\nnet: sched: act_csum: validate nested VLAN headers\ntcf_csum_act() walks nested VLAN headers directly from skb-\u003edata when an\nskb still carries in-payload VLAN tags. The current code reads\nvlan-\u003eh_vlan_encapsulated_proto and then pulls VLAN_HLEN bytes without\nfirst ensuring that the full VLAN header is present in the linear area.\nIf only part of an inner VLAN header is linearized, accessing\nh_vlan_encapsulated_proto reads past the linear area, and the following\nskb_pull(VLAN_HLEN) may violate skb invariants.\nFix this by requiring pskb_may_pull(skb, VLAN_HLEN) before accessing and\npulling each nested VLAN header. If the header still is not fully\navailable, drop the packet through the existing error path.\n\nCVE-2026-31685:\nIn the Linux kernel, the following vulnerability has been resolved:\nnetfilter: ip6t_eui64: reject invalid MAC header for all packets\n`eui64_mt6()` derives a modified EUI-64 from the Ethernet source address\nand compares it with the low 64 bits of the IPv6 source address.\nThe existing guard only rejects an invalid MAC header when\n`par-\u003efragoff != 0`. For packets with `par-\u003efragoff == 0`, `eui64_mt6()`\ncan still reach `eth_hdr(skb)` even when the MAC header is not valid.\nFix this by removing the `par-\u003efragoff != 0` condition so that packets\nwith an invalid MAC header are rejected before accessing `eth_hdr(skb)`.\n\nCVE-2026-31709:\nIn the Linux kernel, the following vulnerability has been resolved:\nsmb: client: validate the whole DACL before rewriting it in cifsacl\nbuild_sec_desc() and id_mode_to_cifs_acl() derive a DACL pointer from a\nserver-supplied dacloffset and then use the incoming ACL to rebuild the\nchmod/chown security descriptor.\nThe original fix only checked that the struct smb_acl header fits before\nreading dacl_ptr-\u003esize or dacl_ptr-\u003enum_aces.  That avoids the immediate\nheader-field OOB read, but the rewrite helpers still walk ACEs based on\npdacl-\u003enum_aces with no structural validation of the incoming DACL body.\nA malicious server can return a truncated DACL that still contains a\nheader, claims one or more ACEs, and then drive\nreplace_sids_and_copy_aces() or set_chmod_dacl() past the validated\nextent while they compare or copy attacker-controlled ACEs.\nFactor the DACL structural checks into validate_dacl(), extend them to\nvalidate each ACE against the DACL bounds, and use the shared validator\nbefore the chmod/chown rebuild paths.  parse_dacl() reuses the same\nvalidator so the read-side parser and write-side rewrite paths agree on\nwhat constitutes a well-formed incoming DACL.\n\nCVE-2026-43020:\nIn the Linux kernel, the following vulnerability has been resolved:\nBluetooth: MGMT: validate LTK enc_size on load\nLoad Long Term Keys stores the user-provided enc_size and later uses\nit to size fixed-size stack operations when replying to LE LTK\nrequests. An enc_size larger than the 16-byte key buffer can therefore\noverflow the reply stack buffer.\nReject oversized enc_size values while validating the management LTK\nrecord so invalid keys never reach the stored key state.\n\nCVE-2026-43027:\nIn the Linux kernel, the following vulnerability has been resolved:\nnetfilter: nf_conntrack_helper: pass helper to expect cleanup\nnf_conntrack_helper_unregister() calls nf_ct_expect_iterate_destroy()\nto remove expectations belonging to the helper being unregistered.\nHowever, it passes NULL instead of the helper pointer as the data\nargument, so expect_iter_me() never matches any expectation and all\nof them survive the cleanup.\nAfter unregister returns, nfnl_cthelper_del() frees the helper\nobject immediately.  Subsequent expectation dumps or packet-driven\ninit_conntrack() calls then dereference the freed exp-\u003ehelper,\ncausing a use-after-free.\nPass the actual helper pointer so expectations referencing it are\nproperly destroyed before the helper object is freed.\nBUG: KASAN: slab-use-after-free in string+0x38f/0x430\nRead of size 1 at addr ffff888003b14d20 by task poc/103\nCall Trace:\nstring+0x38f/0x430\nvsnprintf+0x3cc/0x1170\nseq_printf+0x17a/0x240\nexp_seq_show+0x2e5/0x560\nseq_read_iter+0x419/0x1280\nproc_reg_read+0x1ac/0x270\nvfs_read+0x179/0x930\nksys_read+0xef/0x1c0\nFreed by task 103:\nThe buggy address is located 32 bytes inside of\nfreed 192-byte region [ffff888003b14d00, ffff888003b14dc0)\n\nCVE-2026-43051:\nIn the Linux kernel, the following vulnerability has been resolved:\nHID: wacom: fix out-of-bounds read in wacom_intuos_bt_irq\nThe wacom_intuos_bt_irq() function processes Bluetooth HID reports\nwithout sufficient bounds checking. A maliciously crafted short report\ncan trigger an out-of-bounds read when copying data into the wacom\nstructure.\nSpecifically, report 0x03 requires at least 22 bytes to safely read\nthe processed data and battery status, while report 0x04 (which\nfalls through to 0x03) requires 32 bytes.\nAdd explicit length checks for these report IDs and log a warning if\na short report is received.\n\nCVE-2026-43158:\nIn the Linux kernel, the following vulnerability has been resolved:\nxfs: fix freemap adjustments when adding xattrs to leaf blocks\nxfs/592 and xfs/794 both trip this assertion in the leaf block freemap\nadjustment code after ~20 minutes of running on my test VMs:\nASSERT(ichdr-\u003efirstused \u003e= ichdr-\u003ecount * sizeof(xfs_attr_leaf_entry_t)\n+ xfs_attr3_leaf_hdr_size(leaf));\nUpon enabling quite a lot more debugging code, I narrowed this down to\nfsstress trying to set a local extended attribute with namelen=3 and\nvaluelen=71.  This results in an entry size of 80 bytes.\nAt the start of xfs_attr3_leaf_add_work, the freemap looks like this:\ni 0 base 448 size 0 rhs 448 count 46\ni 1 base 388 size 132 rhs 448 count 46\ni 2 base 2120 size 4 rhs 448 count 46\nfirstused = 520\nwhere \"rhs\" is the first byte past the end of the leaf entry array.\nThis is inconsistent -- the entries array ends at byte 448, but\nfreemap[1] says there's free space starting at byte 388!\nBy the end of the function, the freemap is in worse shape:\ni 0 base 456 size 0 rhs 456 count 47\ni 1 base 388 size 52 rhs 456 count 47\ni 2 base 2120 size 4 rhs 456 count 47\nfirstused = 440\nImportant note: 388 is not aligned with the entries array element size\nof 8 bytes.\nBased on the incorrect freemap, the name area starts at byte 440, which\nis below the end of the entries array!  That's why the assertion\ntriggers and the filesystem shuts down.\nHow did we end up here?  First, recall from the previous patch that the\nfreemap array in an xattr leaf block is not intended to be a\ncomprehensive map of all free space in the leaf block.  In other words,\nit's perfectly legal to have a leaf block with:\n* 376 bytes in use by the entries array\n* freemap[0] has [base = 376, size = 8]\n* freemap[1] has [base = 388, size = 1500]\n* the space between 376 and 388 is free, but the freemap stopped\ntracking that some time ago\nIf we add one xattr, the entries array grows to 384 bytes, and\nfreemap[0] becomes [base = 384, size = 0].  So far, so good.  But if we\nadd a second xattr, the entries array grows to 392 bytes, and freemap[0]\ngets pushed up to [base = 392, size = 0].  This is bad, because\nfreemap[1] hasn't been updated, and now the entries array and the free\nspace claim the same space.\nThe fix here is to adjust all freemap entries so that none of them\ncollide with the entries array.  Note that this fix relies on commit\n2a2b5932db6758 (\"xfs: fix attr leaf header freemap.size underflow\") and\nthe previous patch that resets zero length freemap entries to have\nbase = 0.\n\nCVE-2026-43163:\nIn the Linux kernel, the following vulnerability has been resolved:\nmd/bitmap: fix GPF in write_page caused by resize race\nA General Protection Fault occurs in write_page() during array resize:\nRIP: 0010:write_page+0x22b/0x3c0 [md_mod]\nThis is a use-after-free race between bitmap_daemon_work() and\n__bitmap_resize(). The daemon iterates over `bitmap-\u003estorage.filemap`\nwithout locking, while the resize path frees that storage via\nmd_bitmap_file_unmap(). `quiesce()` does not stop the md thread,\nallowing concurrent access to freed pages.\nFix by holding `mddev-\u003ebitmap_info.mutex` during the bitmap update.\n\nCVE-2026-43190:\nIn the Linux kernel, the following vulnerability has been resolved:\nnetfilter: xt_tcpmss: check remaining length before reading optlen\nQuoting reporter:\nIn net/netfilter/xt_tcpmss.c (lines 53-68), the TCP option parser reads\nop[i+1] directly without validating the remaining option length.\nIf the last byte of the option field is not EOL/NOP (0/1), the code attempts\nto index op[i+1]. In the case where i + 1 == optlen, this causes an\nout-of-bounds read, accessing memory past the optlen boundary\n(either reading beyond the stack buffer _opt or the\nfollowing payload).\n  ",
+  "cves": [
+    {
+      "id": "CVE-2025-39981",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-68183",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2025-68347",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2025-71116",
+      "cvss3": "7.1/CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-23243",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-23270",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-23455",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-31408",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-31532",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-31684",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-31685",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-31709",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-43020",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-43027",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-43051",
+      "cvss3": "7.1/CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-43158",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-43163",
+      "cvss3": "4.7/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-43190",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-abi-stablelists",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-cross-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-doc",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.126.1.0.1.an8"
+    }
+  ]
+}

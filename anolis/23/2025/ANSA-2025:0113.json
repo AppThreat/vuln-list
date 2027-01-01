@@ -1,0 +1,47 @@
+{
+  "id": "ANSA-2025:0113",
+  "title": "ANSA-2025:0113: security update rsync (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2025-03-12",
+  "updated": "2025-03-12 17:05:55",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2024-12086:\nA flaw was found in rsync. It could allow a server to enumerate the contents of an arbitrary file from the client's machine. This issue occurs when files are being copied from a client to a server. During this process, the rsync server will send checksums of local data to the client to compare with in order to determine what data needs to be sent to the server. By sending specially constructed checksum values for arbitrary files, an attacker may be able to reconstruct the data of those files byte-by-byte based on the responses from the client.\n\nCVE-2024-12087:\nA path traversal vulnerability exists in rsync. It stems from behavior enabled by the `--inc-recursive` option, a default-enabled option for many client options and can be enabled by the server even if not explicitly enabled by the client. When using the `--inc-recursive` option, a lack of proper symlink verification coupled with deduplication checks occurring on a per-file-list basis could allow a server to write files outside of the client's intended destination directory. A malicious server could write malicious files to arbitrary locations named after valid directories/paths on the client.\n\nCVE-2024-12088:\nA flaw was found in rsync. When using the `--safe-links` option, the rsync client fails to properly verify if a symbolic link destination sent from the server contains another symbolic link within it. This results in a path traversal vulnerability, which may lead to arbitrary file write outside the desired directory.\n\nCVE-2024-12747:\nA flaw was found in rsync. This vulnerability arises from a race condition during rsync's handling of symbolic links. Rsync's default behavior when encountering symbolic links is to skip them. If an attacker replaced a regular file with a symbolic link at the right time, it was possible to bypass the default behavior and traverse symbolic links. Depending on the privileges of the rsync process, an attacker could leak sensitive information, potentially leading to privilege escalation.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-12086",
+      "cvss3": "6.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2024-12087",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2024-12088",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2024-12747",
+      "cvss3": "5.6/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:N/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "rsync",
+      "epoch": "0",
+      "version": "3.4.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "rsync-daemon",
+      "epoch": "0",
+      "version": "3.4.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "rsync-doc",
+      "epoch": "0",
+      "version": "3.4.1",
+      "release": "1.an23"
+    }
+  ]
+}

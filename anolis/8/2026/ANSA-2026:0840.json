@@ -1,0 +1,111 @@
+{
+  "id": "ANSA-2026:0840",
+  "title": "ANSA-2026:0840: go-toolset:an8 security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-06-12",
+  "updated": "2026-06-12 16:04:53",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-33811:\nWhen using LookupCNAME with the cgo DNS resolver, a very long CNAME response can trigger a double-free of C memory and a crash.\n\nCVE-2026-33814:\nWhen processing HTTP/2 SETTINGS frames, transport will enter an infinite loop of writing CONTINUATION frames if it receives a SETTINGS_MAX_FRAME_SIZE with a value of 0.\n\nCVE-2026-39817:\nThe \"go tool pack\" subcommand (usually used only by the compiler as an internal tool with known-good inputs) does not sanitize output filenames. Extracting a malicious archive file with the \"pack\" subcommand can write files to arbitrary locations on the filesystem.\n\nCVE-2026-39819:\nThe \"go bug\" command writes to two files with predictable names in the system temporary directory (for example, \"/tmp\"). An attacker with access to the temporary directory can create a symlink in one of these names, causing \"go bug\" to overwrite the target of the symlink.\n\nCVE-2026-39820:\nWell-crafted inputs reaching ParseAddress, ParseAddressList, and ParseDate were able to trigger excessive CPU exhaustion and memory allocations.\n\nCVE-2026-39823:\nCVE-2026-27142 fixed a vulnerability in which URLs were not correctly escaped inside of a meta tag's content attribute. If the URL content were to insert ASCII whitespaces around the '=' rune inside of the content attribute, the escaper would fail to similarly escape it, leading to XSS.\n\nCVE-2026-39825:\nReverseProxy can forward queries containing parameters not visible to Rewrite functions. When used with a Rewrite function, or a Director function which parses query parameters, ReverseProxy sanitizes the forwarded request to remove query parameters which are not parsed by url.ParseQuery. ReverseProxy does not take ParseQuery's limit on the total number of query parameters (controlled by GODEBUG=urlmaxqueryparams=N) into account. This can permit ReverseProxy to forward a request containing a query parameter that is not visible to the Rewrite function. For example, the query can forward the parameter \"hidden=y\" while hiding it from the proxy's Rewrite function.\n\nCVE-2026-39836:\nThe Dial and LookupPort functions panic on Windows when provided with an input containing a NUL (0).\n\nCVE-2026-42499:\nPathological inputs could cause DoS through consumePhrase when parsing an email address according to RFC 5322.\n\nCVE-2026-42501:\nA malicious module proxy can exploit a flaw in the go command's validation of module checksums to bypass checksum database validation. This vulnerability affects any user using an untrusted module proxy (GOMODPROXY) or checksum database (GOSUMDB). A malicious module proxy can serve altered versions of the Go toolchain. When selecting a different version of the Go toolchain than the currently installed toolchain (due to the GOTOOLCHAIN environment variable, or a go.work or go.mod with a toolchain line), the go command will download and execute a toolchain provided by the module proxy. A malicious module proxy can bypass checksum database validation for this downloaded toolchain. Since this vulnerability affects the security of toolchain downloads, setting GOTOOLCHAIN to a fixed version is not sufficient. You must upgrade your base Go toolchain. The go tool always validates the hash of a toolchain before executing it, so fixed versions will refuse to execute any cached, altered versions of the toolchain. The go tool trusts go.sum files to contain accurate hashes of the current module's dependencies. A malicious proxy exploiting this vulnerability to serve an altered module will have caused an incorrect hash to be recorded in the go.sum. Users who have configured a non-trusted GOPROXY can determine if they have been affected by running \"rm go.sum ; go mod tidy ; go mod verify\", which will revalidate all dependencies of the current module. The specific flaw in more detail: The go command consults the checksum database to validate downloaded modules, when a module is not listed in the go.sum file. It verifies that the module hash reported by the checksum database matches the hash of the downloaded module. If, however, the checksum database returns a successful response that contains no entry for the module, the go command incorrectly permitted validation to succeed. A module proxy may mirror or proxy the checksum database, in which case the go command will not connect to the checksum database directly. Checksums reported by the checksum database are cryptographically signed, so a malicious proxy cannot alter the reported checksum for a module. However, a proxy which returns an empty checksum response, or a checksum response for an unrelated module, could cause the go command to proceed as if a downloaded module has been validated.\n\nCVE-2026-39826:\nIf a trusted template author were to write a \u003cscript\u003e tag containing an empty 'type' attribute or a 'type' attribute with an ASCII whitespace, the execution of the template would incorrectly escape any data passed into the \u003cscript\u003e block.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-33811",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-33814",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-39817",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-39819",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-39820",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-39823",
+      "cvss3": "6.1/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-39825",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-39826",
+      "cvss3": "5.4/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-39836",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-42499",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-42501",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "delve",
+      "epoch": "0",
+      "version": "1.25.2",
+      "release": "1.0.2.module+an8.10.0+11371+4273d36b"
+    },
+    {
+      "name": "go-toolset",
+      "epoch": "0",
+      "version": "1.25.10",
+      "release": "1.0.1.module+an8.10.0+11409+ac47827a"
+    },
+    {
+      "name": "golang",
+      "epoch": "0",
+      "version": "1.25.10",
+      "release": "1.0.1.module+an8.10.0+11409+ac47827a"
+    },
+    {
+      "name": "golang-bin",
+      "epoch": "0",
+      "version": "1.25.10",
+      "release": "1.0.1.module+an8.10.0+11409+ac47827a"
+    },
+    {
+      "name": "golang-docs",
+      "epoch": "0",
+      "version": "1.25.10",
+      "release": "1.0.1.module+an8.10.0+11409+ac47827a"
+    },
+    {
+      "name": "golang-misc",
+      "epoch": "0",
+      "version": "1.25.10",
+      "release": "1.0.1.module+an8.10.0+11409+ac47827a"
+    },
+    {
+      "name": "golang-race",
+      "epoch": "0",
+      "version": "1.25.10",
+      "release": "1.0.1.module+an8.10.0+11409+ac47827a"
+    },
+    {
+      "name": "golang-src",
+      "epoch": "0",
+      "version": "1.25.10",
+      "release": "1.0.1.module+an8.10.0+11409+ac47827a"
+    },
+    {
+      "name": "golang-tests",
+      "epoch": "0",
+      "version": "1.25.10",
+      "release": "1.0.1.module+an8.10.0+11409+ac47827a"
+    }
+  ]
+}

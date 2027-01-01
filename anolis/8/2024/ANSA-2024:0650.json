@@ -1,0 +1,109 @@
+{
+  "id": "ANSA-2024:0650",
+  "title": "ANSA-2024:0650: xorg-x11-server security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2024-07-12",
+  "updated": "2024-07-12 17:44:16",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2023-5367:\nA out-of-bounds write flaw was found in the xorg-x11-server. This issue occurs due to an incorrect calculation of a buffer offset when copying data stored in the heap in the XIChangeDeviceProperty function in Xi/xiproperty.c and in RRChangeOutputProperty function in randr/rrproperty.c, allowing for possible escalation of privileges or denial of service.\n\nCVE-2023-5380:\nA use-after-free flaw was found in the xorg-x11-server. An X server crash may occur in a very specific and legacy configuration (a multi-screen setup with multiple protocol screens, also known as Zaphod mode) if the pointer is warped from within a window on one screen to the root window of the other screen and if the original window is destroyed followed by another window being destroyed.\n\nCVE-2023-6377:\nA flaw was found in xorg-server. Querying or changing XKB button actions such as moving from a touchpad to a mouse can result in out-of-bounds memory reads and writes. This may allow local privilege escalation or possible remote code execution in cases where X11 forwarding is involved.\n\nCVE-2023-6478:\nA flaw was found in xorg-server. A specially crafted request to RRChangeProviderProperty or RRChangeOutputProperty can trigger an integer overflow which may lead to a disclosure of sensitive information.\n\nCVE-2024-0229:\nAn out-of-bounds memory access flaw was found in the X.Org server. This issue can be triggered when a device frozen by a sync grab is reattached to a different master device. This issue may lead to an application crash, local privilege escalation (if the server runs with extended privileges), or remote code execution in SSH X11 forwarding environments.\n\nCVE-2024-0408:\nA flaw was found in the X.Org server. The GLX PBuffer code does not call the XACE hook when creating the buffer, leaving it unlabeled. When the client issues another request to access that resource (as with a GetGeometry) or when it creates another resource that needs to access that buffer, such as a GC, the XSELINUX code will try to use an object that was never labeled and crash because the SID is NULL.\n\nCVE-2024-0409:\nA flaw was found in the X.Org server. The cursor code in both Xephyr and Xwayland uses the wrong type of private at creation. It uses the cursor bits type with the cursor as private, and when initiating the cursor, that overwrites the XSELINUX context.\n\nCVE-2024-21885:\nA flaw was found in X.Org server. In the XISendDeviceHierarchyEvent function, it is possible to exceed the allocated array length when certain new device IDs are added to the xXIHierarchyInfo struct. This can trigger a heap buffer overflow condition, which may lead to an application crash or remote code execution in SSH X11 forwarding environments.\n\nCVE-2024-21886:\nA heap buffer overflow flaw was found in the DisableDevice function in the X.Org server. This issue may lead to an application crash or, in some circumstances, remote code execution in SSH X11 forwarding environments.",
+  "cves": [
+    {
+      "id": "CVE-2023-5367",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2023-5380",
+      "cvss3": "4.7/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2023-6377",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2023-6478",
+      "cvss3": "7.6/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:L"
+    },
+    {
+      "id": "CVE-2024-0229",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2024-0408",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-0409",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2024-21885",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2024-21886",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "xorg-x11-server",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.5.an8"
+    },
+    {
+      "name": "xorg-x11-server-Xdmx",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.5.an8"
+    },
+    {
+      "name": "xorg-x11-server-Xephyr",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.5.an8"
+    },
+    {
+      "name": "xorg-x11-server-Xnest",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.5.an8"
+    },
+    {
+      "name": "xorg-x11-server-Xorg",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.5.an8"
+    },
+    {
+      "name": "xorg-x11-server-Xvfb",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.5.an8"
+    },
+    {
+      "name": "xorg-x11-server-common",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.5.an8"
+    },
+    {
+      "name": "xorg-x11-server-devel",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.5.an8"
+    },
+    {
+      "name": "xorg-x11-server-doc",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.5.an8"
+    },
+    {
+      "name": "xorg-x11-server-source",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.5.an8"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ANSA-2026:1049",
+  "title": "ANSA-2026:1049: xrdp security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-07-27",
+  "updated": "2026-07-27 11:47:04",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-54538:\nxrdp is an open source RDP server. In versions 0.10.6 and prior, a n issue was discovered where the software fails to properly validate the totalLength field within the RDP protocol control header during packet reception. An unauthenticated remote attacker can exploit this vulnerability by sending a specially crafted packet that forces the xrdp process or thread into an infinite, CPU-bound loop. Because the internal pointer fails to advance and the deadlock prevention mechanism is bypassed for specific protocol data unit types, the process consumes excessive CPU resources indefinitely. This can render the xrdp service unavailable and potentially lead to system-wide resource exhaustion if multiple malicious connections are established. This issue has been fixed in version 0.10.6.1.\n\nCVE-2026-41252:\nxrdp is an open source RDP server. Versions 0.10.6 and prior contain a missing bounds check in xrdp, which allows a heap-based buffer overflow when operating in vnc-any mode. The issue occurs during the handling of RFB protocol color map messages from a VNC server, where incoming color indices are not properly validated. A malicious VNC server can exploit this flaw by sending crafted messages with out-of-range values, leading to an out-of-bounds write on the heap. This memory corruption can result in a denial of service (DoS) or potentially allow remote code execution (RCE) prior to authentication. This issue has been fixed in version 0.10.6.1.\nCVE-2026-41521:\nxrdp is an open source RDP server. Versions 0.10.6 and prior contain an integer overflow vulnerability when processing screen update messages within the vnc-any connection mode. A malicious remote VNC server can send crafted image dimensions that cause an integer overflow during memory buffer size calculation, resulting in an undersized allocation. Subsequent processing of the incoming image data using the original oversized parameters leads to an out-of-bounds read. An unauthenticated remote attacker could exploit this flaw to disclose sensitive information from the heap memory or cause a denial of service (DoS) via a process crash. This issue has been fixed in version 0.10.6.1.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-41252",
+      "cvss3": "9.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-41521",
+      "cvss3": "9.1/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-54538",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "xrdp",
+      "epoch": "0",
+      "version": "0.10.6.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "xrdp-devel",
+      "epoch": "0",
+      "version": "0.10.6.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "xrdp-doc",
+      "epoch": "0",
+      "version": "0.10.6.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "xrdp-selinux",
+      "epoch": "0",
+      "version": "0.10.6.1",
+      "release": "1.an23"
+    }
+  ]
+}

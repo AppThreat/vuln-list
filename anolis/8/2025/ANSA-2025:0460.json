@@ -1,0 +1,69 @@
+{
+  "id": "ANSA-2025:0460",
+  "title": "ANSA-2025:0460: tomcat  security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2025-07-22",
+  "updated": "2025-07-22 14:01:23",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2024-56337:\nTime-of-check Time-of-use (TOCTOU) Race Condition vulnerability in Apache Tomcat.\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.1, from 10.1.0-M1 through 10.1.33, from 9.0.0.M1 through 9.0.97.\nThe mitigation for CVE-2024-50379 was incomplete.\nUsers running Tomcat on a case insensitive file system with the default servlet write enabled (readonly initialisation \nparameter set to the non-default value of false) may need additional configuration to fully mitigate CVE-2024-50379 depending on which version of Java they are using with Tomcat:\n- running on Java 8 or Java 11: the system property sun.io.useCanonCaches must be explicitly set to false (it defaults to true)\n- running on Java 17: the system property sun.io.useCanonCaches, if set, must be set to false (it defaults to false)\n- running on Java 21 onwards: no further configuration is required (the system property and the problematic cache have been removed)\nTomcat 11.0.3, 10.1.35 and 9.0.99 onwards will include checks that sun.io.useCanonCaches is set appropriately before allowing the default servlet to be write enabled on a case insensitive file system. Tomcat will also set sun.io.useCanonCaches to false by default where it can.\n\nCVE-2025-31650:\nImproper Input Validation vulnerability in Apache Tomcat. Incorrect error handling for some invalid HTTP priority headers resulted in incomplete clean-up of the failed request which created a memory leak. A large number of such requests could trigger an OutOfMemoryException resulting in a denial of service.\nThis issue affects Apache Tomcat: from 9.0.76 through 9.0.102, from 10.1.10 through 10.1.39, from 11.0.0-M2 through 11.0.5.\nUsers are recommended to upgrade to version 9.0.104, 10.1.40 or 11.0.6 which fix the issue.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-56337",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-31650",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "tomcat",
+      "epoch": "1",
+      "version": "9.0.87",
+      "release": "1.an8.4"
+    },
+    {
+      "name": "tomcat-admin-webapps",
+      "epoch": "1",
+      "version": "9.0.87",
+      "release": "1.an8.4"
+    },
+    {
+      "name": "tomcat-docs-webapp",
+      "epoch": "1",
+      "version": "9.0.87",
+      "release": "1.an8.4"
+    },
+    {
+      "name": "tomcat-el-3.0-api",
+      "epoch": "1",
+      "version": "9.0.87",
+      "release": "1.an8.4"
+    },
+    {
+      "name": "tomcat-jsp-2.3-api",
+      "epoch": "1",
+      "version": "9.0.87",
+      "release": "1.an8.4"
+    },
+    {
+      "name": "tomcat-lib",
+      "epoch": "1",
+      "version": "9.0.87",
+      "release": "1.an8.4"
+    },
+    {
+      "name": "tomcat-servlet-4.0-api",
+      "epoch": "1",
+      "version": "9.0.87",
+      "release": "1.an8.4"
+    },
+    {
+      "name": "tomcat-webapps",
+      "epoch": "1",
+      "version": "9.0.87",
+      "release": "1.an8.4"
+    }
+  ]
+}

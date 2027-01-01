@@ -1,0 +1,35 @@
+{
+  "id": "ANSA-2024:0024",
+  "title": "ANSA-2024:0024: tpm2-tss security and enhancement update (Low)",
+  "product": "Anolis 8",
+  "issued": "2024-01-09",
+  "updated": "2024-01-09 16:10:41",
+  "severity": "Low",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2023-22745:\ntpm2-tss is an open source software implementation of the Trusted Computing Group (TCG) Trusted Platform Module (TPM) 2 Software Stack (TSS2). In affected versions `Tss2_RC_SetHandler` and `Tss2_RC_Decode` both index into `layer_handler` with an 8 bit layer number, but the array only has `TPM2_ERROR_TSS2_RC_LAYER_COUNT` entries, so trying to add a handler for higher-numbered layers or decode a response code with such a layer number reads/writes past the end of the buffer. This Buffer overrun, could result in arbitrary code execution. An example attack would be a MiTM bus attack that returns 0xFFFFFFFF for the RC. Given the common use case of TPM modules an attacker must have local access to the target machine with local system privileges which allows access to the TPM system. Usually TPM access requires administrative privilege.",
+  "cves": [
+    {
+      "id": "CVE-2023-22745",
+      "cvss3": "6.4/CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "tpm2-tss",
+      "epoch": "0",
+      "version": "2.3.2",
+      "release": "5.0.2.an8"
+    },
+    {
+      "name": "tpm2-tss-devel",
+      "epoch": "0",
+      "version": "2.3.2",
+      "release": "5.0.2.an8"
+    },
+    {
+      "name": "tpm2-tss-doc",
+      "epoch": "0",
+      "version": "2.3.2",
+      "release": "5.0.2.an8"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "id": "ANSA-2026:0772",
+  "title": "ANSA-2026:0772: ANSA: kernel security and bug fix update: kernel-5.10.134-19.5 (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-05-29",
+  "updated": "2026-05-29 16:46:33",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2023-54068:\nIn the Linux kernel, the following vulnerability has been resolved: f2fs: compress: fix to call f2fs_wait_on_page_writeback() in f2fs_write_raw_pages() BUG_ON() will be triggered when writing files concurrently.\n\nCVE-2026-23038:\nIn the Linux kernel, the following vulnerability has been resolved:\npnfs/flexfiles: Fix memory leak in nfs4_ff_alloc_deviceid_node()\nIn nfs4_ff_alloc_deviceid_node(), if the allocation for ds_versions fails,\nthe function jumps to the out_scratch label without freeing the already\nallocated dsaddrs list, leading to a memory leak.\nFix this by jumping to the out_err_drain_dsaddrs label, which properly\nfrees the dsaddrs list before cleaning up other resources.\n\nCVE-2026-23398:\nIn the Linux kernel, the following vulnerability has been resolved:\nicmp: fix NULL pointer dereference in icmp_tag_validation()\nicmp_tag_validation() unconditionally dereferences the result of\nrcu_dereference(inet_protos[proto]) without checking for NULL.\nThe inet_protos[] array is sparse -- only about 15 of 256 protocol\nnumbers have registered handlers. When ip_no_pmtu_disc is set to 3\n(hardened PMTU mode) and the kernel receives an ICMP Fragmentation\nNeeded error with a quoted inner IP header containing an unregistered\nprotocol number, the NULL dereference causes a kernel panic in\nsoftirq context.\nOops: general protection fault, probably for non-canonical address 0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI\nKASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]\nRIP: 0010:icmp_unreach (net/ipv4/icmp.c:1085 net/ipv4/icmp.c:1143)\nCall Trace:\n\u003cIRQ\u003e\nicmp_rcv (net/ipv4/icmp.c:1527)\nip_protocol_deliver_rcu (net/ipv4/ip_input.c:207)\nip_local_deliver_finish (net/ipv4/ip_input.c:242)\nip_local_deliver (net/ipv4/ip_input.c:262)\nip_rcv (net/ipv4/ip_input.c:573)\n__netif_receive_skb_one_core (net/core/dev.c:6164)\nprocess_backlog (net/core/dev.c:6628)\nhandle_softirqs (kernel/softirq.c:561)\n\u003c/IRQ\u003e\nAdd a NULL check before accessing icmp_strict_tag_validation. If the\nprotocol has no registered handler, return false since it cannot\nperform strict tag validation.\n\nCVE-2026-23420:\nIn the Linux kernel, the following vulnerability has been resolved:\nwifi: wlcore: Fix a locking bug\nMake sure that wl-\u003emutex is locked before it is unlocked. This has been\ndetected by the Clang thread-safety analyzer.\n\nCVE-2026-23449:\nIn the Linux kernel, the following vulnerability has been resolved:\nnet/sched: teql: Fix double-free in teql_master_xmit\nWhenever a TEQL devices has a lockless Qdisc as root, qdisc_reset should\nbe called using the seq_lock to avoid racing with the datapath. Failure\nto do so may cause crashes like the following:\n[  238.028993][  T318] BUG: KASAN: double-free in skb_release_data (net/core/skbuff.c:1139)\n[  238.029328][  T318] Free of addr ffff88810c67ec00 by task poc_teql_uaf_ke/318\n[  238.029749][  T318]\n[  238.029900][  T318] CPU: 3 UID: 0 PID: 318 Comm: poc_teql_ke Not tainted 7.0.0-rc3-00149-ge5b31d988a41 #704 PREEMPT(full)\n[  238.029906][  T318] Hardware name: Bochs Bochs, BIOS Bochs 01/01/2011\n[  238.029910][  T318] Call Trace:\n[  238.029913][  T318]  \u003cTASK\u003e\n[  238.029916][  T318]  dump_stack_lvl (lib/dump_stack.c:122)\n[  238.029928][  T318]  print_report (mm/kasan/report.c:379 mm/kasan/report.c:482)\n[  238.029940][  T318]  ? skb_release_data (net/core/skbuff.c:1139)\n[  238.029944][  T318]  ? srso_alias_return_thunk (arch/x86/lib/retpoline.S:221)\n...\n[  238.029957][  T318]  ? skb_release_data (net/core/skbuff.c:1139)\n[  238.029969][  T318]  kasan_report_invalid_free (mm/kasan/report.c:221 mm/kasan/report.c:563)\n[  238.029979][  T318]  ? skb_release_data (net/core/skbuff.c:1139)\n[  238.029989][  T318]  check_slab_allocation (mm/kasan/common.c:231)\n[  238.029995][  T318]  kmem_cache_free (mm/slub.c:2637 (discriminator 1) mm/slub.c:6168 (discriminator 1) mm/slub.c:6298 (discriminator 1))\n[  238.030004][  T318]  skb_release_data (net/core/skbuff.c:1139)\n...\n[  238.030025][  T318]  sk_skb_reason_drop (net/core/skbuff.c:1256)\n[  238.030032][  T318]  pfifo_fast_reset (./include/linux/ptr_ring.h:171 ./include/linux/ptr_ring.h:309 ./include/linux/skb_array.h:98 net/sched/sch_generic.c:827)\n[  238.030039][  T318]  ? srso_alias_return_thunk (arch/x86/lib/retpoline.S:221)\n...\n[  238.030054][  T318]  qdisc_reset (net/sched/sch_generic.c:1034)\n[  238.030062][  T318]  teql_destroy (./include/linux/spinlock.h:395 net/sched/sch_teql.c:157)\n[  238.030071][  T318]  __qdisc_destroy (./include/net/pkt_sched.h:328 net/sched/sch_generic.c:1077)\n[  238.030077][  T318]  qdisc_graft (net/sched/sch_api.c:1062 net/sched/sch_api.c:1053 net/sched/sch_api.c:1159)\n[  238.030089][  T318]  ? __pfx_qdisc_graft (net/sched/sch_api.c:1091)\n[  238.030095][  T318]  ? srso_alias_return_thunk (arch/x86/lib/retpoline.S:221)\n[  238.030102][  T318]  ? srso_alias_return_thunk (arch/x86/lib/retpoline.S:221)\n[  238.030106][  T318]  ? srso_alias_return_thunk (arch/x86/lib/retpoline.S:221)\n[  238.030114][  T318]  tc_get_qdisc (net/sched/sch_api.c:1529 net/sched/sch_api.c:1556)\n...\n[  238.072958][  T318] Allocated by task 303 on cpu 5 at 238.026275s:\n[  238.073392][  T318]  kasan_save_stack (mm/kasan/common.c:58)\n[  238.073884][  T318]  kasan_save_track (mm/kasan/common.c:64 (discriminator 5) mm/kasan/common.c:79 (discriminator 5))\n[  238.074230][  T318]  __kasan_slab_alloc (mm/kasan/common.c:369)\n[  238.074578][  T318]  kmem_cache_alloc_node_noprof (./include/linux/kasan.h:253 mm/slub.c:4542 mm/slub.c:4869 mm/slub.c:4921)\n[  238.076091][  T318]  kmalloc_reserve (net/core/skbuff.c:616 (discriminator 107))\n[  238.076450][  T318]  __alloc_skb (net/core/skbuff.c:713)\n[  238.076834][  T318]  alloc_skb_with_frags (./include/linux/skbuff.h:1383 net/core/skbuff.c:6763)\n[  238.077178][  T318]  sock_alloc_send_pskb (net/core/sock.c:2997)\n[  238.077520][  T318]  packet_sendmsg (net/packet/af_packet.c:2926 net/packet/af_packet.c:3019 net/packet/af_packet.c:3108)\n[  238.081469][  T318]\n[  238.081870][  T318] Freed by task 299 on cpu 1 at 238.028496s:\n[  238.082761][  T318]  kasan_save_stack (mm/kasan/common.c:58)\n[  238.083481][  T318]  kasan_save_track (mm/kasan/common.c:64 (discriminator 5) mm/kasan/common.c:79 (discriminator 5))\n[  238.085348][  T318]  kasan_save_free_info (mm/kasan/generic.c:587 (discriminator 1))\n[  238.085900][  T318]  __kasan_slab_free (mm/\n---truncated---\n\nCVE-2026-23450:\nIn the Linux kernel, the following vulnerability has been resolved:\nnet/smc: fix NULL dereference and UAF in smc_tcp_syn_recv_sock()\nSyzkaller reported a panic in smc_tcp_syn_recv_sock() [1].\nsmc_tcp_syn_recv_sock() is called in the TCP receive path\n(softirq) via icsk_af_ops-\u003esyn_recv_sock on the clcsock (TCP\nlistening socket). It reads sk_user_data to get the smc_sock\npointer. However, when the SMC listen socket is being closed\nconcurrently, smc_close_active() sets clcsock-\u003esk_user_data\nto NULL under sk_callback_lock, and then the smc_sock itself\ncan be freed via sock_put() in smc_release().\nThis leads to two issues:\n1) NULL pointer dereference: sk_user_data is NULL when\naccessed.\n2) Use-after-free: sk_user_data is read as non-NULL, but the\nsmc_sock is freed before its fields (e.g., queued_smc_hs,\nori_af_ops) are accessed.\nThe race window looks like this (the syzkaller crash [1]\ntriggers via the SYN cookie path: tcp_get_cookie_sock() -\u003e\nsmc_tcp_syn_recv_sock(), but the normal tcp_check_req() path\nhas the same race):\nCPU A (softirq)              CPU B (process ctx)\ntcp_v4_rcv()\nTCP_NEW_SYN_RECV:\nsk = req-\u003ersk_listener\nsock_hold(sk)\n/* No lock on listener */\nsmc_close_active():\nwrite_lock_bh(cb_lock)\nsk_user_data = NULL\nwrite_unlock_bh(cb_lock)\n...\nsmc_clcsock_release()\nsock_put(smc-\u003esk) x2\n-\u003e smc_sock freed!\ntcp_check_req()\nsmc_tcp_syn_recv_sock():\nsmc = user_data(sk)\n-\u003e NULL or dangling\nsmc-\u003equeued_smc_hs\n-\u003e crash!\nNote that the clcsock and smc_sock are two independent objects\nwith separate refcounts. TCP stack holds a reference on the\nclcsock, which keeps it alive, but this does NOT prevent the\nsmc_sock from being freed.\nFix this by using RCU and refcount_inc_not_zero() to safely\naccess smc_sock. Since smc_tcp_syn_recv_sock() is called in\nthe TCP three-way handshake path, taking read_lock_bh on\nsk_callback_lock is too heavy and would not survive a SYN\nflood attack. Using rcu_read_lock() is much more lightweight.\n- Set SOCK_RCU_FREE on the SMC listen socket so that\nsmc_sock freeing is deferred until after the RCU grace\nperiod. This guarantees the memory is still valid when\naccessed inside rcu_read_lock().\n- Use rcu_read_lock() to protect reading sk_user_data.\n- Use refcount_inc_not_zero(\u0026smc-\u003esk.sk_refcnt) to pin the\nsmc_sock. If the refcount has already reached zero (close\npath completed), it returns false and we bail out safely.\nNote: smc_hs_congested() has a similar lockless read of\nsk_user_data without rcu_read_lock(), but it only checks for\nNULL and accesses the global smc_hs_wq, never dereferencing\nany smc_sock field, so it is not affected.\nReproducer was verified with mdelay injection and smc_run,\nthe issue no longer occurs with this patch applied.\n[1] https://syzkaller.appspot.com/bug?extid=827ae2bfb3a3529333e9\n\nCVE-2026-23452:\nIn the Linux kernel, the following vulnerability has been resolved:\nPM: runtime: Fix a race condition related to device removal\nThe following code in pm_runtime_work() may dereference the dev-\u003eparent\npointer after the parent device has been freed:\n/* Maybe the parent is now able to suspend. */\nif (parent \u0026\u0026 !parent-\u003epower.ignore_children) {\nspin_unlock(\u0026dev-\u003epower.lock);\nspin_lock(\u0026parent-\u003epower.lock);\nrpm_idle(parent, RPM_ASYNC);\nspin_unlock(\u0026parent-\u003epower.lock);\nspin_lock(\u0026dev-\u003epower.lock);\n}\nFix this by inserting a flush_work() call in pm_runtime_remove().\nWithout this patch blktest block/001 triggers the following complaint\nsporadically:\nBUG: KASAN: slab-use-after-free in lock_acquire+0x70/0x160\nRead of size 1 at addr ffff88812bef7198 by task kworker/u553:1/3081\nWorkqueue: pm pm_runtime_work\nCall Trace:\n\u003cTASK\u003e\ndump_stack_lvl+0x61/0x80\nprint_address_description.constprop.0+0x8b/0x310\nprint_report+0xfd/0x1d7\nkasan_report+0xd8/0x1d0\n__kasan_check_byte+0x42/0x60\nlock_acquire.part.0+0x38/0x230\nlock_acquire+0x70/0x160\n_raw_spin_lock+0x36/0x50\nrpm_suspend+0xc6a/0xfe0\nrpm_idle+0x578/0x770\npm_runtime_work+0xee/0x120\nprocess_one_work+0xde3/0x1410\nworker_thread+0x5eb/0xfe0\nkthread+0x37b/0x480\nret_from_fork+0x6cb/0x920\nret_from_fork_asm+0x11/0x20\n\u003c/TASK\u003e\nAllocated by task 4314:\nkasan_save_stack+0x2a/0x50\nkasan_save_track+0x18/0x40\nkasan_save_alloc_info+0x3d/0x50\n__kasan_kmalloc+0xa0/0xb0\n__kmalloc_noprof+0x311/0x990\nscsi_alloc_target+0x122/0xb60 [scsi_mod]\n__scsi_scan_target+0x101/0x460 [scsi_mod]\nscsi_scan_channel+0x179/0x1c0 [scsi_mod]\nscsi_scan_host_selected+0x259/0x2d0 [scsi_mod]\nstore_scan+0x2d2/0x390 [scsi_mod]\ndev_attr_store+0x43/0x80\nsysfs_kf_write+0xde/0x140\nkernfs_fop_write_iter+0x3ef/0x670\nvfs_write+0x506/0x1470\nksys_write+0xfd/0x230\n__x64_sys_write+0x76/0xc0\nx64_sys_call+0x213/0x1810\ndo_syscall_64+0xee/0xfc0\nentry_SYSCALL_64_after_hwframe+0x4b/0x53\nFreed by task 4314:\nkasan_save_stack+0x2a/0x50\nkasan_save_track+0x18/0x40\nkasan_save_free_info+0x3f/0x50\n__kasan_slab_free+0x67/0x80\nkfree+0x225/0x6c0\nscsi_target_dev_release+0x3d/0x60 [scsi_mod]\ndevice_release+0xa3/0x220\nkobject_cleanup+0x105/0x3a0\nkobject_put+0x72/0xd0\nput_device+0x17/0x20\nscsi_device_dev_release+0xacf/0x12c0 [scsi_mod]\ndevice_release+0xa3/0x220\nkobject_cleanup+0x105/0x3a0\nkobject_put+0x72/0xd0\nput_device+0x17/0x20\nscsi_device_put+0x7f/0xc0 [scsi_mod]\nsdev_store_delete+0xa5/0x120 [scsi_mod]\ndev_attr_store+0x43/0x80\nsysfs_kf_write+0xde/0x140\nkernfs_fop_write_iter+0x3ef/0x670\nvfs_write+0x506/0x1470\nksys_write+0xfd/0x230\n__x64_sys_write+0x76/0xc0\nx64_sys_call+0x213/0x1810\n\nCVE-2026-23455:\nIn the Linux kernel, the following vulnerability has been resolved:\nnetfilter: nf_conntrack_h323: check for zero length in DecodeQ931()\nIn DecodeQ931(), the UserUserIE code path reads a 16-bit length from\nthe packet, then decrements it by 1 to skip the protocol discriminator\nbyte before passing it to DecodeH323_UserInformation(). If the encoded\nlength is 0, the decrement wraps to -1, which is then passed as a\nlarge value to the decoder, leading to an out-of-bounds read.\nAdd a check to ensure len is positive after the decrement.\n\nCVE-2026-23456:\nIn the Linux kernel, the following vulnerability has been resolved:\nnetfilter: nf_conntrack_h323: fix OOB read in decode_int() CONS case\nIn decode_int(), the CONS case calls get_bits(bs, 2) to read a length\nvalue, then calls get_uint(bs, len) without checking that len bytes\nremain in the buffer. The existing boundary check only validates the\n2 bits for get_bits(), not the subsequent 1-4 bytes that get_uint()\nreads. This allows a malformed H.323/RAS packet to cause a 1-4 byte\nslab-out-of-bounds read.\nAdd a boundary check for len bytes after get_bits() and before\nget_uint().\n\nCVE-2026-23457:\nIn the Linux kernel, the following vulnerability has been resolved:\nnetfilter: nf_conntrack_sip: fix Content-Length u32 truncation in sip_help_tcp()\nsip_help_tcp() parses the SIP Content-Length header with\nsimple_strtoul(), which returns unsigned long, but stores the result in\nunsigned int clen.  On 64-bit systems, values exceeding UINT_MAX are\nsilently truncated before computing the SIP message boundary.\nFor example, Content-Length 4294967328 (2^32 + 32) is truncated to 32,\ncausing the parser to miscalculate where the current message ends.  The\nloop then treats trailing data in the TCP segment as a second SIP\nmessage and processes it through the SDP parser.\nFix this by changing clen to unsigned long to match the return type of\nsimple_strtoul(), and reject Content-Length values that exceed the\nremaining TCP payload length.\n\nCVE-2026-31399:\nIn the Linux kernel, the following vulnerability has been resolved:\nnvdimm/bus: Fix potential use after free in asynchronous initialization\nDingisoul with KASAN reports a use after free if device_add() fails in\nnd_async_device_register().\nCommit b6eae0f61db2 (\"libnvdimm: Hold reference on parent while\nscheduling async init\") correctly added a reference on the parent device\nto be held until asynchronous initialization was complete.  However, if\ndevice_add() results in an allocation failure the ref count of the\ndevice drops to 0 prior to the parent pointer being accessed.  Thus\nresulting in use after free.\nThe bug bot AI correctly identified the fix.  Save a reference to the\nparent pointer to be used to drop the parent reference regardless of the\noutcome of device_add().\n\nCVE-2026-31402:\nIn the Linux kernel, the following vulnerability has been resolved:\nnfsd: fix heap overflow in NFSv4.0 LOCK replay cache\nThe NFSv4.0 replay cache uses a fixed 112-byte inline buffer\n(rp_ibuf[NFSD4_REPLAY_ISIZE]) to store encoded operation responses.\nThis size was calculated based on OPEN responses and does not account\nfor LOCK denied responses, which include the conflicting lock owner as\na variable-length field up to 1024 bytes (NFS4_OPAQUE_LIMIT).\nWhen a LOCK operation is denied due to a conflict with an existing lock\nthat has a large owner, nfsd4_encode_operation() copies the full encoded\nresponse into the undersized replay buffer via read_bytes_from_xdr_buf()\nwith no bounds check. This results in a slab-out-of-bounds write of up\nto 944 bytes past the end of the buffer, corrupting adjacent heap memory.\nThis can be triggered remotely by an unauthenticated attacker with two\ncooperating NFSv4.0 clients: one sets a lock with a large owner string,\nthen the other requests a conflicting lock to provoke the denial.\nWe could fix this by increasing NFSD4_REPLAY_ISIZE to allow for a full\nopaque, but that would increase the size of every stateowner, when most\nlockowners are not that large.\nInstead, fix this by checking the encoded response length against\nNFSD4_REPLAY_ISIZE before copying into the replay buffer. If the\nresponse is too large, set rp_buflen to 0 to skip caching the replay\npayload. The status is still cached, and the client already received the\ncorrect response on the original request.\n\nCVE-2026-31431:\nIn the Linux kernel, the following vulnerability has been resolved:\ncrypto: algif_aead - Revert to operating out-of-place\nThis mostly reverts commit 72548b093ee3 except for the copying of\nthe associated data.\nThere is no benefit in operating in-place in algif_aead since the\nsource and destination come from different mappings.  Get rid of\nall the complexity added for in-place operation and just copy the\nAD directly.\n\nCVE-2026-43284:\nIn the Linux kernel, the following vulnerability has been resolved:\nxfrm: esp: avoid in-place decrypt on shared skb frags\nMSG_SPLICE_PAGES can attach pages from a pipe directly to an skb. TCP\nmarks such skbs with SKBFL_SHARED_FRAG after skb_splice_from_iter(),\nso later paths that may modify packet data can first make a private\ncopy. The IPv4/IPv6 datagram append paths did not set this flag when\nsplicing pages into UDP skbs.\nThat leaves an ESP-in-UDP packet made from shared pipe pages looking\nlike an ordinary uncloned nonlinear skb. ESP input then takes the no-COW\nfast path for uncloned skbs without a frag_list and decrypts in place\nover data that is not owned privately by the skb.\nMark IPv4/IPv6 datagram splice frags with SKBFL_SHARED_FRAG, matching\nTCP. Also make ESP input fall back to skb_cow_data() when the flag is\npresent, so ESP does not decrypt externally backed frags in place.\nPrivate nonlinear skb frags still use the existing fast path.\nThis intentionally does not change ESP output. In esp_output_head(),\nthe path that appends the ESP trailer to existing skb tailroom without\ncalling skb_cow_data() is not reachable for nonlinear skbs:\nskb_tailroom() returns zero when skb-\u003edata_len is nonzero, while ESP\ntailen is positive. Thus ESP output will either use the separate\ndestination-frag path or fall back to skb_cow_data().\n  ",
+  "cves": [
+    {
+      "id": "CVE-2023-54068",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-23038",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-23398",
+      "cvss3": "6.2/CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-23420",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-23449",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-23450",
+      "cvss3": "6.4/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-23452",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-23455",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-23456",
+      "cvss3": "6.4/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-23457",
+      "cvss3": "5.3/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-31399",
+      "cvss3": "4.7/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-31402",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-31431",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-43284",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel-core",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel-debug-modules-internal",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel-modules-internal",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.5.an8"
+    }
+  ]
+}

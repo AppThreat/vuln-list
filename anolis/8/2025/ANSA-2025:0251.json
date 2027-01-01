@@ -1,0 +1,73 @@
+{
+  "id": "ANSA-2025:0251",
+  "title": "ANSA-2025:0251: osbuild security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2025-05-15",
+  "updated": "2025-05-15 14:30:33",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2024-1394:\nA memory leak flaw was found in Golang in the RSA encrypting/decrypting code, which might lead to a resource exhaustion vulnerability using attacker-controlled inputs​. The memory leak happens in github.com/golang-fips/openssl/openssl/rsa.go#L113. The objects leaked are pkey​ and ctx​. That function uses named return parameters to free pkey​ and ctx​ if there is an error initializing the context or setting the different properties. All return statements related to error cases follow the \"return nil, nil, fail(...)\" pattern, meaning that pkey​ and ctx​ will be nil inside the deferred function that should free them.\n\nCVE-2024-34158:\nCalling Parse on a \"// +build\" build tag line with deeply nested expressions can cause a panic due to stack exhaustion.\n\nCVE-2024-9355:\nA vulnerability was found in Golang FIPS OpenSSL. This flaw allows a malicious user to randomly cause an uninitialized buffer length variable with a zeroed buffer to be returned in FIPS mode. It may also be possible to force a false positive match between non-equal hashes when comparing a trusted computed hmac sum to an untrusted input sum if an attacker can send a zeroed buffer in place of a pre-computed sum.  It is also possible to force a derived key to be all zeros instead of an unpredictable value.  This may have follow-on implications for the Go TLS stack.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-1394",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-34158",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-9355",
+      "cvss3": "6.5/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "osbuild",
+      "epoch": "0",
+      "version": "141.2",
+      "release": "1.0.1.an8"
+    },
+    {
+      "name": "osbuild-depsolve-dnf",
+      "epoch": "0",
+      "version": "141.2",
+      "release": "1.0.1.an8"
+    },
+    {
+      "name": "osbuild-doc",
+      "epoch": "0",
+      "version": "141.2",
+      "release": "1.0.1.an8"
+    },
+    {
+      "name": "osbuild-luks2",
+      "epoch": "0",
+      "version": "141.2",
+      "release": "1.0.1.an8"
+    },
+    {
+      "name": "osbuild-lvm2",
+      "epoch": "0",
+      "version": "141.2",
+      "release": "1.0.1.an8"
+    },
+    {
+      "name": "osbuild-ostree",
+      "epoch": "0",
+      "version": "141.2",
+      "release": "1.0.1.an8"
+    },
+    {
+      "name": "osbuild-selinux",
+      "epoch": "0",
+      "version": "141.2",
+      "release": "1.0.1.an8"
+    },
+    {
+      "name": "python3-osbuild",
+      "epoch": "0",
+      "version": "141.2",
+      "release": "1.0.1.an8"
+    }
+  ]
+}

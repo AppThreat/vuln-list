@@ -1,0 +1,27 @@
+{
+  "id": "ANSA-2024:0057",
+  "title": "ANSA-2024:0057: runc security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2024-02-06",
+  "updated": "2024-02-06 17:16:21",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2024-21626:\nA file descriptor leak issue was found in the runc package. While a user performs `O_CLOEXEC` all file descriptors before executing the container code, the file descriptor is open when performing `setcwd(2)`, which means that the reference can be kept alive in the container by configuring the working directory to be a path resolved through the file descriptor. The non-dumpable bit is unset after `execve`, meaning there are multiple ways to attack this other than bad configurations. The only way to defend against it entirely is to close all unneeded file descriptors.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-21626",
+      "cvss3": "8.6/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "runc",
+      "version": "1.1.12",
+      "release": "1.an23"
+    },
+    {
+      "name": "runc-doc",
+      "version": "1.1.12",
+      "release": "1.an23"
+    }
+  ]
+}

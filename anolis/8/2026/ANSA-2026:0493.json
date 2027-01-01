@@ -1,0 +1,33 @@
+{
+  "id": "ANSA-2026:0493",
+  "title": "ANSA-2026:0493: perl-XML-Parser  security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-04-17",
+  "updated": "2026-04-17 14:14:29",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2006-10002:\nXML::Parser versions through 2.45 for Perl could overflow the pre-allocated buffer size cause a heap corruption (double free or corruption) and crashes.\nA :utf8 PerlIO layer, parse_stream() in Expat.xs could overflow the XML input buffer because Perl's read() returns decoded characters while SvPV() gives back multi-byte UTF-8 bytes that can exceed the pre-allocated buffer size. This can cause heap corruption (double free or corruption) and crashes.\n\nCVE-2006-10003:\nXML::Parser versions through 2.47 for Perl has an off-by-one heap buffer overflow in st_serial_stack.\nIn the case (stackptr == stacksize - 1), the stack will NOT be expanded. Then the new value will be written at location (++stackptr), which equals stacksize and therefore falls just outside the allocated buffer.\nThe bug can be observed when parsing an XML file with very deep element nesting\n  ",
+  "cves": [
+    {
+      "id": "CVE-2006-10002",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2006-10003",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-XML-Parser",
+      "epoch": "0",
+      "version": "2.44",
+      "release": "12.0.1.an8"
+    },
+    {
+      "name": "perl-XML-Parser-doc",
+      "epoch": "0",
+      "version": "2.44",
+      "release": "12.0.1.an8"
+    }
+  ]
+}

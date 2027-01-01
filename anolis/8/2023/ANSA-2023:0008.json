@@ -1,0 +1,140 @@
+{
+  "id": "ANSA-2023:0008",
+  "title": "ANSA-2023:0008: kernel security and bug fix update (Important)",
+  "product": "Anolis 8",
+  "issued": "2023-01-13",
+  "updated": "2023-01-13 17:29:47",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2022-2964:\nA flaw was found in the Linux kernel?s driver for the ASIX AX88179_178A-based USB 2.0/3.0 Gigabit Ethernet Devices. The vulnerability contains multiple out-of-bounds reads and possible out-of-bounds writes.\n\nCVE-2022-4139:\nAn incorrect TLB flush issue was found in the Linux kernel?s GPU i915 kernel driver, potentially leading to random memory corruption or data leaks. This flaw could allow a local user to crash the system or escalate their privileges on the system.\n\nCVE-2021-47580:\nIn the Linux kernel, the following vulnerability has been resolved:\nscsi: scsi_debug: Fix type in min_t to avoid stack OOB\nChange min_t() to use type \"u32\" instead of type \"int\" to avoid stack out\nof bounds. With min_t() type \"int\" the values get sign extended and the\nlarger value gets used causing stack out of bounds.\nBUG: KASAN: stack-out-of-bounds in memcpy include/linux/fortify-string.h:191 [inline]\nBUG: KASAN: stack-out-of-bounds in sg_copy_buffer+0x1de/0x240 lib/scatterlist.c:976\nRead of size 127 at addr ffff888072607128 by task syz-executor.7/18707\nCPU: 1 PID: 18707 Comm: syz-executor.7 Not tainted 5.15.0-syzk #1\nHardware name: Red Hat KVM, BIOS 1.13.0-2\nCall Trace:\n__dump_stack lib/dump_stack.c:88 [inline]\ndump_stack_lvl+0x89/0xb5 lib/dump_stack.c:106\nprint_address_description.constprop.9+0x28/0x160 mm/kasan/report.c:256\n__kasan_report mm/kasan/report.c:442 [inline]\nkasan_report.cold.14+0x7d/0x117 mm/kasan/report.c:459\ncheck_region_inline mm/kasan/generic.c:183 [inline]\nkasan_check_range+0x1a3/0x210 mm/kasan/generic.c:189\nmemcpy+0x23/0x60 mm/kasan/shadow.c:65\nmemcpy include/linux/fortify-string.h:191 [inline]\nsg_copy_buffer+0x1de/0x240 lib/scatterlist.c:976\nsg_copy_from_buffer+0x33/0x40 lib/scatterlist.c:1000\nfill_from_dev_buffer.part.34+0x82/0x130 drivers/scsi/scsi_debug.c:1162\nfill_from_dev_buffer drivers/scsi/scsi_debug.c:1888 [inline]\nresp_readcap16+0x365/0x3b0 drivers/scsi/scsi_debug.c:1887\nschedule_resp+0x4d8/0x1a70 drivers/scsi/scsi_debug.c:5478\nscsi_debug_queuecommand+0x8c9/0x1ec0 drivers/scsi/scsi_debug.c:7533\nscsi_dispatch_cmd drivers/scsi/scsi_lib.c:1520 [inline]\nscsi_queue_rq+0x16b0/0x2d40 drivers/scsi/scsi_lib.c:1699\nblk_mq_dispatch_rq_list+0xb9b/0x2700 block/blk-mq.c:1639\n__blk_mq_sched_dispatch_requests+0x28f/0x590 block/blk-mq-sched.c:325\nblk_mq_sched_dispatch_requests+0x105/0x190 block/blk-mq-sched.c:358\n__blk_mq_run_hw_queue+0xe5/0x150 block/blk-mq.c:1761\n__blk_mq_delay_run_hw_queue+0x4f8/0x5c0 block/blk-mq.c:1838\nblk_mq_run_hw_queue+0x18d/0x350 block/blk-mq.c:1891\nblk_mq_sched_insert_request+0x3db/0x4e0 block/blk-mq-sched.c:474\nblk_execute_rq_nowait+0x16b/0x1c0 block/blk-exec.c:62\nsg_common_write.isra.18+0xeb3/0x2000 drivers/scsi/sg.c:836\nsg_new_write.isra.19+0x570/0x8c0 drivers/scsi/sg.c:774\nsg_ioctl_common+0x14d6/0x2710 drivers/scsi/sg.c:939\nsg_ioctl+0xa2/0x180 drivers/scsi/sg.c:1165\nvfs_ioctl fs/ioctl.c:51 [inline]\n__do_sys_ioctl fs/ioctl.c:874 [inline]\n__se_sys_ioctl fs/ioctl.c:860 [inline]\n__x64_sys_ioctl+0x19d/0x220 fs/ioctl.c:860\ndo_syscall_x64 arch/x86/entry/common.c:50 [inline]\ndo_syscall_64+0x3a/0x80 arch/x86/entry/common.c:80\nentry_SYSCALL_64_after_hwframe+0x44/0xae\n\nCVE-2022-48918:\nIn the Linux kernel, the following vulnerability has been resolved:\niwlwifi: mvm: check debugfs_dir ptr before use\nWhen \"debugfs=off\" is used on the kernel command line, iwiwifi's\nmvm module uses an invalid/unchecked debugfs_dir pointer and causes\na BUG:\nBUG: kernel NULL pointer dereference, address: 000000000000004f\n#PF: supervisor read access in kernel mode\n#PF: error_code(0x0000) - not-present page\nPGD 0 P4D 0\nOops: 0000 [#1] PREEMPT SMP\nCPU: 1 PID: 503 Comm: modprobe Tainted: G        W         5.17.0-rc5 #7\nHardware name: Dell Inc. Inspiron 15 5510/076F7Y, BIOS 2.4.1 11/05/2021\nRIP: 0010:iwl_mvm_dbgfs_register+0x692/0x700 [iwlmvm]\nCode: 69 a0 be 80 01 00 00 48 c7 c7 50 73 6a a0 e8 95 cf ee e0 48 8b 83 b0 1e 00 00 48 c7 c2 54 73 6a a0 be 64 00 00 00 48 8d 7d 8c \u0026lt;48\u0026gt; 8b 48 50 e8 15 22 07 e1 48 8b 43 28 48 8d 55 8c 48 c7 c7 5f 73\nRSP: 0018:ffffc90000a0ba68 EFLAGS: 00010246\nRAX: ffffffffffffffff RBX: ffff88817d6e3328 RCX: ffff88817d6e3328\nRDX: ffffffffa06a7354 RSI: 0000000000000064 RDI: ffffc90000a0ba6c\nRBP: ffffc90000a0bae0 R08: ffffffff824e4880 R09: ffffffffa069d620\nR10: ffffc90000a0ba00 R11: ffffffffffffffff R12: 0000000000000000\nR13: ffffc90000a0bb28 R14: ffff88817d6e3328 R15: ffff88817d6e3320\nFS:  00007f64dd92d740(0000) GS:ffff88847f640000(0000) knlGS:0000000000000000\nCS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033\nCR2: 000000000000004f CR3: 000000016fc79001 CR4: 0000000000770ee0\nPKRU: 55555554\nCall Trace:\n\u0026lt;TASK\u0026gt;\n? iwl_mvm_mac_setup_register+0xbdc/0xda0 [iwlmvm]\niwl_mvm_start_post_nvm+0x71/0x100 [iwlmvm]\niwl_op_mode_mvm_start+0xab8/0xb30 [iwlmvm]\n_iwl_op_mode_start+0x6f/0xd0 [iwlwifi]\niwl_opmode_register+0x6a/0xe0 [iwlwifi]\n? 0xffffffffa0231000\niwl_mvm_init+0x35/0x1000 [iwlmvm]\n? 0xffffffffa0231000\ndo_one_initcall+0x5a/0x1b0\n? kmem_cache_alloc+0x1e5/0x2f0\n? do_init_module+0x1e/0x220\ndo_init_module+0x48/0x220\nload_module+0x2602/0x2bc0\n? __kernel_read+0x145/0x2e0\n? kernel_read_file+0x229/0x290\n__do_sys_finit_module+0xc5/0x130\n? __do_sys_finit_module+0xc5/0x130\n__x64_sys_finit_module+0x13/0x20\ndo_syscall_64+0x38/0x90\nentry_SYSCALL_64_after_hwframe+0x44/0xae\nRIP: 0033:0x7f64dda564dd\nCode: 5b 41 5c c3 66 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 \u0026lt;48\u0026gt; 3d 01 f0 ff ff 73 01 c3 48 8b 0d 1b 29 0f 00 f7 d8 64 89 01 48\nRSP: 002b:00007ffdba393f88 EFLAGS: 00000246 ORIG_RAX: 0000000000000139\nRAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007f64dda564dd\nRDX: 0000000000000000 RSI: 00005575399e2ab2 RDI: 0000000000000001\nRBP: 000055753a91c5e0 R08: 0000000000000000 R09: 0000000000000002\nR10: 0000000000000001 R11: 0000000000000246 R12: 00005575399e2ab2\nR13: 000055753a91ceb0 R14: 0000000000000000 R15: 000055753a923018\n\u0026lt;/TASK\u0026gt;\nModules linked in: btintel(+) btmtk bluetooth vfat snd_hda_codec_hdmi fat snd_hda_codec_realtek snd_hda_codec_generic iwlmvm(+) snd_sof_pci_intel_tgl mac80211 snd_sof_intel_hda_common soundwire_intel soundwire_generic_allocation soundwire_cadence soundwire_bus snd_sof_intel_hda snd_sof_pci snd_sof snd_sof_xtensa_dsp snd_soc_hdac_hda snd_hda_ext_core snd_soc_acpi_intel_match snd_soc_acpi snd_soc_core btrfs snd_compress snd_hda_intel snd_intel_dspcfg snd_intel_sdw_acpi snd_hda_codec raid6_pq iwlwifi snd_hda_core snd_pcm snd_timer snd soundcore cfg80211 intel_ish_ipc(+) thunderbolt rfkill intel_ishtp ucsi_acpi wmi i2c_hid_acpi i2c_hid evdev\nCR2: 000000000000004f\n---[ end trace 0000000000000000 ]---\nCheck the debugfs_dir pointer for an error before using it.\n[change to make both conditional]\n\nCVE-2022-48738:\nIn the Linux kernel, the following vulnerability has been resolved:\nASoC: ops: Reject out of bounds values in snd_soc_put_volsw()\nWe don't currently validate that the values being set are within the range\nwe advertised to userspace as being valid, do so and reject any values\nthat are out of range.\n\nCVE-2022-48765:\nIn the Linux kernel, the following vulnerability has been resolved:\nKVM: LAPIC: Also cancel preemption timer during SET_LAPIC\nThe below warning is splatting during guest reboot.\n------------[ cut here ]------------\nWARNING: CPU: 0 PID: 1931 at arch/x86/kvm/x86.c:10322 kvm_arch_vcpu_ioctl_run+0x874/0x880 [kvm]\nCPU: 0 PID: 1931 Comm: qemu-system-x86 Tainted: G          I       5.17.0-rc1+ #5\nRIP: 0010:kvm_arch_vcpu_ioctl_run+0x874/0x880 [kvm]\nCall Trace:\n\u0026lt;TASK\u0026gt;\nkvm_vcpu_ioctl+0x279/0x710 [kvm]\n__x64_sys_ioctl+0x83/0xb0\ndo_syscall_64+0x3b/0xc0\nentry_SYSCALL_64_after_hwframe+0x44/0xae\nRIP: 0033:0x7fd39797350b\nThis can be triggered by not exposing tsc-deadline mode and doing a reboot in\nthe guest. The lapic_shutdown() function which is called in sys_reboot path\nwill not disarm the flying timer, it just masks LVTT. lapic_shutdown() clears\nAPIC state w/ LVT_MASKED and timer-mode bit is 0, this can trigger timer-mode\nswitch between tsc-deadline and oneshot/periodic, which can result in preemption\ntimer be cancelled in apic_update_lvtt(). However, We can't depend on this when\nnot exposing tsc-deadline mode and oneshot/periodic modes emulated by preemption\ntimer. Qemu will synchronise states around reset, let's cancel preemption timer\nunder KVM_SET_LAPIC.\n\nCVE-2022-48915:\nIn the Linux kernel, the following vulnerability has been resolved:\nthermal: core: Fix TZ_GET_TRIP NULL pointer dereference\nDo not call get_trip_hyst() from thermal_genl_cmd_tz_get_trip() if\nthe thermal zone does not define one.\n\nCVE-2022-48943:\nIn the Linux kernel, the following vulnerability has been resolved:\nKVM: x86/mmu: make apf token non-zero to fix bug\nIn current async pagefault logic, when a page is ready, KVM relies on\nkvm_arch_can_dequeue_async_page_present() to determine whether to deliver\na READY event to the Guest. This function test token value of struct\nkvm_vcpu_pv_apf_data, which must be reset to zero by Guest kernel when a\nREADY event is finished by Guest. If value is zero meaning that a READY\nevent is done, so the KVM can deliver another.\nBut the kvm_arch_setup_async_pf() may produce a valid token with zero\nvalue, which is confused with previous mention and may lead the loss of\nthis READY event.\nThis bug may cause task blocked forever in Guest:\nINFO: task stress:7532 blocked for more than 1254 seconds.\nNot tainted 5.10.0 #16\n\"echo 0 \u0026gt; /proc/sys/kernel/hung_task_timeout_secs\" disables this message.\ntask:stress          state:D stack:    0 pid: 7532 ppid:  1409\nflags:0x00000080\nCall Trace:\n__schedule+0x1e7/0x650\nschedule+0x46/0xb0\nkvm_async_pf_task_wait_schedule+0xad/0xe0\n? exit_to_user_mode_prepare+0x60/0x70\n__kvm_handle_async_pf+0x4f/0xb0\n? asm_exc_page_fault+0x8/0x30\nexc_page_fault+0x6f/0x110\n? asm_exc_page_fault+0x8/0x30\nasm_exc_page_fault+0x1e/0x30\nRIP: 0033:0x402d00\nRSP: 002b:00007ffd31912500 EFLAGS: 00010206\nRAX: 0000000000071000 RBX: ffffffffffffffff RCX: 00000000021a32b0\nRDX: 000000000007d011 RSI: 000000000007d000 RDI: 00000000021262b0\nRBP: 00000000021262b0 R08: 0000000000000003 R09: 0000000000000086\nR10: 00000000000000eb R11: 00007fefbdf2baa0 R12: 0000000000000000\nR13: 0000000000000002 R14: 000000000007d000 R15: 0000000000001000",
+  "cves": [
+    {
+      "id": "CVE-2021-47580",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2022-2964",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2022-4139",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2022-48738",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2022-48765",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2022-48915",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2022-48918",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2022-48943",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel-abi-stablelists",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel-core",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel-cross-headers",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel-doc",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "perf",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    },
+    {
+      "name": "python3-perf",
+      "version": "4.18.0",
+      "release": "425.10.1.an8"
+    }
+  ]
+}

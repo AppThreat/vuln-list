@@ -1,0 +1,221 @@
+{
+  "id": "ANSA-2023:0093",
+  "title": "ANSA-2023:0093: container-tools:3.0 security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2023-03-22",
+  "updated": "2023-03-22 13:39:48",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2022-1705:\nAcceptance of some invalid Transfer-Encoding headers in the HTTP/1 client in net/http before Go 1.17.12 and Go 1.18.4 allows HTTP request smuggling if combined with an intermediate server that also improperly fails to reject the header as invalid.\n\nCVE-2022-1708:\nA vulnerability was found in CRI-O that causes memory or disk space exhaustion on the node for anyone with access to the Kube API. The ExecSync request runs commands in a container and logs the output of the command. This output is then read by CRI-O after command execution, and it is read in a manner where the entire file corresponding to the output of the command is read in. Thus, if the output of the command is large it is possible to exhaust the memory or the disk space of the node when CRI-O reads the output of the command. The highest threat from this vulnerability is system availability.\n\nCVE-2022-1962:\nUncontrolled recursion in the Parse functions in go/parser before Go 1.17.12 and Go 1.18.4 allow an attacker to cause a panic due to stack exhaustion via deeply nested types or declarations.\n\nCVE-2022-21698:\nclient_golang is the instrumentation library for Go applications in Prometheus, and the promhttp package in client_golang provides tooling around HTTP servers and clients. In client_golang prior to version 1.11.1, HTTP server is susceptible to a Denial of Service through unbounded cardinality, and potential memory exhaustion, when handling requests with non-standard HTTP methods. In order to be affected, an instrumented software must use any of `promhttp.InstrumentHandler*` middleware except `RequestsInFlight`; not filter any specific methods (e.g GET) before middleware; pass metric with `method` label name to our middleware; and not have any firewall/LB/proxy that filters away requests with unknown `method`. client_golang version 1.11.1 contains a patch for this issue. Several workarounds are available, including removing the `method` label name from counter/gauge used in the InstrumentHandler; turning off affected promhttp handlers; adding custom middleware before promhttp handler that will sanitize the request method given by Go http.Request; and using a reverse proxy or web application firewall, configured to only allow a limited set of methods.\n\nCVE-2022-28131:\nUncontrolled recursion in Decoder.Skip in encoding/xml before Go 1.17.12 and Go 1.18.4 allows an attacker to cause a panic due to stack exhaustion via a deeply nested XML document.\n\nCVE-2022-30630:\nUncontrolled recursion in Glob in io/fs before Go 1.17.12 and Go 1.18.4 allows an attacker to cause a panic due to stack exhaustion via a path which contains a large number of path separators.\n\nCVE-2022-30631:\nUncontrolled recursion in Reader.Read in compress/gzip before Go 1.17.12 and Go 1.18.4 allows an attacker to cause a panic due to stack exhaustion via an archive containing a large number of concatenated 0-length compressed files.\n\nCVE-2022-30632:\nUncontrolled recursion in Glob in path/filepath before Go 1.17.12 and Go 1.18.4 allows an attacker to cause a panic due to stack exhaustion via a path containing a large number of path separators.\n\nCVE-2022-30633:\nUncontrolled recursion in Unmarshal in encoding/xml before Go 1.17.12 and Go 1.18.4 allows an attacker to cause a panic due to stack exhaustion via unmarshalling an XML document into a Go struct which has a nested field that uses the 'any' field tag.\n\nCVE-2022-32148:\nImproper exposure of client IP addresses in net/http before Go 1.17.12 and Go 1.18.4 can be triggered by calling httputil.ReverseProxy.ServeHTTP with a Request.Header map containing a nil value for the X-Forwarded-For header, which causes ReverseProxy to set the client IP as the value of the X-Forwarded-For header.",
+  "cves": [
+    {
+      "id": "CVE-2022-1705",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2022-1708",
+      "cvss3": "6.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2022-1962",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2022-21698",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2022-28131",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H"
+    },
+    {
+      "id": "CVE-2022-30630",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2022-30631",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2022-30632",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2022-30633",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2022-32148",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "buildah",
+      "epoch": "0",
+      "version": "1.19.9",
+      "release": "6.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "buildah-tests",
+      "epoch": "0",
+      "version": "1.19.9",
+      "release": "6.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "cockpit-podman",
+      "epoch": "0",
+      "version": "29",
+      "release": "2.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "conmon",
+      "epoch": "2",
+      "version": "2.0.26",
+      "release": "3.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "container-selinux",
+      "epoch": "2",
+      "version": "2.189.0",
+      "release": "1.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "containernetworking-plugins",
+      "epoch": "0",
+      "version": "0.9.1",
+      "release": "1.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "containers-common",
+      "epoch": "1",
+      "version": "1.2.4",
+      "release": "2.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "crit",
+      "epoch": "0",
+      "version": "3.15",
+      "release": "1.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "criu",
+      "epoch": "0",
+      "version": "3.15",
+      "release": "1.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "crun",
+      "epoch": "0",
+      "version": "0.18",
+      "release": "3.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "fuse-overlayfs",
+      "epoch": "0",
+      "version": "1.4.0",
+      "release": "2.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "libslirp",
+      "epoch": "0",
+      "version": "4.3.1",
+      "release": "1.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "libslirp-devel",
+      "epoch": "0",
+      "version": "4.3.1",
+      "release": "1.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "oci-seccomp-bpf-hook",
+      "epoch": "0",
+      "version": "1.2.0",
+      "release": "3.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "podman",
+      "epoch": "0",
+      "version": "3.0.1",
+      "release": "15.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "podman-catatonit",
+      "epoch": "0",
+      "version": "3.0.1",
+      "release": "15.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "podman-docker",
+      "epoch": "0",
+      "version": "3.0.1",
+      "release": "15.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "podman-plugins",
+      "epoch": "0",
+      "version": "3.0.1",
+      "release": "15.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "podman-remote",
+      "epoch": "0",
+      "version": "3.0.1",
+      "release": "15.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "podman-tests",
+      "epoch": "0",
+      "version": "3.0.1",
+      "release": "15.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "python3-criu",
+      "epoch": "0",
+      "version": "3.15",
+      "release": "1.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "runc",
+      "epoch": "0",
+      "version": "1.0.0",
+      "release": "73.rc95.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "skopeo",
+      "epoch": "1",
+      "version": "1.2.4",
+      "release": "2.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "skopeo-tests",
+      "epoch": "1",
+      "version": "1.2.4",
+      "release": "2.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "slirp4netns",
+      "epoch": "0",
+      "version": "1.1.8",
+      "release": "1.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "toolbox",
+      "epoch": "0",
+      "version": "0.0.99.3",
+      "release": "1.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "toolbox-tests",
+      "epoch": "0",
+      "version": "0.0.99.3",
+      "release": "1.0.1.module+an8.7.0+11024+102aebd0"
+    },
+    {
+      "name": "udica",
+      "epoch": "0",
+      "version": "0.2.4",
+      "release": "1.0.1.module+an8.7.0+11024+102aebd0"
+    }
+  ]
+}

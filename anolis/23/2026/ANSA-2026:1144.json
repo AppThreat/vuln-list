@@ -1,0 +1,41 @@
+{
+  "id": "ANSA-2026:1144",
+  "title": "ANSA-2026:1144: pam security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-08-10",
+  "updated": "2026-08-10 16:44:10",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-54411:\nLinux-PAM through 1.7.2 contains an observable timing discrepancy (CWE-208) in the pam_userdb module's plaintext-password comparison path in modules/pam_userdb/pam_userdb.c that allows a local or network-adjacent attacker able to repeatedly drive authentication through a calling service to recover the plaintext password of a target account by measuring response-timing differences. The comparison uses strncmp() (or strncasecmp() when PAM_ICASE_ARG is set) preceded by a length-equality check, so the time to reject a candidate depends on the index of the first differing byte and on whether the candidate's length matches the stored password, leaking the password length and individual prefix bytes. The vulnerable path is reached when the administrator configures pam_userdb with crypt=none, with an unrecognized crypt method, or without a crypt= argument, causing the module to store and compare credentials in plaintext.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-54411",
+      "cvss3": "4.8/CVSS:3.1/AV:A/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "pam",
+      "epoch": "0",
+      "version": "1.5.3",
+      "release": "4.an23"
+    },
+    {
+      "name": "pam-devel",
+      "epoch": "0",
+      "version": "1.5.3",
+      "release": "4.an23"
+    },
+    {
+      "name": "pam-doc",
+      "epoch": "0",
+      "version": "1.5.3",
+      "release": "4.an23"
+    },
+    {
+      "name": "pam-libs",
+      "epoch": "0",
+      "version": "1.5.3",
+      "release": "4.an23"
+    }
+  ]
+}

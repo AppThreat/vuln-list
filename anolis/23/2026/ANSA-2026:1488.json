@@ -1,0 +1,129 @@
+{
+  "id": "ANSA-2026:1488",
+  "title": "ANSA-2026:1488: glibc security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-10-14",
+  "updated": "2026-10-14 13:57:56",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-86805:\nA time-of-check to time-of-use (TOCTOU) race condition in the dynamic loader (ld.so) of the GNU C Library (glibc) versions 2.14 through 2.44 allows a local attacker to escalate privileges. When expanding $ORIGIN in DT_RPATH for setuid/setgid (AT_SECURE) programs, glibc validates the lexically normalized search path against the trusted directories but then opens the raw, un-normalized path. On systems where the Linux fs.protected_hardlinks sysctl is disabled, a local attacker who hard-links such a program into an attacker-controlled directory and wins a race to replace an intermediate path component with a symbolic link can direct the loader outside the trusted directory, causing it to load an attacker-controlled shared object and execute arbitrary code with the elevated privileges of the program.\nExploitation requires an installed setuid or setgid binary whose DT_RPATH uses $ORIGIN followed by \"..\" traversal that normalizes into a trusted directory, and the ability to hard-link that binary and win the race by swapping a path component for a symbolic link. Major Linux-based OS distributions ship with fs.protected_hardlinks enabled by default and mitigate the vulnerability.\n\nCVE-2026-95818:\nA stack-based buffer overflow in the dynamic loader (ld.so) of the GNU C Library (glibc) versions 2.14 through 2.44 allows a local attacker to crash or corrupt the memory of setuid/setgid (AT_SECURE) programs.\nWhen such a program's DT_RPATH or DT_RUNPATH begins with $ORIGIN and is followed by NUL or '/' the loader both reads past the end of the path buffer and writes past the end of a stack-allocated internal buffer. The corrupted loader stack can lead to a loader crash (denial of service) and limited disclosure of process memory.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-86805",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-95818",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "compat-libpthread-nonshared",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "glibc",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "glibc-all-langpacks",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "glibc-benchtests",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "glibc-common",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "glibc-devel",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "glibc-doc",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "glibc-gconv-extra",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "glibc-langpack-en",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "glibc-langpack-zh",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "glibc-locale-source",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "glibc-minimal-langpack",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "glibc-nss-devel",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "glibc-static",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "glibc-utils",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "libnsl",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "nss_db",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    },
+    {
+      "name": "nss_hesiod",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "33.an23"
+    }
+  ]
+}

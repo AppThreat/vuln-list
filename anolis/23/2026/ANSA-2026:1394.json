@@ -1,0 +1,47 @@
+{
+  "id": "ANSA-2026:1394",
+  "title": "ANSA-2026:1394: openssl security update (Low)",
+  "product": "Anolis 23",
+  "issued": "2026-09-22",
+  "updated": "2026-09-22 16:29:02",
+  "severity": "Low",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-75803:\nIssue summary: ChaCha20-Poly1305 and AES-OCB decryption with an empty\nciphertext can report success without verifying the supplied authentication\ntag when the operation is finalized by calling the EVP_Cipher() function.\nImpact summary: Applications calling EVP_Cipher() on an empty ciphertext and\nexpecting the call to check the AEAD tag may accept forged messages.\nCWE: CWE-354 (Improper Validation of Integrity Check Value)\nDescription: The EVP_Cipher() API call for AEAD ciphers behaves like a one\nshot encryption and decryption call. It also verifies the AEAD tag after the\ndecryption operation. However for AES-OCB and ChaCha20-Poly1305 ciphers\nit skipped the AEAD tag verification when an empty ciphertext was passed to\nthe function. The callers of this function might believe that a successful\nreturn indicates a valid AEAD tag for these ciphers, even when that has not\ntruly been validated in this case.\nFIPS impact: no\nThe FIPS modules in 4.0, 3.6, 3.5, 3.4, and 3.0 are not affected by this CVE\nas the affected algorithms are not FIPS approved and thus not implemented\nin the FIPS module.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-75803",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "openssl",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "32.an23"
+    },
+    {
+      "name": "openssl-devel",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "32.an23"
+    },
+    {
+      "name": "openssl-doc",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "32.an23"
+    },
+    {
+      "name": "openssl-libs",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "32.an23"
+    },
+    {
+      "name": "openssl-perl",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "32.an23"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "ANSA-2026:1715",
+  "title": "ANSA-2026:1715: curl security update (Low)",
+  "product": "Anolis 23",
+  "issued": "2026-11-10",
+  "updated": "2026-11-10 10:51:06",
+  "severity": "Low",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-86414:\nAn HTTP proxy can trick libcurl into sending the origin's credentials (Basic\npassword, or a Negotiate/Kerberos ticket) to the proxy itself, by answering\nthe `CONNECT` tunnel request with 401 `WWW-Authenticate:` instead of the\nexpected 407 `Proxy-Authenticate:`.\n\nCVE-2026-87863:\nAn authenticated HTTPS origin can supply an HSTS `max-age` value that the\nparser accepts, but time serialization later fails to process. On 64-bit\nsystems, extreme max-age values compute an absolute expiry within standard\ntime integer limits that exceeds calendar time structure bounds. During cache\nsaves, the original HSTS file is truncated before writing a temporary\nreplacement; when serialization fails, the temporary file is deleted, leaving\nan empty or partial cache. Because the save error is silently ignored during\ncleanup, curl exits successfully despite the data loss.\n\nCVE-2026-87864:\nEnabling `CURLOPT_CRLF` causes curl to advertise the raw input byte count in\nthe `IMAP APPEND {N}` literal while transmitting line-ending expanded data.\nThe server reads only $N$ bytes for the payload, causing the remaining\noverflow bytes to be interpreted and executed as pipelined IMAP commands\nwithin the authenticated session.\n\nCVE-2026-92389:\nlibcurl's TFTP state machine fails to validate state transitions against the\nrequested transfer direction, accepting opening server responses for both\nreads and writes interchangeably. A malicious TFTP server can respond to a\ndownload request in a way that forces the client into transmit mode, prompting\nlibcurl to consume and transmit data from the handle's persistent\n`CURLOPT_READDATA` pointer - including data remaining from unrelated prior\noperations, such as an HTTP POST request executed on a reused handle.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-86414",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-87863",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-87864",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-92389",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "curl",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "32.an23"
+    },
+    {
+      "name": "curl-doc",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "32.an23"
+    },
+    {
+      "name": "curl-minimal",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "32.an23"
+    },
+    {
+      "name": "libcurl",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "32.an23"
+    },
+    {
+      "name": "libcurl-devel",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "32.an23"
+    },
+    {
+      "name": "libcurl-minimal",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "32.an23"
+    }
+  ]
+}

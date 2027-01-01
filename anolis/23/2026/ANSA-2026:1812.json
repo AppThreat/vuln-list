@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:1812",
+  "title": "ANSA-2026:1812: perl-Text-CSV_XS security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-11-24",
+  "updated": "2026-11-24 18:34:06",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-110753:\nText::CSV_XS versions from 1.46 before 1.65 for Perl have a use-after-free of bind_columns variables when skip_empty_rows skips an empty line in getline.\nWith bind_columns, the parser writes each field into the caller's own scalar without taking a reference to it. When skip_empty_rows skips an empty last line, the parser frees the current field scalar without checking whether it is bound, dropping one reference from the application's variable. The \"eof\" mode does the same on any empty line.\nThe variable is then freed while the application still references it, so later code uses freed memory and can crash the process.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-110753",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-Text-CSV_XS",
+      "epoch": "0",
+      "version": "1.64",
+      "release": "9.an23"
+    },
+    {
+      "name": "perl-Text-CSV_XS-doc",
+      "epoch": "0",
+      "version": "1.64",
+      "release": "9.an23"
+    }
+  ]
+}

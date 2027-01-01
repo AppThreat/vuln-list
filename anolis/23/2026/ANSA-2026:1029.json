@@ -1,0 +1,71 @@
+{
+  "id": "ANSA-2026:1029",
+  "title": "ANSA-2026:1029: golang security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-07-24",
+  "updated": "2026-07-24 17:19:10",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-27145:\n(*x509.Certificate).VerifyHostname previously called matchHostnames in a loop over all DNS Subject Alternative Name (SAN) entries. This caused strings.Split(host, \".\") to execute repeatedly on the same input hostname. With a large DNS SAN list, verification costs scaled quadratically based on the number of SAN entries multiplied by the hostname's label count. Because x509.Verify validates hostnames before building the certificate chain, this overhead occurred even for untrusted certificates.\n\nCVE-2026-39822:\nOn Unix systems, opening a file in an os.Root improperly follows symlinks to locations outside of the Root when the final path component of the a path is a symbolic link and the path ends in /. For example, 'root.Open(\"symlink/\")' will open \"symlink\" even when \"symlink\" is a symbolic link pointing outside of the root.\n\nCVE-2026-42505:\nHandshakes which used Encrypted Client Hello could be de-anonymized by a passive network observer due to a disclosure of pre-shared key identities in the unencrypted client hello.\n\nCVE-2026-42507:\nWhen returning errors, functions in the net/textproto package would include its input as part of the error. This might allow an attacker to inject misleading content to errors that are printed or logged.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-27145",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-39822",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-42505",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-42507",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "golang",
+      "epoch": "0",
+      "version": "1.26.5",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-bin",
+      "epoch": "0",
+      "version": "1.26.5",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-docs",
+      "epoch": "0",
+      "version": "1.26.5",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-misc",
+      "epoch": "0",
+      "version": "1.26.5",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-shared",
+      "epoch": "0",
+      "version": "1.26.5",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-src",
+      "epoch": "0",
+      "version": "1.26.5",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-tests",
+      "epoch": "0",
+      "version": "1.26.5",
+      "release": "1.an23"
+    }
+  ]
+}

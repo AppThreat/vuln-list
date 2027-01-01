@@ -1,0 +1,87 @@
+{
+  "id": "ANSA-2026:1546",
+  "title": "ANSA-2026:1546: gvfs security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-10-19",
+  "updated": "2026-10-19 19:24:16",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-84268:\nA flaw was found in the SFTP backend in gvfs. When mounting a share and reading a file, a malicious SFTP server can cause read_reply() to process a length that exceeds the size requested by the client. The function does not verify the server-provided length against the allocated buffer size, causing the operation to write past the intended boundaries. This issue allows a malicious server to corrupt adjacent heap memory in the gvfsd-sftp process, resulting in a denial of service as the process aborts upon detecting the heap corruption or potentially allowing arbitrary code execution.\n\nCVE-2026-88924:\nA flaw was found in the admin backend of gvfs. The privileged gvfsd-admin daemon changes the ownership of newly created private D-Bus sockets by calling the link-following chown() function on a pathname inside a user-controlled directory. A local attacker can exploit this via a Time-of-Check Time-of-Use (TOCTOU) race condition and exchange the socket pathname with a symbolic link pointing to an arbitrary root-owned file (such as /etc/pam.d/su). The daemon subsequently follows the symlink and changes the ownership of the targeted root-owned file to the attacker's user ID. This allows an authenticated local attacker to modify critical system files, leading to a full local privilege escalation to root.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-84268",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-88924",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "gvfs",
+      "epoch": "0",
+      "version": "1.48.1",
+      "release": "8.0.2.an8.1"
+    },
+    {
+      "name": "gvfs-afc",
+      "epoch": "0",
+      "version": "1.48.1",
+      "release": "8.0.2.an8.1"
+    },
+    {
+      "name": "gvfs-afp",
+      "epoch": "0",
+      "version": "1.48.1",
+      "release": "8.0.2.an8.1"
+    },
+    {
+      "name": "gvfs-archive",
+      "epoch": "0",
+      "version": "1.48.1",
+      "release": "8.0.2.an8.1"
+    },
+    {
+      "name": "gvfs-client",
+      "epoch": "0",
+      "version": "1.48.1",
+      "release": "8.0.2.an8.1"
+    },
+    {
+      "name": "gvfs-devel",
+      "epoch": "0",
+      "version": "1.48.1",
+      "release": "8.0.2.an8.1"
+    },
+    {
+      "name": "gvfs-fuse",
+      "epoch": "0",
+      "version": "1.48.1",
+      "release": "8.0.2.an8.1"
+    },
+    {
+      "name": "gvfs-goa",
+      "epoch": "0",
+      "version": "1.48.1",
+      "release": "8.0.2.an8.1"
+    },
+    {
+      "name": "gvfs-gphoto2",
+      "epoch": "0",
+      "version": "1.48.1",
+      "release": "8.0.2.an8.1"
+    },
+    {
+      "name": "gvfs-mtp",
+      "epoch": "0",
+      "version": "1.48.1",
+      "release": "8.0.2.an8.1"
+    },
+    {
+      "name": "gvfs-smb",
+      "epoch": "0",
+      "version": "1.48.1",
+      "release": "8.0.2.an8.1"
+    }
+  ]
+}

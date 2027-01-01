@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:1789",
+  "title": "ANSA-2026:1789: grafana security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-11-17",
+  "updated": "2026-11-17 20:02:18",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-116591:\ncompress provides various compression algorithms. Prior to 1.20.2, the zstd DecodeAll and streaming decoder paths can panic when a crafted two-block frame reaches huff0.ReadTable with an FSE normalized count of 32768 that readNCount stores in int16 as -32768. The wrapped count allows buildDtable to retain stale fse.Scratch decode-table state from the prior block, and nextFast then derives an out-of-range state and indexes beyond the table instead of returning a decode error. Both blocks are required to preserve and then reuse the stale state, allowing untrusted zstd input to crash an application. This issue is fixed in version 1.20.2.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-116591",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "grafana",
+      "epoch": "0",
+      "version": "9.2.10",
+      "release": "38.0.1.an8"
+    },
+    {
+      "name": "grafana-selinux",
+      "epoch": "0",
+      "version": "9.2.10",
+      "release": "38.0.1.an8"
+    }
+  ]
+}

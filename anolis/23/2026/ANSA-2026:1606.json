@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:1606",
+  "title": "ANSA-2026:1606: perl-DBI security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-10-29",
+  "updated": "2026-10-29 12:11:49",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-88816:\nDBI versions before 1.654 for Perl incorrectly treat numeric values as strings in FetchHashKeyName.\nfetchrow_hashref uses the string pointer of the FetchHashKeyName attribute as the key name without stringifying it first. When FetchHashKeyName has been set to an integer (IV) or floating-point (NV) value, that pointer is invalid, so reading the key name triggers a segmentation fault.\nThis can be triggered with the following code:\nmy $dbh = DBI-\u003econnect( \"dbi:ExampleP:\", \"\", \"\",\n{ RaiseError =\u003e 0, PrintError =\u003e 0 } );\n$dbh-\u003e{FetchHashKeyName} = 42;\nmy $sth = $dbh-\u003eprepare(\"select mode, size, name from .\");\n$sth-\u003eexecute;\n$sth-\u003efetchrow_hashref;\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-88816",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-DBI",
+      "epoch": "0",
+      "version": "1.652",
+      "release": "3.an23"
+    },
+    {
+      "name": "perl-DBI-doc",
+      "epoch": "0",
+      "version": "1.652",
+      "release": "3.an23"
+    }
+  ]
+}

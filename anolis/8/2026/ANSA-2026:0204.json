@@ -1,0 +1,287 @@
+{
+  "id": "ANSA-2026:0204",
+  "title": "ANSA-2026:0204: php:7.4 security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2026-02-28",
+  "updated": "2026-02-28 10:34:56",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2024-11233:\nIn PHP versions 8.1.* before 8.1.31, 8.2.* before 8.2.26, 8.3.* before 8.3.14, due to an error in convert.quoted-printable-decode filter certain data can lead to buffer overread by one byte, which can in certain circumstances lead to crashes or disclose content of other memory areas.\n\nCVE-2024-11234:\nIn PHP versions 8.1.* before 8.1.31, 8.2.* before 8.2.26, 8.3.* before 8.3.14, when using streams with configured proxy and \"request_fulluri\" option, the URI is not properly sanitized which can lead to HTTP request smuggling and allow the attacker to use the proxy to perform arbitrary HTTP requests originating from the server, thus potentially gaining access to resources not normally available to the external user.\n\nCVE-2024-8929:\nIn PHP versions 8.1.* before 8.1.31, 8.2.* before 8.2.26, 8.3.* before 8.3.14, a hostile MySQL server can cause the client to disclose the content of its heap containing data from other SQL requests and possible other data belonging to different users of the same server.\n\nCVE-2025-1217:\nIn PHP from 8.1.* before 8.1.32, from 8.2.* before 8.2.28, from 8.3.* before 8.3.19, from 8.4.* before 8.4.5, when http request module parses HTTP response obtained from a server, folded headers are parsed incorrectly, which may lead to misinterpreting the response and using incorrect headers, MIME types, etc.\n\nCVE-2025-1219:\nIn PHP from 8.1.* before 8.1.32, from 8.2.* before 8.2.28, from 8.3.* before 8.3.19, from 8.4.* before 8.4.5, when requesting a HTTP resource using the DOM or SimpleXML extensions, the wrong content-type header is used to determine the charset when the requested resource performs a redirect. This may cause the resulting document to be parsed incorrectly or bypass validations.\n\nCVE-2025-1220:\nIn PHP versions:8.1.* before 8.1.33, 8.2.* before 8.2.29, 8.3.* before 8.3.23, 8.4.* before 8.4.10 some functions like fsockopen() lack validation that the hostname supplied does not contain null characters. This may lead to other functions like parse_url() treat the hostname in different way, thus opening way to security problems if the user code implements access checks before access using such functions.\n\nCVE-2025-14177:\nIn PHP versions:8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1, the getimagesize() function may leak uninitialized heap memory into the APPn segments (e.g., APP1) when reading images in multi-chunk mode (such as via php://filter). This occurs due to a bug in php_read_stream_all_chunks() that overwrites the buffer without advancing the pointer, leaving tail bytes uninitialized. This may lead to information disclosure of sensitive heap data and affect the confidentiality of the target server.\n\nCVE-2025-14178:\nIn PHP versions:8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1, a heap buffer overflow occurs in array_merge() when the total element count of packed arrays exceeds 32-bit limits or HT_MAX_SIZE, due to an integer overflow in the precomputation of element counts using zend_hash_num_elements(). This may lead to memory corruption or crashes and affect the integrity and availability of the target server.\n\nCVE-2025-1734:\nIn PHP from 8.1.* before 8.1.32, from 8.2.* before 8.2.28, from 8.3.* before 8.3.19, from 8.4.* before 8.4.5, when receiving headers from HTTP server, the headers missing a colon (:) are treated as valid headers even though they are not. This may confuse applications into accepting invalid headers.\n\nCVE-2025-1735:\nIn PHP versions:8.1.* before 8.1.33, 8.2.* before 8.2.29, 8.3.* before 8.3.23, 8.4.* pgsql and pdo_pgsql escaping functions do not check if the underlying quoting functions returned errors. This could cause crashes if Postgres server rejects the string as invalid.\n\nCVE-2025-1736:\nIn PHP from 8.1.* before 8.1.32, from 8.2.* before 8.2.28, from 8.3.* before 8.3.19, from 8.4.* before 8.4.5, when user-supplied headers are sent, the insufficient validation of the end-of-line characters may prevent certain headers from being sent or lead to certain headers be misinterpreted.\n\nCVE-2025-1861:\nIn PHP from 8.1.* before 8.1.32, from 8.2.* before 8.2.28, from 8.3.* before 8.3.19, from 8.4.* before 8.4.5, when parsing HTTP redirect in the response to an HTTP request, there is currently limit on the location value size caused by limited size of the location buffer to 1024. However as per RFC9110, the limit is recommended to be 8000. This may lead to incorrect URL truncation and redirecting to a wrong location.\n\nCVE-2025-6491:\nIn PHP versions:8.1.* before 8.1.33, 8.2.* before 8.2.29, 8.3.* before 8.3.23, 8.4.* before 8.4.10 when parsing XML data in SOAP extensions, overly large (\u003e2Gb) XML namespace prefix may lead to null pointer dereference. This may lead to crashes and affect the availability of the target server.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-11233",
+      "cvss3": "4.8/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:L"
+    },
+    {
+      "id": "CVE-2024-11234",
+      "cvss3": "4.8/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2024-8929",
+      "cvss3": "5.8/CVSS:3.1/AV:A/AC:H/PR:L/UI:N/S:C/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2025-1217",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2025-1219",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2025-1220",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2025-14177",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2025-14178",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H"
+    },
+    {
+      "id": "CVE-2025-1734",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2025-1735",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2025-1736",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2025-1861",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2025-6491",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "apcu-panel",
+      "epoch": "0",
+      "version": "5.1.18",
+      "release": "1.module+an8.8.0+11049+c29125d0"
+    },
+    {
+      "name": "libzip",
+      "epoch": "0",
+      "version": "1.6.1",
+      "release": "1.module+an8.7.0+10886+394d5055"
+    },
+    {
+      "name": "libzip-devel",
+      "epoch": "0",
+      "version": "1.6.1",
+      "release": "1.module+an8.7.0+10886+394d5055"
+    },
+    {
+      "name": "libzip-tools",
+      "epoch": "0",
+      "version": "1.6.1",
+      "release": "1.module+an8.7.0+10886+394d5055"
+    },
+    {
+      "name": "php",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-bcmath",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-cli",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-common",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-dba",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-dbg",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-devel",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-embedded",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-enchant",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-ffi",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-fpm",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-gd",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-gmp",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-intl",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-json",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-ldap",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-mbstring",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-mysqlnd",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-odbc",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-opcache",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-pdo",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-pear",
+      "epoch": "1",
+      "version": "1.10.13",
+      "release": "1.0.1.module+an8.8.0+11049+c29125d0"
+    },
+    {
+      "name": "php-pecl-apcu",
+      "epoch": "0",
+      "version": "5.1.18",
+      "release": "1.module+an8.8.0+11049+c29125d0"
+    },
+    {
+      "name": "php-pecl-apcu-devel",
+      "epoch": "0",
+      "version": "5.1.18",
+      "release": "1.module+an8.8.0+11049+c29125d0"
+    },
+    {
+      "name": "php-pecl-rrd",
+      "epoch": "0",
+      "version": "2.0.1",
+      "release": "1.module+an8.8.0+11049+c29125d0"
+    },
+    {
+      "name": "php-pecl-xdebug",
+      "epoch": "0",
+      "version": "2.9.5",
+      "release": "1.module+an8.8.0+11049+c29125d0"
+    },
+    {
+      "name": "php-pecl-zip",
+      "epoch": "0",
+      "version": "1.18.2",
+      "release": "1.module+an8.8.0+11049+c29125d0"
+    },
+    {
+      "name": "php-pgsql",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-process",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-snmp",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-soap",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-xml",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    },
+    {
+      "name": "php-xmlrpc",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "3.0.1.module+an8.10.0+11386+8875647d"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "ANSA-2026:0210",
+  "title": "ANSA-2026:0210: openssl  security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2026-02-28",
+  "updated": "2026-02-28 11:15:46",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2025-69419:\nIssue summary: Calling PKCS12_get_friendlyname() function on a maliciously\ncrafted PKCS#12 file with a BMPString (UTF-16BE) friendly name containing\nnon-ASCII BMP code point can trigger a one byte write before the allocated\nbuffer.\nImpact summary: The out-of-bounds write can cause a memory corruption\nwhich can have various consequences including a Denial of Service.\nThe OPENSSL_uni2utf8() function performs a two-pass conversion of a PKCS#12\nBMPString (UTF-16BE) to UTF-8. In the second pass, when emitting UTF-8 bytes,\nthe helper function bmp_to_utf8() incorrectly forwards the remaining UTF-16\nsource byte count as the destination buffer capacity to UTF8_putc(). For BMP\ncode points above U+07FF, UTF-8 requires three bytes, but the forwarded\ncapacity can be just two bytes. UTF8_putc() then returns -1, and this negative\nvalue is added to the output length without validation, causing the\nlength to become negative. The subsequent trailing NUL byte is then written\nat a negative offset, causing write outside of heap allocated buffer.\nThe vulnerability is reachable via the public PKCS12_get_friendlyname() API\nwhen parsing attacker-controlled PKCS#12 files. While PKCS12_parse() uses a\ndifferent code path that avoids this issue, PKCS12_get_friendlyname() directly\ninvokes the vulnerable function. Exploitation requires an attacker to provide\na malicious PKCS#12 file to be parsed by the application and the attacker\ncan just trigger a one zero byte write before the allocated buffer.\nFor that reason the issue was assessed as Low severity according to our\nSecurity Policy.\nThe FIPS modules in 3.6, 3.5, 3.4, 3.3 and 3.0 are not affected by this issue,\nas the PKCS#12 implementation is outside the OpenSSL FIPS module boundary.\nOpenSSL 3.6, 3.5, 3.4, 3.3, 3.0 and 1.1.1 are vulnerable to this issue.\nOpenSSL 1.0.2 is not affected by this issue.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2025-69419",
+      "cvss3": "7.4/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "openssl",
+      "epoch": "1",
+      "version": "1.1.1k",
+      "release": "15.0.1.an8"
+    },
+    {
+      "name": "openssl-devel",
+      "epoch": "1",
+      "version": "1.1.1k",
+      "release": "15.0.1.an8"
+    },
+    {
+      "name": "openssl-libs",
+      "epoch": "1",
+      "version": "1.1.1k",
+      "release": "15.0.1.an8"
+    },
+    {
+      "name": "openssl-perl",
+      "epoch": "1",
+      "version": "1.1.1k",
+      "release": "15.0.1.an8"
+    }
+  ]
+}

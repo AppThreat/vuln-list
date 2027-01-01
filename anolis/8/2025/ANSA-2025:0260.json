@@ -1,0 +1,65 @@
+{
+  "id": "ANSA-2025:0260",
+  "title": "ANSA-2025:0260: nodejs:20 security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2025-05-20",
+  "updated": "2025-05-20 09:44:26",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2025-31498:\nc-ares is an asynchronous resolver library. From 1.32.3 through 1.34.4, there is a use-after-free in read_answers() when process_answer() may re-enqueue a query either due to a DNS Cookie Failure or when the upstream server does not properly support EDNS, or possibly on TCP queries if the remote closed the connection immediately after a response. If there was an issue trying to put that new transaction on the wire, it would close the connection handle, but read_answers() was still expecting the connection handle to be available to possibly dequeue other responses. In theory a remote attacker might be able to trigger this by flooding the target with ICMP UNREACHABLE packets if they also control the upstream nameserver and can return a result with one of those conditions, this has been untested. Otherwise only a local attacker might be able to change system behavior to make send()/write() return a failure condition. This vulnerability is fixed in 1.34.5.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2025-31498",
+      "cvss3": "7.0/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "nodejs",
+      "epoch": "1",
+      "version": "20.19.1",
+      "release": "1.module+an8.10.0+11312+4f367eb7"
+    },
+    {
+      "name": "nodejs-devel",
+      "epoch": "1",
+      "version": "20.19.1",
+      "release": "1.module+an8.10.0+11312+4f367eb7"
+    },
+    {
+      "name": "nodejs-docs",
+      "epoch": "1",
+      "version": "20.19.1",
+      "release": "1.module+an8.10.0+11312+4f367eb7"
+    },
+    {
+      "name": "nodejs-full-i18n",
+      "epoch": "1",
+      "version": "20.19.1",
+      "release": "1.module+an8.10.0+11312+4f367eb7"
+    },
+    {
+      "name": "nodejs-nodemon",
+      "epoch": "0",
+      "version": "3.0.1",
+      "release": "1.module+an8.9.0+11244+99d0e08d"
+    },
+    {
+      "name": "nodejs-packaging",
+      "epoch": "0",
+      "version": "2021.06",
+      "release": "4.module+an8.9.0+11244+99d0e08d"
+    },
+    {
+      "name": "nodejs-packaging-bundler",
+      "epoch": "0",
+      "version": "2021.06",
+      "release": "4.module+an8.9.0+11244+99d0e08d"
+    },
+    {
+      "name": "npm",
+      "epoch": "1",
+      "version": "10.8.2",
+      "release": "1.20.19.1.1.module+an8.10.0+11312+4f367eb7"
+    }
+  ]
+}

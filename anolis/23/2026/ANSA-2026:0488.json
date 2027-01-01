@@ -1,0 +1,43 @@
+{
+  "id": "ANSA-2026:0488",
+  "title": "ANSA-2026:0488: python-pip security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-04-17",
+  "updated": "2026-04-17 11:35:07",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2025-66418:\nurllib3 is a user-friendly HTTP client library for Python. Starting in version 1.24 and prior to 2.6.0, the number of links in the decompression chain was unbounded allowing a malicious server to insert a virtually unlimited number of compression steps leading to high CPU usage and massive memory allocation for the decompressed data. This vulnerability is fixed in 2.6.0.\n\nCVE-2025-66471:\nurllib3 is a user-friendly HTTP client library for Python. Starting in version 1.0 and prior to 2.6.0, the Streaming API improperly handles highly compressed data. urllib3's streaming API is designed for the efficient handling of large HTTP responses by reading the content in chunks, rather than loading the entire response body into memory at once. When streaming a compressed response, urllib3 can perform decoding or decompression based on the HTTP Content-Encoding header (e.g., gzip, deflate, br, or zstd). The library must read compressed data from the network and decompress it until the requested chunk size is met. Any resulting decompressed data that exceeds the requested amount is held in an internal buffer for the next read operation. The decompression logic could cause urllib3 to fully decode a small amount of highly compressed data in a single operation. This can result in excessive resource consumption (high CPU usage and massive memory allocation for the decompressed data.\n\nCVE-2026-1703:\nWhen pip is installing and extracting a maliciously crafted wheel archive, files may be extracted outside the installation directory. The path traversal is limited to prefixes of the installation directory, thus isn't able to inject or overwrite executable files in typical situations.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2025-66418",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2025-66471",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-1703",
+      "cvss3": "3.9/CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:L/I:L/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "python-pip",
+      "epoch": "0",
+      "version": "23.3.1",
+      "release": "6.an23"
+    },
+    {
+      "name": "python-pip-wheel",
+      "epoch": "0",
+      "version": "23.3.1",
+      "release": "6.an23"
+    },
+    {
+      "name": "python3-pip",
+      "epoch": "0",
+      "version": "23.3.1",
+      "release": "6.an23"
+    }
+  ]
+}

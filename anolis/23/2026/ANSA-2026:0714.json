@@ -1,0 +1,35 @@
+{
+  "id": "ANSA-2026:0714",
+  "title": "ANSA-2026:0714: jq security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-05-20",
+  "updated": "2026-05-20 13:47:39",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-40164:\njq is a command-line JSON processor. Before commit 0c7d133c3c7e37c00b6d46b658a02244fdd3c784, jq used MurmurHash3 with a hardcoded, publicly visible seed (0x432A9843) for all JSON object hash table operations, which allowed an attacker to precompute key collisions offline. By supplying a crafted JSON object (~100 KB) where all keys hashed to the same bucket, hash table lookups degraded from O(1) to O(n), turning any jq expression into an O(n²) operation and causing significant CPU exhaustion. This affected common jq use cases such as CI/CD pipelines, web services, and data processing scripts, and was far more practical to exploit than existing heap overflow issues since it required only a small payload. This issue has been patched in commit 0c7d133c3c7e37c00b6d46b658a02244fdd3c784.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-40164",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "jq",
+      "epoch": "0",
+      "version": "1.8.1",
+      "release": "7.an23"
+    },
+    {
+      "name": "jq-devel",
+      "epoch": "0",
+      "version": "1.8.1",
+      "release": "7.an23"
+    },
+    {
+      "name": "jq-doc",
+      "epoch": "0",
+      "version": "1.8.1",
+      "release": "7.an23"
+    }
+  ]
+}

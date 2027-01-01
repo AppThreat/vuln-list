@@ -1,0 +1,27 @@
+{
+  "id": "ANSA-2026:1429",
+  "title": "ANSA-2026:1429: gzip security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2026-09-23",
+  "updated": "2026-09-23 13:39:13",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-41991:\nGNU gzip contains a vulnerability in the gzexe utility related to insecure temporary file handling. When the mktemp utility is not available in the user’s PATH, gzexe falls back to constructing a temporary file path based solely on the process ID (PID). This predictable filename is created without exclusive access or existence checks.\nA local attacker can pre‑create the predicted temporary file path as a symbolic link pointing to an arbitrary file writable by the victim. When gzexe runs, it follows the symlink and overwrites the target file, resulting in a time‑of‑check to time‑of‑use (TOCTOU) condition that allows arbitrary file overwrite.\nThis issue has been fixed in the commit 4e6f8b24ab823146ab8776f0b7fe486ab34d4269\n\nCVE-2026-41992:\nGNU gzip contains a global buffer overflow vulnerability in the LZH decompression logic caused by improper reuse of shared global state between different decompression formats within a single execution. GNU gzip maintains a global array that is shared across the LZ77, LZW, and LZH decompression routines and is not reinitialized between files processed in the same invocation.\nBy decompressing a specially crafted LZW file followed by a specially crafted LZH file in a single gzip -d command, an attacker can poison the shared global state and subsequently trigger an out‑of‑bounds read in the LZH decoder. The LZH decompression logic follows stale values left in the shared array, causing reads past the end of the allocated global buffer.\nThis issue has been fixed in the commit 63dbf6b3b9e6e781df1a6a64e609b10e23969681\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-41991",
+      "cvss3": "6.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-41992",
+      "cvss3": "3.6/CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "gzip",
+      "epoch": "0",
+      "version": "1.9",
+      "release": "15.0.1.an8"
+    }
+  ]
+}

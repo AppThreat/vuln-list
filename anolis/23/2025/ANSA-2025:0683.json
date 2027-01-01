@@ -1,0 +1,173 @@
+{
+  "id": "ANSA-2025:0683",
+  "title": "ANSA-2025:0683: ruby security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2025-09-28",
+  "updated": "2025-09-28 15:57:07",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2025-43857:\nNet::IMAP implements Internet Message Access Protocol (IMAP) client functionality in Ruby. Prior to versions 0.5.7, 0.4.20, 0.3.9, and 0.2.5, there is a possibility for denial of service by memory exhaustion when net-imap reads server responses. At any time while the client is connected, a malicious server can send can send a \"literal\" byte count, which is automatically read by the client's receiver thread. The response reader immediately allocates memory for the number of bytes indicated by the server response. This should not be an issue when securely connecting to trusted IMAP servers that are well-behaved. It can affect insecure connections and buggy, untrusted, or compromised servers (for example, connecting to a user supplied hostname). This issue has been patched in versions 0.5.7, 0.4.20, 0.3.9, and 0.2.5.\n\nCVE-2025-25186:\nNet::IMAP implements Internet Message Access Protocol (IMAP) client functionality in Ruby. Starting in version 0.3.2 and prior to versions 0.3.8, 0.4.19, and 0.5.6, there is a possibility for denial of service by memory exhaustion in `net-imap`'s response parser. At any time while the client is connected, a malicious server can send can send highly compressed `uid-set` data which is automatically read by the client's receiver thread. The response parser uses `Range#to_a` to convert the `uid-set` data into arrays of integers, with no limitation on the expanded size of the ranges. Versions 0.3.8, 0.4.19, 0.5.6, and higher fix this issue. Additional details for proper configuration of fixed versions and backward compatibility are available in the GitHub Security Advisory.\n\nCVE-2024-39908:\nREXML is an XML toolkit for Ruby. The REXML gem before 3.3.1 has some DoS vulnerabilities when it parses an XML that has many specific characters such as `\u003c`, `0` and `%\u003e`. If you need to parse untrusted XMLs, you many be impacted to these vulnerabilities. The REXML gem 3.3.2 or later include the patches to fix these vulnerabilities. Users are advised to upgrade. Users unable to upgrade should avoid parsing untrusted XML strings.\n\nCVE-2025-24294:\nThe attack vector is a potential Denial of Service (DoS). The vulnerability is caused by an insufficient check on the length of a decompressed domain name within a DNS packet. An attacker can craft a malicious DNS packet containing a highly compressed domain name. When the resolv library parses such a packet, the name decompression process consumes a large amount of CPU resources, as the library does not limit the resulting length of the name. This resource consumption can cause the application thread to become unresponsive, resulting in a Denial of Service condition.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-39908",
+      "cvss3": "4.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2025-24294",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2025-25186",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2025-43857",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "ruby",
+      "epoch": "0",
+      "version": "3.3.9",
+      "release": "5.an23"
+    },
+    {
+      "name": "ruby-bundled-gems",
+      "epoch": "0",
+      "version": "3.3.9",
+      "release": "5.an23"
+    },
+    {
+      "name": "ruby-default-gems",
+      "epoch": "0",
+      "version": "3.3.9",
+      "release": "5.an23"
+    },
+    {
+      "name": "ruby-devel",
+      "epoch": "0",
+      "version": "3.3.9",
+      "release": "5.an23"
+    },
+    {
+      "name": "ruby-doc",
+      "epoch": "0",
+      "version": "3.3.9",
+      "release": "5.an23"
+    },
+    {
+      "name": "ruby-libs",
+      "epoch": "0",
+      "version": "3.3.9",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-bigdecimal",
+      "epoch": "0",
+      "version": "3.1.5",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-bundler",
+      "epoch": "0",
+      "version": "2.5.22",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-io-console",
+      "epoch": "0",
+      "version": "0.7.1",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-irb",
+      "epoch": "0",
+      "version": "1.13.1",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-json",
+      "epoch": "0",
+      "version": "2.7.2",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-minitest",
+      "epoch": "0",
+      "version": "5.20.0",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-power_assert",
+      "epoch": "0",
+      "version": "2.0.3",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-psych",
+      "epoch": "0",
+      "version": "5.1.2",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-racc",
+      "epoch": "0",
+      "version": "1.7.3",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-rake",
+      "epoch": "0",
+      "version": "13.1.0",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-rbs",
+      "epoch": "0",
+      "version": "3.4.0",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-rdoc",
+      "epoch": "0",
+      "version": "6.6.3.1",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-rexml",
+      "epoch": "0",
+      "version": "3.3.9",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-rss",
+      "epoch": "0",
+      "version": "0.3.1",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-test-unit",
+      "epoch": "0",
+      "version": "3.6.1",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygem-typeprof",
+      "epoch": "0",
+      "version": "0.21.9",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygems",
+      "epoch": "0",
+      "version": "3.5.22",
+      "release": "5.an23"
+    },
+    {
+      "name": "rubygems-devel",
+      "epoch": "0",
+      "version": "3.5.22",
+      "release": "5.an23"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ANSA-2023:0681",
+  "title": "ANSA-2023:0681: golang security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2023-11-14",
+  "updated": "2023-11-14 13:57:14",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2023-39325:\nA malicious HTTP/2 client which rapidly creates requests and immediately resets them can cause excessive server resource consumption. While the total number of requests is bounded by the http2.Server.MaxConcurrentStreams setting, resetting an in-progress request allows the attacker to create a new request while the existing one is still executing. With the fix applied, HTTP/2 servers now bound the number of simultaneously executing handler goroutines to the stream concurrency limit (MaxConcurrentStreams). New requests arriving when at the limit (which can only happen after the client has reset an existing, in-flight request) will be queued until a handler exits. If the request queue grows too large, the server will terminate the connection. This issue is also fixed in golang.org/x/net/http2 for users manually configuring HTTP/2. The default stream concurrency limit is 250 streams (requests) per HTTP/2 connection. This value may be adjusted using the golang.org/x/net/http2 package; see the Server.MaxConcurrentStreams setting and the ConfigureServer function.\n\nCVE-2023-44487:\nThe HTTP/2 protocol allows a denial of service (server resource consumption) because request cancellation can reset many streams quickly, as exploited in the wild in August through October 2023.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2023-39325",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2023-44487",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "golang",
+      "version": "1.20.10",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-bin",
+      "version": "1.20.10",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-docs",
+      "version": "1.20.10",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-misc",
+      "version": "1.20.10",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-shared",
+      "version": "1.20.10",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-src",
+      "version": "1.20.10",
+      "release": "1.an23"
+    },
+    {
+      "name": "golang-tests",
+      "version": "1.20.10",
+      "release": "1.an23"
+    }
+  ]
+}

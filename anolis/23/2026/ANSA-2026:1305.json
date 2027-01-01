@@ -1,0 +1,69 @@
+{
+  "id": "ANSA-2026:1305",
+  "title": "ANSA-2026:1305: vim security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-09-20",
+  "updated": "2026-09-20 12:30:08",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-57455:\nVim is an open source, command line text editor. Prior to 9.2.0698, the single-byte branch of spell_soundfold_sofo() in src/spell.c translates a word through a spell file's SOFO (sound-folding) byte map into a caller-owned result buffer. Its copy loop advances the output index ri with no upper bound and terminates only on the input NUL, writing one byte per input byte into the MAXWLEN-element stack buffer the caller provides. A word longer than MAXWLEN, passed to soundfold() (or reached via sound-based spell suggestion) while a SOFO-based spell language is active, therefore writes past the end of that buffer. This is a stack out-of-bounds write that corrupts the call frame and crashes the editor. This vulnerability is fixed in 9.2.0698.\n\nCVE-2026-73078:\nVim is an open source, command line text editor. Prior to 9.2.0840, runtime/plugin/netrwPlugin.vim loads netrw and runtime/pack/dist/opt/netrw/autoload/netrw.vim constructs Bookmarks, History, and Targets menu entries by interpolating attacker-controlled directory paths into executed :menu commands. s:NetrwBookmarkMenu(), s:NetrwTgtMenu(), g:netrw_menu_escape, EX_TRLBAR, and netrw#MakeTgt() fail to neutralize the | command separator or single quotes at five construction sites, allowing a crafted path browsed or bookmarked in GUI Vim to execute arbitrary Ex and operating-system commands. This issue is fixed in version 9.2.0840.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-57455",
+      "cvss3": "4.7/CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-73078",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "vim",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "28.an23"
+    },
+    {
+      "name": "vim-X11",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "28.an23"
+    },
+    {
+      "name": "vim-common",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "28.an23"
+    },
+    {
+      "name": "vim-data",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "28.an23"
+    },
+    {
+      "name": "vim-doc",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "28.an23"
+    },
+    {
+      "name": "vim-enhanced",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "28.an23"
+    },
+    {
+      "name": "vim-filesystem",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "28.an23"
+    },
+    {
+      "name": "vim-minimal",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "28.an23"
+    }
+  ]
+}

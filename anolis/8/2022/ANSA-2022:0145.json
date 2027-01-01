@@ -1,0 +1,156 @@
+{
+  "id": "ANSA-2022:0145",
+  "title": "ANSA-2022:0145: cloud-kernel security, bug fix, and enhancement update (Important)",
+  "product": "Anolis 8",
+  "issued": "2022-05-16",
+  "updated": "2022-05-16 17:40:48",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2020-36516:\nAn issue was discovered in the Linux kernel through 5.16.11. The mixed IPID assignment method with the hash-based IPID assignment policy allows an off-path attacker to inject data into a victim's TCP session or terminate that session.\n\nCVE-2021-22600:\nA double free bug in packet_set_ring() in net/packet/af_packet.c can be exploited by a local user through crafted syscalls to escalate privileges or deny service. We recommend upgrading kernel past the effected versions or rebuilding past ec6af094ea28f0f2dda1a6a33b14cd57e36a9755\n\nCVE-2021-4135:\nA flaw memory leak in the Linux kernel's eBPF for the Simulated networking device driver in the way user uses BPF for the device such that function nsim_map_alloc_elem being called. A local user could use this flaw to get unauthorized access to some data.\n\nCVE-2021-4204:\nAn out-of-bounds (OOB) memory access flaw was found in the Linux kernel's eBPF due to an Improper Input Validation. This flaw allows a local attacker with a special privilege to crash the system or leak internal information.\n\nCVE-2021-44879:\nIn gc_data_segment in fs/f2fs/gc.c in the Linux kernel before 5.16.3, special files are not considered, leading to a move_data_page NULL pointer dereference.\n\nCVE-2021-45402:\nThe check_alu_op() function in kernel/bpf/verifier.c in the Linux kernel through v5.16-rc5 did not properly update bounds while handling the mov32 instruction, which allows local users to obtain potentially sensitive address information, aka a \"pointer leak.\"\n\nCVE-2022-0995:\nAn out-of-bounds (OOB) memory write flaw was found in the Linux kernel’s watch_queue event notification subsystem. This flaw can overwrite parts of the kernel state, potentially allowing a local user to gain privileged access or cause a denial of service on the system.\n\nCVE-2022-1011:\nA use-after-free flaw was found in the Linux kernel’s FUSE filesystem in the way a user triggers write(). This flaw allows a local user to gain unauthorized access to data from the FUSE filesystem, resulting in privilege escalation.\n\nCVE-2022-1016:\nA flaw was found in the Linux kernel in net/netfilter/nf_tables_core.c:nft_do_chain, which can cause a use-after-free. This issue needs to handle 'return' with proper preconditions, as it can lead to a kernel information leak problem caused by a local, unprivileged attacker.\n\nCVE-2022-23222:\nkernel/bpf/verifier.c in the Linux kernel through 5.15.14 allows local users to gain privileges because of the availability of pointer arithmetic via certain *_OR_NULL pointer types.\n\nCVE-2022-24448:\nAn issue was discovered in fs/nfs/dir.c in the Linux kernel before 5.16.5. If an application sets the O_DIRECTORY flag, and tries to open a regular file, nfs_atomic_open() performs a regular lookup. If a regular file is found, ENOTDIR should occur, but the server instead returns uninitialized data in the file descriptor.\n\nCVE-2022-25636:\nnet/netfilter/nf_dup_netdev.c in the Linux kernel 5.4 through 5.6.10 allows local users to gain privileges because of a heap out-of-bounds write. This is related to nf_tables_offload.\n\nCVE-2022-27666:\nA heap buffer overflow flaw was found in IPsec ESP transformation code in net/ipv4/esp4.c and net/ipv6/esp6.c. This flaw allows a local attacker with a normal user privilege to overwrite kernel heap objects and may cause a local privilege escalation threat.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2020-36516",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:L"
+    },
+    {
+      "id": "CVE-2021-22600",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2021-4135",
+      "cvss3": "4.7/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2021-4204",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2021-44879",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2021-45402",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2022-0995",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2022-1011",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2022-1016",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2022-23222",
+      "cvss3": "6.7/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2022-24448",
+      "cvss3": "3.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2022-25636",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2022-27666",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "kernel",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "kernel-core",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "kernel-modules-internal",
+      "epoch": "0",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "perf",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    },
+    {
+      "name": "python3-perf",
+      "version": "4.19.91",
+      "release": "25.8.an8"
+    }
+  ]
+}

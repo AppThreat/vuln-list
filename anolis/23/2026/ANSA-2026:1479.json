@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:1479",
+  "title": "ANSA-2026:1479: perl-DBI security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-10-14",
+  "updated": "2026-10-14 13:47:58",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-88815:\nDBI versions before 1.654 for Perl incorrectly treat numeric values as strings in sql_type_cast_svpv.\nWhen casting to SQL_NUMERIC, sql_type_cast_svpv passes the string pointer and length of the SV to grok_number without stringifying it first. An integer (IV) or floating-point (NV) value has no valid string pointer, so grok_number reads from an invalid address, triggering a segmentation fault.\nThis is reachable in Perl using the sql_type_cast function:\nmy $num = 42;\nDBI::sql_type_cast( $num, DBI::SQL_NUMERIC, 0 );\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-88815",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-DBI",
+      "epoch": "0",
+      "version": "1.652",
+      "release": "2.an23"
+    },
+    {
+      "name": "perl-DBI-doc",
+      "epoch": "0",
+      "version": "1.652",
+      "release": "2.an23"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:1402",
+  "title": "ANSA-2026:1402: perl-Date-Manip security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-09-22",
+  "updated": "2026-09-22 16:37:12",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-60074:\nDate::Manip versions through 6.99 for Perl return corrupted dates via non-ASCII decimal digits that pass the numeric range tests in check.\nThe parse regexes capture year, month and day with the `\\d` shorthand, which on a character string matches the whole Unicode decimal digit property `\\p{Nd}` and not just `[0-9]`. Date::Manip::Base::check then validates the captured fields with numeric comparisons alone (`$y\u003c1 || $y\u003e9999`, `$m\u003c1 || $m\u003e12`, `$d\u003c1 || $d\u003e$days`), and _parse_check stores the numified fields (`$y+0`). Perl truncates a string at the first character that is not an ASCII digit, so a field whose leading characters are ASCII digits numifies to an in-range prefix and satisfies every test: a year field of three ASCII digits followed by U+0664 ARABIC-INDIC DIGIT FOUR numifies to 202, giving the year 0202, and one non-ASCII digit in the month or day field shifts those fields the same way. The hour, minute and second fields match explicit ASCII character classes (`0?[0-9]`, `[0-5][0-9]`) and do not shift, though a non-ASCII digit in a fractional hour or minute field truncates the fraction.\nAny caller that passes an untrusted character string to ParseDate() or Date::Manip::Date-\u003eparse() can get back a date that differs from the string it parsed, with no parse error. Where the parsed date gates logic such as an expiry check or a retention window, the shift goes unnoticed.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-60074",
+      "cvss3": "4.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-Date-Manip",
+      "epoch": "0",
+      "version": "6.90",
+      "release": "3.an23"
+    },
+    {
+      "name": "perl-Date-Manip-doc",
+      "epoch": "0",
+      "version": "6.90",
+      "release": "3.an23"
+    }
+  ]
+}

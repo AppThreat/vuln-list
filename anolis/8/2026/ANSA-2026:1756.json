@@ -1,0 +1,79 @@
+{
+  "id": "ANSA-2026:1756",
+  "title": "ANSA-2026:1756: python3 security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-11-13",
+  "updated": "2026-11-13 19:43:14",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-12345:\nThe cleanup of tempfile.TemporaryDirectory is vulnerable to a race condition. An attacker who can modify the tree during cleanup can replace a directory with a symbolic link, causing files outside of the temporary directory to be deleted or have their permissions and file flags reset, with the privileges of the process performing the cleanup. Note that platforms where shutil.rmtree.avoids_symlink_attacks is false, remain affected, and file flags may still be reset outside of the tree on all platforms.\n\nCVE-2026-19445:\nA remote, unauthenticated TLS client can make a server crash or call\nthrough a freed pointer if its sni_callback assigns a different context to\nSSLSocket.context (the documented way to select a certificate per server\nname) and nothing else keeps the original ssl.SSLContext alive. Typical\ncases are servers that create an SSLContext per connection or replace it\nwhile connections are open; servers that wrap their listening socket with\nit are not affected.\nMitigation: keep a reference to every SSLContext that sets sni_callback for\nthe lifetime of the server. TLS clients are not affected.\n\nCVE-2026-19553:\nssl.SSLContext.wrap_bio() didn't require the server_hostname argument\nto not be None if ssl.SSLContext.check_hostname was set. Due to a\nmissing parameter check in SSLObject, if the server_hostname argument\nisn't supplied then hostname verification would be silently skipped.\nThis defect could lead to programs where certificate hostname verification\n*appeared* to be succeeding with SSLContext.check_hostname = True and no\nValueError being raised due to misconfiguration.\nIf the program passes a server_hostname value that isn't an empty string\nor None to any of these APIs then certificate hostname verification\nproceeds as expected and the program is not affected by this vulnerability.\nMitigating this vulnerability doesn't require updating Python or applying\nthe patch. To mitigate, pass a valid non-None and non-empty\nserver_hostname value to SSLContext.wrap_bio(),\nasyncio.create_connection(), or asyncio.loop.start_tls() and\ncertificate hostname verification will proceed as expected. Upgrading to\nthe latest version of Python or applying the patch only changes the\nbehavior from silently skipping hostname verification to raising a\nValueError, similar to SSLContext.wrap_socket(), when server_hostname\nisn't supplied.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-12345",
+      "cvss3": "6.3/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-19445",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-19553",
+      "cvss3": "7.4/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "platform-python",
+      "epoch": "0",
+      "version": "3.6.8",
+      "release": "79.0.1.an8"
+    },
+    {
+      "name": "platform-python-debug",
+      "epoch": "0",
+      "version": "3.6.8",
+      "release": "79.0.1.an8"
+    },
+    {
+      "name": "platform-python-devel",
+      "epoch": "0",
+      "version": "3.6.8",
+      "release": "79.0.1.an8"
+    },
+    {
+      "name": "python3",
+      "epoch": "0",
+      "version": "3.6.8",
+      "release": "79.0.1.an8"
+    },
+    {
+      "name": "python3-devel",
+      "epoch": "0",
+      "version": "3.6.8",
+      "release": "79.0.1.an8"
+    },
+    {
+      "name": "python3-idle",
+      "epoch": "0",
+      "version": "3.6.8",
+      "release": "79.0.1.an8"
+    },
+    {
+      "name": "python3-libs",
+      "epoch": "0",
+      "version": "3.6.8",
+      "release": "79.0.1.an8"
+    },
+    {
+      "name": "python3-test",
+      "epoch": "0",
+      "version": "3.6.8",
+      "release": "79.0.1.an8"
+    },
+    {
+      "name": "python3-tkinter",
+      "epoch": "0",
+      "version": "3.6.8",
+      "release": "79.0.1.an8"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "ANSA-2026:1765",
+  "title": "ANSA-2026:1765: libfonts security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-11-13",
+  "updated": "2026-11-13 20:20:38",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-63274:\nLibreOffice Draw can import PDF documents. A heap buffer overflow existed when importing a stream object. The length of the stream was taken from the object's own dictionary and was not checked against the number of bytes actually present, so copying the stream read and wrote past the end of the buffer holding it. In fixed versions the declared length is clamped to the bytes actually read.\n\nCVE-2026-63275:\nLibreOffice can read CFF fonts, which may be embedded in documents. A stack buffer overflow existed when reading the hints of a glyph. The number of hints was checked against the wrong bound, so a glyph declaring more hints than the array can hold wrote past its end. In fixed versions the hint count is checked against the capacity the array really has.\n\nCVE-2026-63276:\nLibreOffice converts CFF fonts to Type 1 when it subsets a font, which happens when a document is exported to PDF, and CFF fonts may be embedded in documents. A stack buffer overflow existed in that conversion. The converted operators were written into a fixed size buffer with no check that they still fit, so a glyph emitting many operators wrote past the end of the buffer. In fixed versions the remaining capacity is tracked and the conversion stops when it is used up.\n\nCVE-2026-63277:\nLibreOffice Calc can link a cell range to an external data source, and the link is saved in the document. A document could name a Java database driver for such a link to be loaded from a remote location, so opening the document could run Java code from that location. In fixed versions an entry in a Java class path has to be a file URL.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-63274",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-63275",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-63276",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-63277",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "libfonts",
+      "epoch": "0",
+      "version": "1.1.3",
+      "release": "23.0.1.an8"
+    },
+    {
+      "name": "libfonts-doc",
+      "epoch": "0",
+      "version": "1.1.3",
+      "release": "23.0.1.an8"
+    }
+  ]
+}

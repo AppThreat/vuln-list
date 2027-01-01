@@ -1,0 +1,53 @@
+{
+  "id": "ANSA-2024:0947",
+  "title": "ANSA-2024:0947: cups-filters security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2024-10-08",
+  "updated": "2024-10-08 15:51:58",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2024-47076:\nCUPS is a standards-based, open-source printing system, and `libcupsfilters` contains the code of the filters of the former `cups-filters` package as library functions to be used for the data format conversion tasks needed in Printer Applications. The `cfGetPrinterAttributes5` function in `libcupsfilters` does not sanitize IPP attributes returned from an IPP server. When these IPP attributes are used, for instance, to generate a PPD file, this can lead to attacker controlled data to be provided to the rest of the CUPS system.\n\nCVE-2024-47175:\nCUPS is a standards-based, open-source printing system, and `libppd` can be used for legacy PPD file support. The `libppd` function `ppdCreatePPDFromIPP2` does not sanitize IPP attributes when creating the PPD buffer. When used in combination with other functions such as `cfGetPrinterAttributes5`, can result in user controlled input and ultimately code execution via Foomatic. This vulnerability can be part of an exploit chain leading to remote code execution (RCE), as described in CVE-2024-47176.\n\nCVE-2024-47176:\nCUPS is a standards-based, open-source printing system, and `cups-browsed` contains network printing functionality including, but not limited to, auto-discovering print services and shared printers. `cups-browsed` binds to `INADDR_ANY:631`, causing it to trust any packet from any source, and can cause the `Get-Printer-Attributes` IPP request to an attacker controlled URL. When combined with other vulnerabilities, such as CVE-2024-47076, CVE-2024-47175, and CVE-2024-47177, an attacker can execute arbitrary commands remotely on the target machine without authentication when a malicious printer is printed to.\n\nCVE-2024-47850:\nCUPS cups-browsed before 2.5b1 will send an HTTP POST request to an arbitrary destination and port in response to a single IPP UDP packet requesting a printer to be added, a different vulnerability than CVE-2024-47176. (The request is meant to probe the new printer but can be used to create DDoS amplification attacks.)\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-47076",
+      "cvss3": "8.2/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N"
+    },
+    {
+      "id": "CVE-2024-47175",
+      "cvss3": "7.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:L"
+    },
+    {
+      "id": "CVE-2024-47176",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2024-47850",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "cups-filters",
+      "epoch": "0",
+      "version": "1.20.0",
+      "release": "35.0.1.an8"
+    },
+    {
+      "name": "cups-filters-devel",
+      "epoch": "0",
+      "version": "1.20.0",
+      "release": "35.0.1.an8"
+    },
+    {
+      "name": "cups-filters-doc",
+      "epoch": "0",
+      "version": "1.20.0",
+      "release": "35.0.1.an8"
+    },
+    {
+      "name": "cups-filters-libs",
+      "epoch": "0",
+      "version": "1.20.0",
+      "release": "35.0.1.an8"
+    }
+  ]
+}

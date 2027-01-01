@@ -1,0 +1,87 @@
+{
+  "id": "ANSA-2026:1821",
+  "title": "ANSA-2026:1821: kernel security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-11-25",
+  "updated": "2026-11-25 17:26:44",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-99270:\nIn the Linux kernel, the following vulnerability has been resolved:\ntcp: Fix potential UAF in reqsk_timer_handler().\nWhen TCP socket migration fails at inet_ehash_insert() in\nreqsk_timer_handler(), we jump to the no_ownership: label\nand free the new reqsk immediately with __reqsk_free().\nThus, we must stop the new reqsk's timer before jumping to the\nlabel, but the timer might be missed since the cited commit,\nresulting in UAF.\nAs we are in the original reqsk's timer context, we can safely\ncall timer_delete_sync() for the new reqsk.\nLet's pass false to __inet_csk_reqsk_queue_drop() to stop\nthe new reqsk's timer.\n\nCVE-2026-99288:\nIn the Linux kernel, the following vulnerability has been resolved:\ninet: reject unhashed sockets during established lookups\nTCP established ehash lookups are lockless. The socket caches involved\nuse SLAB_TYPESAFE_BY_RCU, so memory can be reused before an RCU reader\nthat retained its old address has finished.\nAfter a tuple match, __inet_lookup_established() and\n__inet6_lookup_established() acquire a reference and repeat the tuple\ncheck. They do not check whether the new object is hashed. If the\naddress is reused for a socket with the same tuple, the lookup can\nacquire a reference to the new object and return it while its nulls node\nis unhashed.\nA PoC that drives reuse with a SYN cookie request socket reproduced the\ncrash. The new request socket is unhashed and has a NULL rsk_listener.\nA lookup that had loaded the address of the old request socket acquired\nthe reference published by tcp_get_cookie_sock() and returned the new\nobject. tcp_v4_rcv() then read sk_state through the NULL listener.\nThe resulting crash was:\nBUG: kernel NULL pointer dereference, address: 0000000000000012\n#PF: supervisor read access in kernel mode\n#PF: error_code(0x0000) - not-present page\n...\nOops: Oops: 0000 [#1] SMP NOPTI\nCPU: 4 UID: 0 PID: 0 Comm: swapper/4 Not tainted 7.3.0-00591-g0e135910deec #1 PREEMPT(lazy)\n...\nRIP: 0010:tcp_v4_rcv+0x44e/0x1280\n...\nR10: 0000000000000001 R11: 00000000024ca8c0 R12: 0000000000000000\n...\nCR2: 0000000000000012 CR3: 0000000103d50004 CR4: 0000000000770ef0\n...\nCall Trace:\n\u003cIRQ\u003e\n? raw_local_deliver+0xae/0x240\nip_protocol_deliver_rcu+0x2d/0x180\nip_local_deliver_finish+0x84/0x100\nip_sublist_rcv_finish+0x5f/0x70\nip_sublist_rcv+0x12a/0x1d0\nip_list_rcv+0xfd/0x130\n__netif_receive_skb_list_core+0x223/0x250\nnetif_receive_skb_list_internal+0x1d2/0x2c0\n? try_fill_recv+0x39/0x7b0\nnapi_complete_done+0x74/0x170\nvirtnet_poll+0x445/0x600\n__napi_poll+0x27/0x1e0\nnet_rx_action+0x2fe/0x3b0\nhandle_softirqs+0xc2/0x2c0\n__irq_exit_rcu+0x74/0xd0\ncommon_interrupt+0x7f/0x90\n\u003c/IRQ\u003e\n...\nKernel panic - not syncing: Fatal exception in interrupt\nAfter taking a reference, check whether the nulls node is unhashed in\nboth IPv4 and IPv6 established lookups. If it is unhashed or the tuple\nno longer matches, drop the reference and restart the lookup.\nLookups racing with the TIME_WAIT hashdance, or with a request being\nreplaced by its child, now restart and find the new socket instead of\nreturning the old one.\nRequest sockets that were never inserted into ehash can have a nonzero\nrefcount, and a stale lookup can hold a transient reference. Therefore,\nwhen SYN cookie, Fast Open, and request migration paths fail after\nsetting a nonzero refcount, release the references held by those paths\nwith reqsk_put() instead of freeing the request directly.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-99270",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-99288",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "8.0.4.an23"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "8.0.4.an23"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "8.0.4.an23"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "8.0.4.an23"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "8.0.4.an23"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "8.0.4.an23"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "8.0.4.an23"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "8.0.4.an23"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "8.0.4.an23"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "8.0.4.an23"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "8.0.4.an23"
+    }
+  ]
+}

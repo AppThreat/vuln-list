@@ -1,0 +1,553 @@
+{
+  "id": "ANSA-2025:0985",
+  "title": "ANSA-2025:0985: python39:3.9 security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2025-12-25",
+  "updated": "2025-12-25 11:57:23",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2024-11168:\nThe urllib.parse.urlsplit() and urlparse() functions improperly validated bracketed hosts (`[]`), allowing hosts that weren't IPv6 or IPvFuture. This behavior was not conformant to RFC 3986 and potentially enabled SSRF if a URL is processed by more than one URL parser.\n\nCVE-2024-5642:\nCPython 3.9 and earlier doesn't disallow configuring an empty list (\"[]\") for SSLContext.set_npn_protocols() which is an invalid value for the underlying OpenSSL API. This results in a buffer over-read when NPN is used (see CVE-2024-5535 for OpenSSL). This vulnerability is of low severity due to NPN being not widely used and specifying an empty list likely being uncommon in-practice (typically a protocol name would be configured).\n\nCVE-2024-9287:\nA vulnerability has been found in the CPython `venv` module and CLI where path names provided when creating a virtual environment were not quoted properly, allowing the creator to inject commands into virtual environment \"activation\" scripts (ie \"source venv/bin/activate\"). This means that attacker-controlled virtual environments are able to run commands when the virtual environment is activated. Virtual environments which are not created by an attacker or which aren't activated before being used (ie \"./venv/bin/python\") are not affected.\n\nCVE-2025-0938:\nThe Python standard library functions `urllib.parse.urlsplit` and `urlparse` accepted domain names that included square brackets which isn't valid according to RFC 3986. Square brackets are only meant to be used as delimiters for specifying IPv6 and IPvFuture hosts in URLs. This could result in differential parsing across the Python URL parser and other specification-compliant URL parsers.\n\nCVE-2025-4138:\nAllows the extraction filter to be ignored, allowing symlink targets to point outside the destination directory, and the modification of some file metadata.\nYou are affected by this vulnerability if using the tarfile module to extract untrusted tar archives using TarFile.extractall() or TarFile.extract() using the filter= parameter with a value of \"data\" or \"tar\". See the tarfile  extraction filters documentation https://docs.python.org/3/library/tarfile.html#tarfile-extraction-filter  for more information.\nNote that for Python 3.14 or later the default value of filter= changed from \"no filtering\" to `\"data\", so if you are relying on this new default behavior then your usage is also affected.\nNote that none of these vulnerabilities significantly affect the installation of source distributions which are tar archives as source distributions already allow arbitrary code execution during the build process. However when evaluating source distributions it's important to avoid installing source distributions with suspicious links.\n\nCVE-2025-4330:\nAllows the extraction filter to be ignored, allowing symlink targets to point outside the destination directory, and the modification of some file metadata.\nYou are affected by this vulnerability if using the tarfile module to extract untrusted tar archives using TarFile.extractall() or TarFile.extract() using the filter= parameter with a value of \"data\" or \"tar\". See the tarfile  extraction filters documentation https://docs.python.org/3/library/tarfile.html#tarfile-extraction-filter  for more information.\nNote that for Python 3.14 or later the default value of filter= changed from \"no filtering\" to `\"data\", so if you are relying on this new default behavior then your usage is also affected.\nNote that none of these vulnerabilities significantly affect the installation of source distributions which are tar archives as source distributions already allow arbitrary code execution during the build process. However when evaluating source distributions it's important to avoid installing source distributions with suspicious links.\n\nCVE-2025-4435:\nWhen using a TarFile.errorlevel = 0 and extracting with a filter the documented behavior is that any filtered members would be skipped and not extracted. However the actual behavior of TarFile.errorlevel = 0 in affected versions is that the member would still be extracted and not skipped.\n\nCVE-2025-4516:\nThere is an issue in CPython when using `bytes.decode(\"unicode_escape\", error=\"ignore|replace\")`. If you are not using the \"unicode_escape\" encoding or an error handler your usage is not affected. To work-around this issue you may stop using the error= handler and instead wrap the bytes.decode() call in a try-except catching the DecodeError.\n\nCVE-2025-4517:\nAllows arbitrary filesystem writes outside the extraction directory during extraction with filter=\"data\".\nYou are affected by this vulnerability if using the tarfile module to extract untrusted tar archives using TarFile.extractall() or TarFile.extract() using the filter= parameter with a value of \"data\" or \"tar\". See the tarfile  extraction filters documentation https://docs.python.org/3/library/tarfile.html#tarfile-extraction-filter  for more information.\nNote that for Python 3.14 or later the default value of filter= changed from \"no filtering\" to `\"data\", so if you are relying on this new default behavior then your usage is also affected.\nNote that none of these vulnerabilities significantly affect the installation of source distributions which are tar archives as source distributions already allow arbitrary code execution during the build process. However when evaluating source distributions it's important to avoid installing source distributions with suspicious links.\n\nCVE-2025-6069:\nThe html.parser.HTMLParser class had worse-case quadratic complexity when processing certain crafted malformed inputs potentially leading to amplified denial-of-service.\n\nCVE-2025-6075:\nIf the value passed to os.path.expandvars() is user-controlled a \nperformance degradation is possible when expanding environment \nvariables.\n\nCVE-2025-8291:\nThe 'zipfile' module would not check the validity of the ZIP64 End of\nCentral Directory (EOCD) Locator record offset value would not be used to\nlocate the ZIP64 EOCD record, instead the ZIP64 EOCD record would be\nassumed to be the previous record in the ZIP archive. This could be abused\nto create ZIP archives that are handled differently by the 'zipfile' module\ncompared to other ZIP implementations.\nRemediation maintains this behavior, but checks that the offset specified\nin the ZIP64 EOCD Locator record matches the expected value.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-11168",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+    },
+    {
+      "id": "CVE-2024-5642",
+      "cvss3": "2.7/CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2024-9287",
+      "cvss3": "6.3/CVSS:3.1/AV:L/AC:L/PR:H/UI:R/S:C/C:L/I:H/A:N"
+    },
+    {
+      "id": "CVE-2025-0938",
+      "cvss3": "6.8/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2025-4138",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2025-4330",
+      "cvss3": "7.3/CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:N"
+    },
+    {
+      "id": "CVE-2025-4435",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2025-4516",
+      "cvss3": "5.1/CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2025-4517",
+      "cvss3": "7.6/CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:L"
+    },
+    {
+      "id": "CVE-2025-6069",
+      "cvss3": "4.3/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2025-6075",
+      "cvss3": "4.0/CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2025-8291",
+      "cvss3": "4.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "Cython",
+      "epoch": "0",
+      "version": "0.29.21",
+      "release": "5.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "PyYAML",
+      "epoch": "0",
+      "version": "5.4.1",
+      "release": "1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "mod_wsgi",
+      "epoch": "0",
+      "version": "4.7.1",
+      "release": "7.module+an8.10.0+11314+f172ce6a.1"
+    },
+    {
+      "name": "numpy",
+      "epoch": "0",
+      "version": "1.19.4",
+      "release": "3.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "pybind11",
+      "epoch": "0",
+      "version": "2.7.1",
+      "release": "1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "pytest",
+      "epoch": "0",
+      "version": "6.0.2",
+      "release": "2.0.1.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python-PyMySQL",
+      "epoch": "0",
+      "version": "0.10.1",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-attrs",
+      "epoch": "0",
+      "version": "20.3.0",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-cffi",
+      "epoch": "0",
+      "version": "1.14.3",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-chardet",
+      "epoch": "0",
+      "version": "3.0.4",
+      "release": "19.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-cryptography",
+      "epoch": "0",
+      "version": "3.3.1",
+      "release": "3.module+an8.9.0+11204+f8414d40"
+    },
+    {
+      "name": "python-idna",
+      "epoch": "0",
+      "version": "2.10",
+      "release": "4.module+an8.9.0+11204+f8414d40"
+    },
+    {
+      "name": "python-iniconfig",
+      "epoch": "0",
+      "version": "1.1.1",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-lxml",
+      "epoch": "0",
+      "version": "4.6.5",
+      "release": "1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-more-itertools",
+      "epoch": "0",
+      "version": "8.5.0",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-packaging",
+      "epoch": "0",
+      "version": "20.4",
+      "release": "4.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-pluggy",
+      "epoch": "0",
+      "version": "0.13.1",
+      "release": "3.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-ply",
+      "epoch": "0",
+      "version": "3.11",
+      "release": "10.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-psutil",
+      "epoch": "0",
+      "version": "5.8.0",
+      "release": "4.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-psycopg2",
+      "epoch": "0",
+      "version": "2.8.6",
+      "release": "3.0.1.module+an8.9.0+11204+f8414d40"
+    },
+    {
+      "name": "python-py",
+      "epoch": "0",
+      "version": "1.10.0",
+      "release": "1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-pycparser",
+      "epoch": "0",
+      "version": "2.20",
+      "release": "3.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-pysocks",
+      "epoch": "0",
+      "version": "1.7.1",
+      "release": "4.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-requests",
+      "epoch": "0",
+      "version": "2.25.0",
+      "release": "3.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python-toml",
+      "epoch": "0",
+      "version": "0.10.1",
+      "release": "5.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-urllib3",
+      "epoch": "0",
+      "version": "1.25.10",
+      "release": "5.module+an8.9.0+11194+f34abfa1"
+    },
+    {
+      "name": "python-wcwidth",
+      "epoch": "0",
+      "version": "0.2.5",
+      "release": "3.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-wheel",
+      "epoch": "1",
+      "version": "0.35.1",
+      "release": "4.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39",
+      "epoch": "0",
+      "version": "3.9.25",
+      "release": "2.0.1.module+an8.10.0+11374+b2ac159a"
+    },
+    {
+      "name": "python39-Cython",
+      "epoch": "0",
+      "version": "0.29.21",
+      "release": "5.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-PyMySQL",
+      "epoch": "0",
+      "version": "0.10.1",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-attrs",
+      "epoch": "0",
+      "version": "20.3.0",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-cffi",
+      "epoch": "0",
+      "version": "1.14.3",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-chardet",
+      "epoch": "0",
+      "version": "3.0.4",
+      "release": "19.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-cryptography",
+      "epoch": "0",
+      "version": "3.3.1",
+      "release": "3.module+an8.9.0+11204+f8414d40"
+    },
+    {
+      "name": "python39-debug",
+      "epoch": "0",
+      "version": "3.9.25",
+      "release": "2.0.1.module+an8.10.0+11374+b2ac159a"
+    },
+    {
+      "name": "python39-devel",
+      "epoch": "0",
+      "version": "3.9.25",
+      "release": "2.0.1.module+an8.10.0+11374+b2ac159a"
+    },
+    {
+      "name": "python39-idle",
+      "epoch": "0",
+      "version": "3.9.25",
+      "release": "2.0.1.module+an8.10.0+11374+b2ac159a"
+    },
+    {
+      "name": "python39-idna",
+      "epoch": "0",
+      "version": "2.10",
+      "release": "4.module+an8.9.0+11204+f8414d40"
+    },
+    {
+      "name": "python39-iniconfig",
+      "epoch": "0",
+      "version": "1.1.1",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-libs",
+      "epoch": "0",
+      "version": "3.9.25",
+      "release": "2.0.1.module+an8.10.0+11374+b2ac159a"
+    },
+    {
+      "name": "python39-lxml",
+      "epoch": "0",
+      "version": "4.6.5",
+      "release": "1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-mod_wsgi",
+      "epoch": "0",
+      "version": "4.7.1",
+      "release": "7.module+an8.10.0+11314+f172ce6a.1"
+    },
+    {
+      "name": "python39-more-itertools",
+      "epoch": "0",
+      "version": "8.5.0",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-numpy",
+      "epoch": "0",
+      "version": "1.19.4",
+      "release": "3.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-numpy-doc",
+      "epoch": "0",
+      "version": "1.19.4",
+      "release": "3.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-numpy-f2py",
+      "epoch": "0",
+      "version": "1.19.4",
+      "release": "3.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-packaging",
+      "epoch": "0",
+      "version": "20.4",
+      "release": "4.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-pip",
+      "epoch": "0",
+      "version": "20.2.4",
+      "release": "9.module+an8.9.0+11204+f8414d40"
+    },
+    {
+      "name": "python39-pip-wheel",
+      "epoch": "0",
+      "version": "20.2.4",
+      "release": "9.module+an8.9.0+11204+f8414d40"
+    },
+    {
+      "name": "python39-pluggy",
+      "epoch": "0",
+      "version": "0.13.1",
+      "release": "3.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-ply",
+      "epoch": "0",
+      "version": "3.11",
+      "release": "10.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-psutil",
+      "epoch": "0",
+      "version": "5.8.0",
+      "release": "4.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-psycopg2",
+      "epoch": "0",
+      "version": "2.8.6",
+      "release": "3.0.1.module+an8.9.0+11204+f8414d40"
+    },
+    {
+      "name": "python39-psycopg2-doc",
+      "epoch": "0",
+      "version": "2.8.6",
+      "release": "3.0.1.module+an8.9.0+11204+f8414d40"
+    },
+    {
+      "name": "python39-psycopg2-tests",
+      "epoch": "0",
+      "version": "2.8.6",
+      "release": "3.0.1.module+an8.9.0+11204+f8414d40"
+    },
+    {
+      "name": "python39-py",
+      "epoch": "0",
+      "version": "1.10.0",
+      "release": "1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-pybind11",
+      "epoch": "0",
+      "version": "2.7.1",
+      "release": "1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-pybind11-devel",
+      "epoch": "0",
+      "version": "2.7.1",
+      "release": "1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-pycparser",
+      "epoch": "0",
+      "version": "2.20",
+      "release": "3.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-pyparsing",
+      "epoch": "0",
+      "version": "2.4.7",
+      "release": "5.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-pysocks",
+      "epoch": "0",
+      "version": "1.7.1",
+      "release": "4.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-pytest",
+      "epoch": "0",
+      "version": "6.0.2",
+      "release": "2.0.1.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-pyyaml",
+      "epoch": "0",
+      "version": "5.4.1",
+      "release": "1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-requests",
+      "epoch": "0",
+      "version": "2.25.0",
+      "release": "3.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-rpm-macros",
+      "epoch": "0",
+      "version": "3.9.25",
+      "release": "2.0.1.module+an8.10.0+11374+b2ac159a"
+    },
+    {
+      "name": "python39-scipy",
+      "epoch": "0",
+      "version": "1.5.4",
+      "release": "5.0.1.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-setuptools",
+      "epoch": "0",
+      "version": "50.3.2",
+      "release": "7.module+an8.10.0+11343+76bf5905"
+    },
+    {
+      "name": "python39-setuptools-wheel",
+      "epoch": "0",
+      "version": "50.3.2",
+      "release": "7.module+an8.10.0+11343+76bf5905"
+    },
+    {
+      "name": "python39-six",
+      "epoch": "0",
+      "version": "1.15.0",
+      "release": "3.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-test",
+      "epoch": "0",
+      "version": "3.9.25",
+      "release": "2.0.1.module+an8.10.0+11374+b2ac159a"
+    },
+    {
+      "name": "python39-tkinter",
+      "epoch": "0",
+      "version": "3.9.25",
+      "release": "2.0.1.module+an8.10.0+11374+b2ac159a"
+    },
+    {
+      "name": "python39-toml",
+      "epoch": "0",
+      "version": "0.10.1",
+      "release": "5.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-urllib3",
+      "epoch": "0",
+      "version": "1.25.10",
+      "release": "5.module+an8.9.0+11194+f34abfa1"
+    },
+    {
+      "name": "python39-wcwidth",
+      "epoch": "0",
+      "version": "0.2.5",
+      "release": "3.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-wheel",
+      "epoch": "1",
+      "version": "0.35.1",
+      "release": "4.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-wheel-wheel",
+      "epoch": "1",
+      "version": "0.35.1",
+      "release": "4.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python3x-pip",
+      "epoch": "0",
+      "version": "20.2.4",
+      "release": "9.module+an8.9.0+11204+f8414d40"
+    },
+    {
+      "name": "python3x-pyparsing",
+      "epoch": "0",
+      "version": "2.4.7",
+      "release": "5.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python3x-setuptools",
+      "epoch": "0",
+      "version": "50.3.2",
+      "release": "7.module+an8.10.0+11343+76bf5905"
+    },
+    {
+      "name": "python3x-six",
+      "epoch": "0",
+      "version": "1.15.0",
+      "release": "3.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "scipy",
+      "epoch": "0",
+      "version": "1.5.4",
+      "release": "5.0.1.module+an8.9.0+11154+b28d9014"
+    }
+  ]
+}

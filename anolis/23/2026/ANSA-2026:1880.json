@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:1880",
+  "title": "ANSA-2026:1880: perl-HTTP-Date security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-12-04",
+  "updated": "2026-12-04 10:48:00",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-14741:\nHTTP::Date versions before 6.08 for Perl allow CPU exhaustion via polynomial regex backtracking in parse_date.\nparse_date() matches the date string against a chain of alternative regexes, and str2time() delegates to it. Several of these patterns place unbounded quantifiers next to each other before a trailing `\\s*$` anchor. A valid date prefix followed by a long interior run of digits, letters, or whitespace and a single trailing byte that defeats the final match forces the engine to repartition the run, giving polynomial (about quadratic) backtracking. A header value of a few tens of kilobytes runs for tens of seconds of CPU.\nHTTP::Date parses timestamps such as HTTP `Date`, `Expires`, and `Last-Modified` headers, which commonly originate from untrusted sources. Any caller that passes an untrusted date header to str2time() or parse_date() can be driven to consume unbounded CPU, a denial of service.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-14741",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-HTTP-Date",
+      "epoch": "0",
+      "version": "6.05",
+      "release": "3.an23"
+    },
+    {
+      "name": "perl-HTTP-Date-doc",
+      "epoch": "0",
+      "version": "6.05",
+      "release": "3.an23"
+    }
+  ]
+}

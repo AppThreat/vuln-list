@@ -1,0 +1,97 @@
+{
+  "id": "ANSA-2025:0638",
+  "title": "ANSA-2025:0638: vim security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2025-09-18",
+  "updated": "2025-09-18 14:27:03",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2025-22134:\nWhen switching to other buffers using the :all command and visual mode still being active, this may cause a heap-buffer overflow, because Vim does not properly end visual mode and therefore may try to access beyond the end of a line in a buffer. In Patch 9.1.1003 Vim will correctly reset the visual mode before opening other windows and buffers and therefore fix this bug. In addition it does verify that it won't try to access a position if the position is greater than the corresponding buffer line. Impact is medium since the user must have switched on visual mode when executing the :all ex command. The Vim project would like to thank github user gandalf4a for reporting this issue. The issue has been fixed as of Vim patch v9.1.1003\n\nCVE-2025-26603:\nVim is a greatly improved version of the good old UNIX editor Vi. Vim allows to redirect screen messages using the `:redir` ex command to register, variables and files. It also allows to show the contents of registers using the `:registers` or `:display` ex command. When redirecting the output of `:display` to a register, Vim will free the register content before storing the new content in the register. Now when redirecting the `:display` command to a register that is being displayed, Vim will free the content while shortly afterwards trying to access it, which leads to a use-after-free. Vim pre 9.1.1115 checks in the ex_display() function, that it does not try to redirect to a register while displaying this register at the same time. However this check is not complete, and so Vim does not check the `+` and `*` registers (which typically donate the X11/clipboard registers, and when a clipboard connection is not possible will fall back to use register 0 instead. In Patch 9.1.1115 Vim will therefore skip outputting to register zero when trying to redirect to the clipboard registers `*` or `+`. Users are advised to upgrade. There are no known workarounds for this vulnerability.\n\nCVE-2025-29768:\nVim, a text editor, is vulnerable to potential data loss with zip.vim and special crafted zip files in versions prior to 9.1.1198. The impact is medium because a user must be made to view such an archive with Vim and then press 'x' on such a strange filename. The issue has been fixed as of Vim patch v9.1.1198.\n\nCVE-2024-47814:\nVim is an open source, command line text editor. A use-after-free was found in Vim \u003c 9.1.0764. When closing a buffer (visible in a window) a BufWinLeave auto command can cause an use-after-free if this auto command happens to re-open the same buffer in a new split window. Impact is low since the user must have intentionally set up such a strange auto command and run some buffer unload commands. However this may lead to a crash. This issue has been addressed in version 9.1.0764 and all users are advised to upgrade. There are no known workarounds for this vulnerability.\n\nCVE-2024-41965:\nVim is an open source command line text editor. double-free in dialog_changed() in Vim \u003c v9.1.0648. When abandoning a buffer, Vim may ask the user what to do with the modified buffer. If the user wants the changed buffer to be saved, Vim may create a new Untitled file, if the buffer did not have a name yet. However, when setting the buffer name to Unnamed, Vim will falsely free a pointer twice, leading to a double-free and possibly later to a heap-use-after-free, which can lead to a crash. The issue has been fixed as of Vim patch v9.1.0648.\n\nCVE-2024-41957:\nVim is an open source command line text editor. Vim \u003c v9.1.0647 has double free in src/alloc.c:616. When closing a window, the corresponding tagstack data will be cleared and freed. However a bit later, the quickfix list belonging to that window will also be cleared and if that quickfix list points to the same tagstack data, Vim will try to free it again, resulting in a double-free/use-after-free access exception. Impact is low since the user must intentionally execute vim with several non-default flags, but it may cause a crash of Vim. The issue has been fixed as of Vim patch v9.1.0647\n\nCVE-2025-1215:\nA vulnerability classified as problematic was found in vim up to 9.1.1096. This vulnerability affects unknown code of the file src/main.c. The manipulation of the argument --log leads to memory corruption. It is possible to launch the attack on the local host. Upgrading to version 9.1.1097 is able to address this issue. The patch is identified as c5654b84480822817bb7b69ebc97c174c91185e9. It is recommended to upgrade the affected component.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-41957",
+      "cvss3": "5.3/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2024-41965",
+      "cvss3": "4.2/CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2024-47814",
+      "cvss3": "4.7/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2025-1215",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-22134",
+      "cvss3": "4.2/CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2025-26603",
+      "cvss3": "4.2/CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2025-29768",
+      "cvss3": "4.4/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2025-53905",
+      "cvss3": "4.1/CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:C/C:N/I:L/A:L"
+    },
+    {
+      "id": "CVE-2025-53906",
+      "cvss3": "4.1/CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:C/C:N/I:L/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "vim",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "8.an23"
+    },
+    {
+      "name": "vim-X11",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "8.an23"
+    },
+    {
+      "name": "vim-common",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "8.an23"
+    },
+    {
+      "name": "vim-data",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "8.an23"
+    },
+    {
+      "name": "vim-doc",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "8.an23"
+    },
+    {
+      "name": "vim-enhanced",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "8.an23"
+    },
+    {
+      "name": "vim-filesystem",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "8.an23"
+    },
+    {
+      "name": "vim-minimal",
+      "epoch": "3",
+      "version": "9.0.2092",
+      "release": "8.an23"
+    }
+  ]
+}

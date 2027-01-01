@@ -1,0 +1,89 @@
+{
+  "id": "ANSA-2026:0903",
+  "title": "ANSA-2026:0903: firebird security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-06-29",
+  "updated": "2026-06-29 10:31:12",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-35215:\nFirebird is an open-source relational database management system. In versions prior to 5.0.4, 4.0.7 and 3.0.14, the sdl_desc() function does not validate the length of a decoded SDL descriptor from a slice packet. A zero-length descriptor is later used to calculate the number of slice items, causing a division by zero. An unauthenticated attacker can exploit this by sending a crafted slice packet to crash the server. This issue has been fixed in versions 5.0.4, 4.0.7 and 3.0.14.\n\nCVE-2026-34232:\nFirebird is an open-source relational database management system. In versions prior to 5.0.4, 4.0.7 and 3.0.14, the xdr_status_vector() function does not handle the isc_arg_cstring type when decoding an op_response packet, causing a server crash when one is encountered in the status vector. An unauthenticated attacker can exploit this by sending a crafted op_response packet to the server. This issue has been fixed in versions 5.0.4, 4.0.7 and 3.0.14.\nCVE-2026-33337:\nFirebird is an open-source relational database management system. In versions prior to 5.0.4, 4.0.7 and 3.0.14, when deserializing a slice packet, the xdr_datum() function does not validate that a cstring length conforms to the slice descriptor bounds, allowing a cstring longer than the allocated buffer to overflow it. An unauthenticated attacker can exploit this by sending a crafted packet to the server, potentially causing a crash or other security impact. This issue has been fixed in versions 5.0.4, 4.0.7 and 3.0.14.\nCVE-2026-28214:\nFirebird is an open-source relational database management system. In versions prior to 5.0.4, 4.0.7 and 3.0.14, the ClumpletReader::getClumpletSize() function can overflow the totalLength value when parsing a Wide type clumplet, causing an infinite loop. An authenticated user with INSERT privileges on any table can exploit this via a crafted Batch Parameter Block to cause a denial of service against the server. This issue has been fixed in versions 5.0.4, 4.0.7 and 3.0.14.\nCVE-2026-28212:\nFirebird is an open-source relational database management system. In versions prior to 6.0.0, 5.0.4, 4.0.7 and 3.0.14, when processing an op_slice network packet, the server passes an unprepared structure containing a null pointer to the SDL_info() function, resulting in a null pointer dereference and server crash. An unauthenticated attacker can trigger this by sending a crafted packet to the server port. This issue has been fixed in versions 6.0.0, 5.0.4, 4.0.7 and 3.0.14.\nCVE-2026-27890:\nFirebird is an open-source relational database management system. In versions prior to 5.0.4, 4.0.7 and 3.0.14, when processing CNCT_specific_data segments during authentication, the server assumes segments arrive in strictly ascending order. If segments arrive out of order, the Array class's grow() method computes a negative size value, causing a SIGSEGV crash. An unauthenticated attacker who knows only the server's IP and port can exploit this to crash the server. This issue has been fixed in versions 5.0.4, 4.0.7 and 3.0.14.\nCVE-2026-40342:\nFirebird is an open-source relational database management system. In versions prior to 5.0.4, 4.0.7 and 3.0.14, the external engine plugin loader concatenates a user-supplied engine name into a filesystem path without filtering path separators or .. components. An authenticated user with CREATE FUNCTION privileges can use a crafted ENGINE name to load an arbitrary shared library from anywhere on the filesystem via path traversal. The library's initialization code executes immediately during loading, before Firebird validates the module, achieving code execution as the server's OS account. This issue has been fixed in versions 5.0.4, 4.0.7 and 3.0.14.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-27890",
+      "cvss3": "8.2/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-28212",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-28214",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-33337",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-34232",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-35215",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-40342",
+      "cvss3": "9.9/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "firebird",
+      "epoch": "0",
+      "version": "4.0.7.3271",
+      "release": "1.1.an23"
+    },
+    {
+      "name": "firebird-devel",
+      "epoch": "0",
+      "version": "4.0.7.3271",
+      "release": "1.1.an23"
+    },
+    {
+      "name": "firebird-doc",
+      "epoch": "0",
+      "version": "4.0.7.3271",
+      "release": "1.1.an23"
+    },
+    {
+      "name": "firebird-examples",
+      "epoch": "0",
+      "version": "4.0.7.3271",
+      "release": "1.1.an23"
+    },
+    {
+      "name": "firebird-utils",
+      "epoch": "0",
+      "version": "4.0.7.3271",
+      "release": "1.1.an23"
+    },
+    {
+      "name": "libfbclient2",
+      "epoch": "0",
+      "version": "4.0.7.3271",
+      "release": "1.1.an23"
+    },
+    {
+      "name": "libfbclient2-devel",
+      "epoch": "0",
+      "version": "4.0.7.3271",
+      "release": "1.1.an23"
+    },
+    {
+      "name": "libib-util",
+      "epoch": "0",
+      "version": "4.0.7.3271",
+      "release": "1.1.an23"
+    }
+  ]
+}

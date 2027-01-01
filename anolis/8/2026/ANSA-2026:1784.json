@@ -1,0 +1,37 @@
+{
+  "id": "ANSA-2026:1784",
+  "title": "ANSA-2026:1784: perl-CGI security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-11-17",
+  "updated": "2026-11-17 19:41:22",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-120641:\nCGI versions before 5.00 for Perl return upload filenames with any client-supplied path, including ../ and Windows paths.\nThe name returned for an uploaded file is the filename parameter of the part's Content-Disposition header, unchanged.\nAn application that saves the upload under this name can be made to write outside the intended directory.\n\nCVE-2026-120642:\nCGI versions before 5.00 for Perl return request-derived values untainted under taint mode.\nThe upload filename, uploadInfo values, some path_info and script_name values, Accept results, and the name lists from url_param and cookie are returned without the taint flag, as is a cookie named expires from 4.67 on.\nThese values come from regex captures or hash keys, which Perl does not taint, so they pass -T checks unvalidated.\n\nCVE-2026-120650:\nCGI versions before 5.00 for Perl allow memory, CPU and disk exhaustion via missing or unenforced request size, parameter and upload limits.\n$CGI::POST_MAX defaults to no limit, and when set is not enforced for chunked multipart bodies or for the boundary line of a multipart body without a boundary= parameter. Bodies saved as PUTDATA, POSTDATA or PATCHDATA uploads are read into memory in one go, and nothing limits the number of parameters or uploads.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-120641",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-120642",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-120650",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-CGI",
+      "epoch": "0",
+      "version": "4.38",
+      "release": "3.0.1.an8"
+    },
+    {
+      "name": "perl-CGI-doc",
+      "epoch": "0",
+      "version": "4.38",
+      "release": "3.0.1.an8"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "ANSA-2024:0087",
+  "title": "ANSA-2024:0087: container-tools:4.0 security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2024-03-05",
+  "updated": "2024-03-05 18:12:10",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2023-39326:\nA malicious HTTP sender can use chunk extensions to cause a receiver reading from a request or response body to read many more bytes from the network than are in the body. A malicious HTTP client can further exploit this to cause a server to automatically read a large amount of data (up to about 1GiB) when a handler fails to read the entire body of a request. Chunk extensions are a little-used HTTP feature which permit including additional metadata in a request or response body sent using the chunked encoding. The net/http chunked encoding reader discards this metadata. A sender can exploit this by inserting a large metadata segment with each byte transferred. The chunk reader now produces an error if the ratio of real body to encoded bytes grows too small.\n\nCVE-2023-45287:\nBefore Go 1.20, the RSA based TLS key exchanges used the math/big library, which is not constant time. RSA blinding was applied to prevent timing attacks, but analysis shows this may not have been fully effective. In particular it appears as if the removal of PKCS#1 padding may leak timing information, which in turn could be used to recover session key bits. In Go 1.20, the crypto/tls library switched to a fully constant time RSA implementation, which we do not believe exhibits any timing side channels.",
+  "cves": [
+    {
+      "id": "CVE-2023-39326",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2023-45287",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "cockpit-podman",
+      "epoch": "0",
+      "version": "46",
+      "release": "1.module+an8.6.0+11018+de2343fa"
+    },
+    {
+      "name": "containernetworking-plugins",
+      "epoch": "1",
+      "version": "1.1.1",
+      "release": "6.0.1.module+an8.9.0+11182+f2fff746"
+    },
+    {
+      "name": "crun",
+      "epoch": "0",
+      "version": "1.8.7",
+      "release": "1.0.1.module+an8.9.0+11182+f2fff746"
+    },
+    {
+      "name": "oci-seccomp-bpf-hook",
+      "epoch": "0",
+      "version": "1.2.5",
+      "release": "2.0.1.module+an8.8.0+11078+befb3ff3"
+    },
+    {
+      "name": "podman",
+      "epoch": "2",
+      "version": "4.0.2",
+      "release": "26.0.1.module+an8.9.0+11182+f2fff746"
+    },
+    {
+      "name": "podman-catatonit",
+      "epoch": "2",
+      "version": "4.0.2",
+      "release": "26.0.1.module+an8.9.0+11182+f2fff746"
+    },
+    {
+      "name": "podman-docker",
+      "epoch": "2",
+      "version": "4.0.2",
+      "release": "26.0.1.module+an8.9.0+11182+f2fff746"
+    },
+    {
+      "name": "podman-gvproxy",
+      "epoch": "2",
+      "version": "4.0.2",
+      "release": "26.0.1.module+an8.9.0+11182+f2fff746"
+    },
+    {
+      "name": "podman-plugins",
+      "epoch": "2",
+      "version": "4.0.2",
+      "release": "26.0.1.module+an8.9.0+11182+f2fff746"
+    },
+    {
+      "name": "podman-remote",
+      "epoch": "2",
+      "version": "4.0.2",
+      "release": "26.0.1.module+an8.9.0+11182+f2fff746"
+    },
+    {
+      "name": "podman-tests",
+      "epoch": "2",
+      "version": "4.0.2",
+      "release": "26.0.1.module+an8.9.0+11182+f2fff746"
+    },
+    {
+      "name": "runc",
+      "epoch": "1",
+      "version": "1.1.12",
+      "release": "1.0.1.module+an8.9.0+11182+f2fff746"
+    }
+  ]
+}

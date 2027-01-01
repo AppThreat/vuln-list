@@ -1,0 +1,261 @@
+{
+  "id": "ANSA-2026:1652",
+  "title": "ANSA-2026:1652: ipa security update (Critical)",
+  "product": "Anolis 8",
+  "issued": "2026-11-05",
+  "updated": "2026-11-05 10:14:02",
+  "severity": "Critical",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-11861:\nA flaw was found in FreeIPA. When a trust relationship is configured between FreeIPA and Active Directory, Active Directory users can bypass authentication for FreeIPA services, including the portal, SMB server, and LDAP directory. This is possible by impersonating a client name in the Ticket Granting Service (TGS) due to FreeIPA services not verifying Privilege Attribute Certificate (PAC) certificates. This vulnerability could allow an authenticated Active Directory user to escalate their privileges within the FreeIPA domain.\n\nCVE-2026-13097:\nA privilege escalation flaw was found in FreeIPA. The uniqueness constraint enforced on Kerberos principal name attributes in the 389-ds directory server does not properly account for equivalent representations of the same principal name, allowing a user with sufficient LDAP write privileges to create a service principal that impersonates an existing privileged one. This can lead to unauthorized acquisition of Kerberos service tickets for sensitive services, potentially resulting in full domain compromise.\n\nCVE-2026-18147:\nA flaw was found in FreeIPA. An unauthenticated remote attacker could exploit a DOM Cross-Site Scripting (XSS) vulnerability in the FreeIPA/IdM Web UI password reset page. By enticing a victim to click a specially crafted link and complete a password reset, the attacker could inject and execute arbitrary JavaScript code. This allows the attacker to perform actions within the victim's authenticated session, potentially leading to full administrative control if an IdM administrator is targeted.\n\nCVE-2026-19550:\nA flaw was found in FreeIPA. The trust-fetch-domains command is gated by a read-only permission on the trust object rather than a trust-administration permission, allowing an authenticated, non-privileged IPA user to trigger a privileged Active Directory trust refresh using an attacker-supplied server and credentials, resulting in unauthorized, attacker-controlled modification of trusted-domain and ID-range identity data in the IPA LDAP directory.\n\nCVE-2026-73197:\nA flaw was found in FreeIPA. A remote, unauthenticated attacker can exploit this vulnerability by sending oversized form POST requests to the `/ipa/migration/migration.py` endpoint. This can force the migration handler to read attacker-controlled request bodies fully into memory, leading to increased memory usage, slower request handling, and potential service disruption or denial of service.\n\nCVE-2026-73198:\nA flaw was found in FreeIPA. A remote, unauthenticated attacker can exploit a vulnerability in the `/ipa/i18n_messages` endpoint by sending an arbitrarily large request body. This can cause the service to consume excessive memory, leading to memory exhaustion, degraded responsiveness, and a denial of service (DoS) condition.\n\nCVE-2026-76578:\nA flaw was found in FreeIPA. The self-managed OTP token ACI does not require authentication and does not restrict which attributes may be added alongside the token entry. An unauthenticated LDAP client can exploit this, combined with a related flaw in the underlying directory server's ACI evaluation (tracked separately), to create an arbitrary attacker-controlled Kerberos principal and have it added to the administrators group. This allows a remote, unauthenticated attacker to obtain genuine FreeIPA administrator-group membership and perform administrative operations against the directory and, on SID-enabled deployments, other IdM services.\n\nCVE-2026-79678:\nA flaw was found in FreeIPA's idp-add command, where insufficiently validated --organization/--base-url input reaches a constrained eval() call before the corresponding LDAP access control check is enforced. This allows any authenticated IPA principal, regardless of privilege level, to enumerate and read the environment variables of the affected server process and to cause denial of service via memory exhaustion.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-11861",
+      "cvss3": "9.6/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-13097",
+      "cvss3": "8.7/CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-18147",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-19550",
+      "cvss3": "8.2/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-73197",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-73198",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-76578",
+      "cvss3": "9.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-79678",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bind-dyndb-ldap",
+      "epoch": "0",
+      "version": "11.6",
+      "release": "6.module+an8.10.0+11329+3165c082"
+    },
+    {
+      "name": "custodia",
+      "epoch": "0",
+      "version": "0.6.0",
+      "release": "3.module+an8.8.0+11052+59eb6362"
+    },
+    {
+      "name": "ipa",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "ipa-client",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "ipa-client-common",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "ipa-client-epn",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "ipa-client-samba",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "ipa-common",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "ipa-healthcheck",
+      "epoch": "0",
+      "version": "0.12",
+      "release": "6.module+an8.10.0+11355+a74727a6"
+    },
+    {
+      "name": "ipa-healthcheck-core",
+      "epoch": "0",
+      "version": "0.12",
+      "release": "6.module+an8.10.0+11355+a74727a6"
+    },
+    {
+      "name": "ipa-python-compat",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "ipa-selinux",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "ipa-server",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "ipa-server-common",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "ipa-server-dns",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "ipa-server-trust-ad",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "opendnssec",
+      "epoch": "0",
+      "version": "2.1.7",
+      "release": "2.module+an8.10.0+11329+3165c082"
+    },
+    {
+      "name": "python-jwcrypto",
+      "epoch": "0",
+      "version": "0.5.0",
+      "release": "2.module+an8.9.0+11209+bbb488fc"
+    },
+    {
+      "name": "python-kdcproxy",
+      "epoch": "0",
+      "version": "0.4",
+      "release": "5.module+an8.10.0+11364+c7b4fedb.2"
+    },
+    {
+      "name": "python-qrcode",
+      "epoch": "0",
+      "version": "5.3",
+      "release": "1.module+an8.9.0+11286+4559fa04"
+    },
+    {
+      "name": "python-yubico",
+      "epoch": "0",
+      "version": "1.3.2",
+      "release": "9.1.module+an8.8.0+11052+59eb6362"
+    },
+    {
+      "name": "python3-custodia",
+      "epoch": "0",
+      "version": "0.6.0",
+      "release": "3.module+an8.8.0+11052+59eb6362"
+    },
+    {
+      "name": "python3-ipaclient",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "python3-ipalib",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "python3-ipaserver",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "python3-ipatests",
+      "epoch": "0",
+      "version": "4.9.13",
+      "release": "21.0.1.module+an8.10.0+11489+a216e156.3"
+    },
+    {
+      "name": "python3-jwcrypto",
+      "epoch": "0",
+      "version": "0.5.0",
+      "release": "2.module+an8.9.0+11209+bbb488fc"
+    },
+    {
+      "name": "python3-kdcproxy",
+      "epoch": "0",
+      "version": "0.4",
+      "release": "5.module+an8.10.0+11364+c7b4fedb.2"
+    },
+    {
+      "name": "python3-pyusb",
+      "epoch": "0",
+      "version": "1.0.0",
+      "release": "9.1.module+an8.8.0+11052+59eb6362"
+    },
+    {
+      "name": "python3-qrcode",
+      "epoch": "0",
+      "version": "5.3",
+      "release": "1.module+an8.9.0+11286+4559fa04"
+    },
+    {
+      "name": "python3-qrcode-core",
+      "epoch": "0",
+      "version": "5.3",
+      "release": "1.module+an8.9.0+11286+4559fa04"
+    },
+    {
+      "name": "python3-yubico",
+      "epoch": "0",
+      "version": "1.3.2",
+      "release": "9.1.module+an8.8.0+11052+59eb6362"
+    },
+    {
+      "name": "pyusb",
+      "epoch": "0",
+      "version": "1.0.0",
+      "release": "9.1.module+an8.8.0+11052+59eb6362"
+    },
+    {
+      "name": "slapi-nis",
+      "epoch": "0",
+      "version": "0.60.0",
+      "release": "4.0.1.module+an8.9.0+11156+96b8dd40"
+    },
+    {
+      "name": "softhsm",
+      "epoch": "0",
+      "version": "2.6.0",
+      "release": "5.module+an8.8.0+11052+59eb6362"
+    },
+    {
+      "name": "softhsm-devel",
+      "epoch": "0",
+      "version": "2.6.0",
+      "release": "5.module+an8.8.0+11052+59eb6362"
+    }
+  ]
+}

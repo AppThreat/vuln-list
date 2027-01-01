@@ -1,0 +1,85 @@
+{
+  "id": "ANSA-2024:0480",
+  "title": "ANSA-2024:0480: xorg-x11-server security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2024-06-18",
+  "updated": "2024-06-18 17:04:29",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2024-31080:\nA heap-based buffer over-read vulnerability was found in the X.org server's ProcXIGetSelectedEvents() function. This issue occurs when byte-swapped length values are used in replies, potentially leading to memory leakage and segmentation faults, particularly when triggered by a client with a different endianness. This vulnerability could be exploited by an attacker to cause the X server to read heap memory values and then transmit them back to the client until encountering an unmapped page, resulting in a crash. Despite the attacker's inability to control the specific memory copied into the replies, the small length values typically stored in a 32-bit integer can result in significant attempted out-of-bounds reads.\n\nCVE-2024-31081:\nA heap-based buffer over-read vulnerability was found in the X.org server's ProcXIPassiveGrabDevice() function. This issue occurs when byte-swapped length values are used in replies, potentially leading to memory leakage and segmentation faults, particularly when triggered by a client with a different endianness. This vulnerability could be exploited by an attacker to cause the X server to read heap memory values and then transmit them back to the client until encountering an unmapped page, resulting in a crash. Despite the attacker's inability to control the specific memory copied into the replies, the small length values typically stored in a 32-bit integer can result in significant attempted out-of-bounds reads.\n\nCVE-2024-31083:\nA use-after-free vulnerability was found in the ProcRenderAddGlyphs() function of Xorg servers. This issue occurs when AllocateGlyph() is called to store new glyphs sent by the client to the X server, potentially resulting in multiple entries pointing to the same non-refcounted glyphs. Consequently, ProcRenderAddGlyphs() may free a glyph, leading to a use-after-free scenario when the same glyph pointer is subsequently accessed. This flaw allows an authenticated attacker to execute arbitrary code on the system by sending a specially crafted request.",
+  "cves": [
+    {
+      "id": "CVE-2024-31080",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:H"
+    },
+    {
+      "id": "CVE-2024-31081",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:H"
+    },
+    {
+      "id": "CVE-2024-31083",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "xorg-x11-server",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.4.an8"
+    },
+    {
+      "name": "xorg-x11-server-Xdmx",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.4.an8"
+    },
+    {
+      "name": "xorg-x11-server-Xephyr",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.4.an8"
+    },
+    {
+      "name": "xorg-x11-server-Xnest",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.4.an8"
+    },
+    {
+      "name": "xorg-x11-server-Xorg",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.4.an8"
+    },
+    {
+      "name": "xorg-x11-server-Xvfb",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.4.an8"
+    },
+    {
+      "name": "xorg-x11-server-common",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.4.an8"
+    },
+    {
+      "name": "xorg-x11-server-devel",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.4.an8"
+    },
+    {
+      "name": "xorg-x11-server-doc",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.4.an8"
+    },
+    {
+      "name": "xorg-x11-server-source",
+      "epoch": "0",
+      "version": "1.20.11",
+      "release": "16.0.4.an8"
+    }
+  ]
+}

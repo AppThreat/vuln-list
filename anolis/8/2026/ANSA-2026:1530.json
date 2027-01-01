@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:1530",
+  "title": "ANSA-2026:1530: perl-DBI security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-10-19",
+  "updated": "2026-10-19 19:08:12",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-73194:\nDBI versions before 1.652 for Perl allow a heap out-of-bounds write via an unvalidated numeric placeholder that sets the binder counter in preparse.\npreparse reserves seven output bytes per input byte, the width of the longest ':p99999' expansion. The ':N' branch parses the number with `atoi(src)` and assigns it to the binder counter with no range check, so a statement containing ':2147483648' leaves the counter negative (-2147483648 with glibc, where atoi wraps). Each following '?' then expands through `sprintf(start, \":p%d\", idx++)` to ':p-2147483648', 14 bytes with the terminating NUL where the buffer budgets 7. The placeholder limit added in 1.650 tests the counter against 99,999, which a negative counter passes.\nAny caller that preparses an untrusted statement into ':pN' style placeholders gets a heap out-of-bounds write that grows with the number of '?' marks following the poisoned placeholder. The '?' and '%s' return styles compare the parsed number against the expected sequence and error out, and are unaffected.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-73194",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-DBI",
+      "epoch": "0",
+      "version": "1.641",
+      "release": "4.0.1.an8"
+    },
+    {
+      "name": "perl-DBI-doc",
+      "epoch": "0",
+      "version": "1.641",
+      "release": "4.0.1.an8"
+    }
+  ]
+}

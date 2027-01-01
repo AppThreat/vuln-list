@@ -1,0 +1,149 @@
+{
+  "id": "ANSA-2025:0108",
+  "title": "ANSA-2025:0108: kernel security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2025-03-11",
+  "updated": "2025-03-11 17:05:30",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2024-50302:\nIn the Linux kernel, the following vulnerability has been resolved:\nHID: core: zero-initialize the report buffer\nSince the report buffer is used by all kinds of drivers in various ways, let's\nzero-initialize it during allocation to make sure that it can't be ever used\nto leak kernel memory via specially-crafted report.\n\nCVE-2024-53197:\nIn the Linux kernel, the following vulnerability has been resolved:\nALSA: usb-audio: Fix potential out-of-bound accesses for Extigy and Mbox devices\nA bogus device can provide a bNumConfigurations value that exceeds the\ninitial value used in usb_get_configuration for allocating dev-\u003econfig.\nThis can lead to out-of-bounds accesses later, e.g. in\nusb_destroy_configuration.\n\nCVE-2024-57807:\nIn the Linux kernel, the following vulnerability has been resolved:\nscsi: megaraid_sas: Fix for a potential deadlock\nThis fixes a 'possible circular locking dependency detected' warning\nCPU0                    CPU1\n----                    ----\nlock(\u0026instance-\u003ereset_mutex);\nlock(\u0026shost-\u003escan_mutex);\nlock(\u0026instance-\u003ereset_mutex);\nlock(\u0026shost-\u003escan_mutex);\nFix this by temporarily releasing the reset_mutex.\n\nCVE-2024-57979:\nIn the Linux kernel, the following vulnerability has been resolved:\npps: Fix a use-after-free\nOn a board running ntpd and gpsd, I'm seeing a consistent use-after-free\nin sys_exit() from gpsd when rebooting:\npps pps1: removed\n------------[ cut here ]------------\nkobject: '(null)' (00000000db4bec24): is not initialized, yet kobject_put() is being called.\nWARNING: CPU: 2 PID: 440 at lib/kobject.c:734 kobject_put+0x120/0x150\nCPU: 2 UID: 299 PID: 440 Comm: gpsd Not tainted 6.11.0-rc6-00308-gb31c44928842 #1\nHardware name: Raspberry Pi 4 Model B Rev 1.1 (DT)\npstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)\npc : kobject_put+0x120/0x150\nlr : kobject_put+0x120/0x150\nsp : ffffffc0803d3ae0\nx29: ffffffc0803d3ae0 x28: ffffff8042dc9738 x27: 0000000000000001\nx26: 0000000000000000 x25: ffffff8042dc9040 x24: ffffff8042dc9440\nx23: ffffff80402a4620 x22: ffffff8042ef4bd0 x21: ffffff80405cb600\nx20: 000000000008001b x19: ffffff8040b3b6e0 x18: 0000000000000000\nx17: 0000000000000000 x16: 0000000000000000 x15: 696e6920746f6e20\nx14: 7369203a29343263 x13: 205d303434542020 x12: 0000000000000000\nx11: 0000000000000000 x10: 0000000000000000 x9 : 0000000000000000\nx8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000\nx5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000\nx2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000000\nCall trace:\nkobject_put+0x120/0x150\ncdev_put+0x20/0x3c\n__fput+0x2c4/0x2d8\n____fput+0x1c/0x38\ntask_work_run+0x70/0xfc\ndo_exit+0x2a0/0x924\ndo_group_exit+0x34/0x90\nget_signal+0x7fc/0x8c0\ndo_signal+0x128/0x13b4\ndo_notify_resume+0xdc/0x160\nel0_svc+0xd4/0xf8\nel0t_64_sync_handler+0x140/0x14c\nel0t_64_sync+0x190/0x194\n---[ end trace 0000000000000000 ]---\n...followed by more symptoms of corruption, with similar stacks:\nrefcount_t: underflow; use-after-free.\nkernel BUG at lib/list_debug.c:62!\nKernel panic - not syncing: Oops - BUG: Fatal exception\nThis happens because pps_device_destruct() frees the pps_device with the\nembedded cdev immediately after calling cdev_del(), but, as the comment\nabove cdev_del() notes, fops for previously opened cdevs are still\ncallable even after cdev_del() returns. I think this bug has always\nbeen there: I can't explain why it suddenly started happening every time\nI reboot this particular board.\nIn commit d953e0e837e6 (\"pps: Fix a use-after free bug when\nunregistering a source.\"), George Spelvin suggested removing the\nembedded cdev. That seems like the simplest way to fix this, so I've\nimplemented his suggestion, using __register_chrdev() with pps_idr\nbecoming the source of truth for which minor corresponds to which\ndevice.\nBut now that pps_idr defines userspace visibility instead of cdev_add(),\nwe need to be sure the pps-\u003edev refcount can't reach zero while\nuserspace can still find it again. So, the idr_remove() call moves to\npps_unregister_cdev(), and pps_idr now holds a reference to pps-\u003edev.\npps_core: source serial1 got cdev (251:1)\n\u003c...\u003e\npps pps1: removed\npps_core: unregistering pps1\npps_core: deallocating pps1\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-50302",
+      "cvss3": "6.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-53197",
+      "cvss3": "5.8/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:L"
+    },
+    {
+      "id": "CVE-2024-57807",
+      "cvss3": "4.1/CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-57979",
+      "cvss3": "6.4/CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-abi-stablelists",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-cross-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-doc",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.44.1.0.1.an8"
+    }
+  ]
+}

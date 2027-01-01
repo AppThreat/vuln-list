@@ -1,0 +1,208 @@
+{
+  "id": "ANSA-2022:0402",
+  "title": "ANSA-2022:0402: Important: container-tools:an8 security, bug fix, and enhancement update (Important)",
+  "product": "Anolis 8",
+  "issued": "2022-06-15",
+  "updated": "2022-06-15 10:23:06",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2022-1227:\nA privilege escalation flaw was found in Podman. This flaw allows an attacker to publish a malicious image to a public registry. Once this image is downloaded by a potential victim, the vulnerability is triggered after a user runs the 'podman top' command. This action gives the attacker access to the host filesystem, leading to information disclosure or denial of service.\n\nCVE-2022-21698:\nclient_golang is the instrumentation library for Go applications in Prometheus, and the promhttp package in client_golang provides tooling around HTTP servers and clients. In client_golang prior to version 1.11.1, HTTP server is susceptible to a Denial of Service through unbounded cardinality, and potential memory exhaustion, when handling requests with non-standard HTTP methods. In order to be affected, an instrumented software must use any of `promhttp.InstrumentHandler*` middleware except `RequestsInFlight`; not filter any specific methods (e.g GET) before middleware; pass metric with `method` label name to our middleware; and not have any firewall/LB/proxy that filters away requests with unknown `method`. client_golang version 1.11.1 contains a patch for this issue. Several workarounds are available, including removing the `method` label name from counter/gauge used in the InstrumentHandler; turning off affected promhttp handlers; adding custom middleware before promhttp handler that will sanitize the request method given by Go http.Request; and using a reverse proxy or web application firewall, configured to only allow a limited set of methods.\n\nCVE-2022-27649:\nA flaw was found in Podman, where containers were started incorrectly with non-empty default permissions. A vulnerability was found in Moby (Docker Engine), where containers were started incorrectly with non-empty inheritable Linux process capabilities. This flaw allows an attacker with access to programs with inheritable file capabilities to elevate those capabilities to the permitted set when execve(2) runs.\n\nCVE-2022-27650:\nA flaw was found in crun where containers were incorrectly started with non-empty default permissions. A vulnerability was found in Moby (Docker Engine) where containers were started incorrectly with non-empty inheritable Linux process capabilities. This flaw allows an attacker with access to programs with inheritable file capabilities to elevate those capabilities to the permitted set when execve(2) runs.\n\nCVE-2022-27651:\nA flaw was found in buildah where containers were incorrectly started with non-empty default permissions. A bug was found in Moby (Docker Engine) where containers were incorrectly started with non-empty inheritable Linux process capabilities, enabling an attacker with access to programs with inheritable file capabilities to elevate those capabilities to the permitted set when execve(2) runs. This has the potential to impact confidentiality and integrity.",
+  "cves": [
+    {
+      "id": "CVE-2022-1227",
+      "cvss3": "8.0/CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2022-21698",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2022-27649",
+      "cvss3": "4.8/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2022-27650",
+      "cvss3": "4.8/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2022-27651",
+      "cvss3": "4.8/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "aardvark-dns",
+      "version": "1.0.1",
+      "release": "27.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "buildah",
+      "version": "1.24.2",
+      "release": "4.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "buildah-tests",
+      "version": "1.24.2",
+      "release": "4.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "cockpit-podman",
+      "version": "43",
+      "release": "1.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "conmon",
+      "version": "2.1.0",
+      "release": "1.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "container-selinux",
+      "version": "2.179.1",
+      "release": "1.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "containernetworking-plugins",
+      "version": "1.0.1",
+      "release": "2.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "containers-common",
+      "version": "1",
+      "release": "27.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "crit",
+      "version": "3.15",
+      "release": "3.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "criu",
+      "version": "3.15",
+      "release": "3.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "criu-devel",
+      "version": "3.15",
+      "release": "3.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "criu-libs",
+      "version": "3.15",
+      "release": "3.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "crun",
+      "version": "1.4.4",
+      "release": "1.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "fuse-overlayfs",
+      "version": "1.8.2",
+      "release": "1.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "libslirp",
+      "version": "4.4.0",
+      "release": "1.module+an8.5.0+10624+8ab00a81"
+    },
+    {
+      "name": "libslirp-devel",
+      "version": "4.4.0",
+      "release": "1.module+an8.5.0+10624+8ab00a81"
+    },
+    {
+      "name": "netavark",
+      "version": "1.0.1",
+      "release": "27.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "oci-seccomp-bpf-hook",
+      "version": "1.2.3",
+      "release": "3.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "podman",
+      "version": "4.0.2",
+      "release": "6.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "podman-catatonit",
+      "version": "4.0.2",
+      "release": "6.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "podman-docker",
+      "version": "4.0.2",
+      "release": "6.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "podman-gvproxy",
+      "version": "4.0.2",
+      "release": "6.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "podman-plugins",
+      "version": "4.0.2",
+      "release": "6.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "podman-remote",
+      "version": "4.0.2",
+      "release": "6.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "podman-tests",
+      "version": "4.0.2",
+      "release": "6.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "python-podman",
+      "version": "4.0.0",
+      "release": "1.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "python3-criu",
+      "version": "3.15",
+      "release": "3.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "python3-podman",
+      "version": "4.0.0",
+      "release": "1.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "runc",
+      "version": "1.0.3",
+      "release": "2.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "skopeo",
+      "version": "1.6.1",
+      "release": "2.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "skopeo-tests",
+      "version": "1.6.1",
+      "release": "2.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "slirp4netns",
+      "version": "1.1.8",
+      "release": "2.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "toolbox",
+      "version": "0.0.99.3",
+      "release": "0.4.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "toolbox-tests",
+      "version": "0.0.99.3",
+      "release": "0.4.module+an8.6.0+10751+21528717"
+    },
+    {
+      "name": "udica",
+      "version": "0.2.6",
+      "release": "2.module+an8.6.0+10751+21528717"
+    }
+  ]
+}

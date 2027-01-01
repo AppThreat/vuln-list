@@ -1,0 +1,83 @@
+{
+  "id": "ANSA-2026:2086",
+  "title": "ANSA-2026:2086: kernel security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-12-22",
+  "updated": "2026-12-22 17:17:49",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-145930:\nIn the Linux kernel, the following vulnerability has been resolved: tls: set the copy cursor before cloning plaintext tls_sw_sendmsg_locked() copies into the open record by cloning space with tls_clone_plaintext_msg() and filling it with sk_msg_memcopy_from_iter(), which starts at sg.curr and sg.copybreak as left by whatever last added to the record. The copy trusts other paths to leave that cursor in the right state, and they have not. Since commit d829e9c4112b (\"tls: convert to generic sk_msg interface\"), the path that adds the caller's own pages (sendpage, later splice) did not move sg.curr, so the next copy wrote into those pages. Commit c5a595000e26 (\"net: tls, update curr on splice as well\") fixed that by making the splice path leave sg.curr at sg.end with copybreak 0. That is only correct if the clone adds a new element. sk_msg_clone() instead grows the last element when the cloned range is contiguous with it, so sg.end does not move, and the copy starts at an unused slot, wraps around the ring and writes from sg.start, into the spliced pages again. The spliced pages can be page cache pages of a file the caller opened read-only, so an unprivileged user can change the cached contents of a file it cannot write. The copy path always appends after the data already in the record, so set the cursor there before cloning: on the last element with copybreak at its length, or at sg.start when the record is empty, as sk_msg_reset_curr() does. That holds whether the clone grows the last element or adds a new one, and it covers every path that adds to the record, whatever state it left the cursor in. This is where the cursor should have been set all along. With it set here, the copy never depended on the splice path moving sg.curr, so neither the original bug nor the one introduced by its fix would have existed. I found this bug during an LLM-based audit. Kyle Zeng and Eddy Tsalolikhin independently reported it before and are credited below.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-145930",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.3.an23"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.3.an23"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.3.an23"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.3.an23"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.3.an23"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.3.an23"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.3.an23"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.3.an23"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.3.an23"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.3.an23"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.3.an23"
+    }
+  ]
+}

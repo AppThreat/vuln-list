@@ -1,0 +1,379 @@
+{
+  "id": "ANSA-2024:0144",
+  "title": "ANSA-2024:0144: python39:3.9 and python39-devel:3.9 security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2024-04-07",
+  "updated": "2024-04-07 18:02:18",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2007-4559:\nDirectory traversal vulnerability in the (1) extract and (2) extractall functions in the tarfile module in Python allows user-assisted remote attackers to overwrite arbitrary files via a .. (dot dot) sequence in filenames in a TAR archive, a related issue to CVE-2001-1267.\n\nCVE-2023-32681:\nRequests is a HTTP library. Since Requests 2.3.0, Requests has been leaking Proxy-Authorization headers to destination servers when redirected to an HTTPS endpoint. This is a product of how we use `rebuild_proxies` to reattach the `Proxy-Authorization` header to requests. For HTTP connections sent through the tunnel, the proxy will identify the header in the request itself and remove it prior to forwarding to the destination server. However when sent over HTTPS, the `Proxy-Authorization` header must be sent in the CONNECT request as the proxy has no visibility into the tunneled request. This results in Requests forwarding proxy credentials to the destination server unintentionally, allowing a malicious actor to potentially exfiltrate sensitive information. This issue has been patched in version 2.31.0.\n\nCVE-2023-40217:\nAn issue was discovered in Python before 3.8.18, 3.9.x before 3.9.18, 3.10.x before 3.10.13, and 3.11.x before 3.11.5. It primarily affects servers (such as HTTP servers) that use TLS client authentication. If a TLS server-side socket is created, receives data into the socket buffer, and then is closed quickly, there is a brief window where the SSLSocket instance will detect the socket as \"not connected\" and won't initiate a handshake, but buffered data will still be readable from the socket buffer. This data will not be authenticated if the server-side TLS peer is expecting client certificate authentication, and is indistinguishable from valid TLS stream data. Data is limited in size to the amount that will fit in the buffer. (The TLS connection cannot directly be used for data exfiltration because the vulnerable code path requires that the connection be closed on initialization of the SSLSocket.)",
+  "cves": [
+    {
+      "id": "CVE-2007-4559",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2023-32681",
+      "cvss3": "6.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2023-40217",
+      "cvss3": "8.6/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "Cython",
+      "epoch": "0",
+      "version": "0.29.21",
+      "release": "5.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "PyYAML",
+      "epoch": "0",
+      "version": "5.4.1",
+      "release": "1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "mod_wsgi",
+      "epoch": "0",
+      "version": "4.7.1",
+      "release": "7.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "numpy",
+      "epoch": "0",
+      "version": "1.19.4",
+      "release": "3.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-PyMySQL",
+      "epoch": "0",
+      "version": "0.10.1",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-cffi",
+      "epoch": "0",
+      "version": "1.14.3",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-chardet",
+      "epoch": "0",
+      "version": "3.0.4",
+      "release": "19.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-cryptography",
+      "epoch": "0",
+      "version": "3.3.1",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-idna",
+      "epoch": "0",
+      "version": "2.10",
+      "release": "3.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-lxml",
+      "epoch": "0",
+      "version": "4.6.5",
+      "release": "1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-ply",
+      "epoch": "0",
+      "version": "3.11",
+      "release": "10.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-psutil",
+      "epoch": "0",
+      "version": "5.8.0",
+      "release": "4.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-psycopg2",
+      "epoch": "0",
+      "version": "2.8.6",
+      "release": "2.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-pycparser",
+      "epoch": "0",
+      "version": "2.20",
+      "release": "3.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-pysocks",
+      "epoch": "0",
+      "version": "1.7.1",
+      "release": "4.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-requests",
+      "epoch": "0",
+      "version": "2.25.0",
+      "release": "3.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python-toml",
+      "epoch": "0",
+      "version": "0.10.1",
+      "release": "5.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-urllib3",
+      "epoch": "0",
+      "version": "1.25.10",
+      "release": "4.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python-wheel",
+      "epoch": "1",
+      "version": "0.35.1",
+      "release": "4.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39",
+      "epoch": "0",
+      "version": "3.9.18",
+      "release": "2.0.1.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-PyMySQL",
+      "epoch": "0",
+      "version": "0.10.1",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-cffi",
+      "epoch": "0",
+      "version": "1.14.3",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-chardet",
+      "epoch": "0",
+      "version": "3.0.4",
+      "release": "19.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-cryptography",
+      "epoch": "0",
+      "version": "3.3.1",
+      "release": "2.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-devel",
+      "epoch": "0",
+      "version": "3.9.18",
+      "release": "2.0.1.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-idle",
+      "epoch": "0",
+      "version": "3.9.18",
+      "release": "2.0.1.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-idna",
+      "epoch": "0",
+      "version": "2.10",
+      "release": "3.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-libs",
+      "epoch": "0",
+      "version": "3.9.18",
+      "release": "2.0.1.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-lxml",
+      "epoch": "0",
+      "version": "4.6.5",
+      "release": "1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-mod_wsgi",
+      "epoch": "0",
+      "version": "4.7.1",
+      "release": "7.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-numpy",
+      "epoch": "0",
+      "version": "1.19.4",
+      "release": "3.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-numpy-doc",
+      "epoch": "0",
+      "version": "1.19.4",
+      "release": "3.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-numpy-f2py",
+      "epoch": "0",
+      "version": "1.19.4",
+      "release": "3.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-pip",
+      "epoch": "0",
+      "version": "20.2.4",
+      "release": "8.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-pip-wheel",
+      "epoch": "0",
+      "version": "20.2.4",
+      "release": "8.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-ply",
+      "epoch": "0",
+      "version": "3.11",
+      "release": "10.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-psutil",
+      "epoch": "0",
+      "version": "5.8.0",
+      "release": "4.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-psycopg2",
+      "epoch": "0",
+      "version": "2.8.6",
+      "release": "2.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-psycopg2-doc",
+      "epoch": "0",
+      "version": "2.8.6",
+      "release": "2.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-psycopg2-tests",
+      "epoch": "0",
+      "version": "2.8.6",
+      "release": "2.0.1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-pycparser",
+      "epoch": "0",
+      "version": "2.20",
+      "release": "3.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-pysocks",
+      "epoch": "0",
+      "version": "1.7.1",
+      "release": "4.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-pyyaml",
+      "epoch": "0",
+      "version": "5.4.1",
+      "release": "1.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-requests",
+      "epoch": "0",
+      "version": "2.25.0",
+      "release": "3.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-rpm-macros",
+      "epoch": "0",
+      "version": "3.9.18",
+      "release": "2.0.1.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-scipy",
+      "epoch": "0",
+      "version": "1.5.4",
+      "release": "5.0.1.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-setuptools",
+      "epoch": "0",
+      "version": "50.3.2",
+      "release": "5.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-setuptools-wheel",
+      "epoch": "0",
+      "version": "50.3.2",
+      "release": "5.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-six",
+      "epoch": "0",
+      "version": "1.15.0",
+      "release": "3.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-test",
+      "epoch": "0",
+      "version": "3.9.18",
+      "release": "2.0.1.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-tkinter",
+      "epoch": "0",
+      "version": "3.9.18",
+      "release": "2.0.1.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python39-toml",
+      "epoch": "0",
+      "version": "0.10.1",
+      "release": "5.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-urllib3",
+      "epoch": "0",
+      "version": "1.25.10",
+      "release": "4.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-wheel",
+      "epoch": "1",
+      "version": "0.35.1",
+      "release": "4.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python39-wheel-wheel",
+      "epoch": "1",
+      "version": "0.35.1",
+      "release": "4.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "python3x-pip",
+      "epoch": "0",
+      "version": "20.2.4",
+      "release": "8.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python3x-setuptools",
+      "epoch": "0",
+      "version": "50.3.2",
+      "release": "5.module+an8.9.0+11154+b28d9014"
+    },
+    {
+      "name": "python3x-six",
+      "epoch": "0",
+      "version": "1.15.0",
+      "release": "3.module+an8.7.0+11003+1cb50aa2"
+    },
+    {
+      "name": "scipy",
+      "epoch": "0",
+      "version": "1.5.4",
+      "release": "5.0.1.module+an8.9.0+11154+b28d9014"
+    }
+  ]
+}

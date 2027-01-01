@@ -1,0 +1,43 @@
+{
+  "id": "ANSA-2026:1499",
+  "title": "ANSA-2026:1499: aspell security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-10-14",
+  "updated": "2026-10-14 14:09:41",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-75818:\nGNU Aspell prezip-bin contains a heap-based buffer overflow vulnerability in the decompressor in prog/prezip.c. The decompressor does not properly check buffer space, so a crafted compressed file can cause out-of-bounds read and write operations on the heap. An attacker who convinces a user to process a malicious compressed file with prezip-bin can trigger memory corruption, leading to a processs crash.\nThis issue was fixed in commit 15b188437f9e0192d4ac4472ad66a4e2f62a782f which will be released in version 0.60.8.3.\n\nCVE-2026-75819:\nGNU Aspell contains an out-of-bounds read vulnerability in ReadOnlyDict::load() in readonly_ws.cpp. When loading a binary .rws dictionary file, it uses offset fields from the file header as byte indices into a heap buffer without validating their bounds. An attacker can trigger this by convincing a user to run aspell with a crafted dictionary file supplied through --master, --dict-dir, or configuration options, leading to heap memory disclosure or a denial of service via application crash.\nThis issue was fixed in commit 941953b25031bc9104e83f58e138a664b8dedc3f which will be released in version 0.60.8.3.\n\nCVE-2026-75820:\nGNU Aspell contains an integer truncation vulnerability in the WritableDict::add() function in modules/speller/default/writable.cpp. When loading a personal wordlist, the word length is stored as a single byte, causing truncation for words whose length is a multiple of 256. This leads to heap corruption. An attacker can exploit this by convincing a user to run aspell with a crafted personal wordlist containing such a word, resulting in denial of service.\nThis issue was fixed in commit 782ce94e4dc71eaec4ee1bd945eb3b9c47c5387d which will be released in version 0.60.8.3.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-75818",
+      "cvss3": "3.3/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2026-75819",
+      "cvss3": "4.4/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:L"
+    },
+    {
+      "id": "CVE-2026-75820",
+      "cvss3": "3.3/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "aspell",
+      "epoch": "12",
+      "version": "0.60.8.1",
+      "release": "2.an23"
+    },
+    {
+      "name": "aspell-devel",
+      "epoch": "12",
+      "version": "0.60.8.1",
+      "release": "2.an23"
+    },
+    {
+      "name": "aspell-doc",
+      "epoch": "12",
+      "version": "0.60.8.1",
+      "release": "2.an23"
+    }
+  ]
+}

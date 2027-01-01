@@ -1,0 +1,53 @@
+{
+  "id": "ANSA-2026:2083",
+  "title": "ANSA-2026:2083: unbound security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-12-22",
+  "updated": "2026-12-22 14:47:42",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-134909:\nIn NLnet Labs Unbound, 1.13.0 up to and including version 1.26.2, its TCP outbound path reuses one connection to send and read at the same time controlled by a state flag. When an in-progress query is freed, the write state on its connection is cleared so no later event touches the freed query. When a response is read it frees the matched internal TCP structure (with the appropriate DNS ID) without clearing the write state of the connection. A malicious actor who controls the upstream server could win a race and reply with the sme ID before Unbound finishes writing the query, so the read path frees the query while the write state still points at it. When the connection later errors out, already freed memory is accessed leading to a crash and denial of service.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-134909",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "python3-unbound",
+      "epoch": "0",
+      "version": "1.17.1",
+      "release": "26.an23"
+    },
+    {
+      "name": "unbound",
+      "epoch": "0",
+      "version": "1.17.1",
+      "release": "26.an23"
+    },
+    {
+      "name": "unbound-anchor",
+      "epoch": "0",
+      "version": "1.17.1",
+      "release": "26.an23"
+    },
+    {
+      "name": "unbound-devel",
+      "epoch": "0",
+      "version": "1.17.1",
+      "release": "26.an23"
+    },
+    {
+      "name": "unbound-libs",
+      "epoch": "0",
+      "version": "1.17.1",
+      "release": "26.an23"
+    },
+    {
+      "name": "unbound-utils",
+      "epoch": "0",
+      "version": "1.17.1",
+      "release": "26.an23"
+    }
+  ]
+}

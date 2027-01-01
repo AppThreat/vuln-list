@@ -1,0 +1,87 @@
+{
+  "id": "ANSA-2026:1486",
+  "title": "ANSA-2026:1486: flatpak security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-10-14",
+  "updated": "2026-10-14 13:55:45",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-96807:\nIn Flatpak before 1.18.1, a malicious sandboxed app can replace ~/.var/app/$appid/.ld.so with a symlink, causing regenerate_ld_cache to write files at an arbitrary location. The filenames and content are not attacker controlled, making this hard to exploit.\n\nCVE-2026-96808:\nIn Flatpak before 1.18.1, the revokefs writer, used by the flatpak-system-helper to receive repository data from unprivileged callers, validated file paths by rejecting literal .. components but did not prevent symlink traversal. A malicious local user in an active local session could obtain two revokefs sessions via the system helper, create a symlink in one session pointing into the other session's directory, and retain a file descriptor through that symlink. This allowed the attacker to modify files belonging to a different revokefs session after they had been validated and imported by the system helper. In particular, an attacker could use this to tamper with ostree commit objects in the system repository after they passed signature verification, enabling root-controlled file writes to attacker-chosen paths and local root privilege escalation.\n\nCVE-2026-97023:\nA path traversal vulnerability in Flatpak's handling of the export/bin directory during app deployment allows a malicious Flatpak app to cause deletion of attacker-chosen files outside the deployment directory when the app is installed or upgraded. In system-wide installations, the deletion is performed as root.\n\nCVE-2026-97024:\nA path traversal vulnerability in Flatpak's handling of the files/etc directory during app deployment allows a malicious Flatpak app to cause certain host system files (such as passwd, group, machine-id, or resolv.conf) to be emptied or replaced with a symlink when the app is installed or upgraded. In system-wide installations, the write is performed as root.\n\nCVE-2026-97025:\nFlatpak writes the OCI repository authentication token with world-readable permissions (0644) in the system-helper's cache directory, allowing other local users on a multi-user system to read the token and impersonate the authenticated user against the OCI repository. Only OCI-based sources (e.g. as used by Fedora) are affected; libostree-based sources such as Flathub are not.\n\nCVE-2026-97026:\nFlatpak creates temporary child repository directories under the user cache with world-writable permissions (0777). On multi-user systems with a permissive umask, other local users could read or modify the temporary directory used while installing apps or runtimes, potentially causing installation failures (denial of service); tampered content would fail signature/digest verification rather than being trusted.\n\nCVE-2026-97027:\nFlatpak passes through arbitrary vendor-extension keys unmodified when exporting an application's Desktop Entry (.desktop) and D-Bus Service (.service) files, instead of validating against an allowlist. A malicious Flatpak app can use this to cause denial of service (e.g. forced application restart loops) or to influence host D-Bus/systemd activation behavior beyond what the sandbox is intended to permit.\n\nCVE-2026-97029:\nFlatpak's process ID namespace separation does not prevent a sandboxed app's kill(0, signal) or killpg(0, signal) calls from reaching processes outside the sandbox that share the same process group. A malicious or compromised Flatpak app can use this to cause denial of service by terminating processes outside its sandbox, such as the desktop shell.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-96807",
+      "cvss3": "4.5/CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:C/C:N/I:L/A:L"
+    },
+    {
+      "id": "CVE-2026-96808",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-97023",
+      "cvss3": "7.1/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-97024",
+      "cvss3": "7.1/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-97025",
+      "cvss3": "3.2/CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-97026",
+      "cvss3": "3.9/CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:L/I:N/A:L"
+    },
+    {
+      "id": "CVE-2026-97027",
+      "cvss3": "3.6/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2026-97029",
+      "cvss3": "5.7/CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "flatpak",
+      "epoch": "0",
+      "version": "1.18.4",
+      "release": "1.an23"
+    },
+    {
+      "name": "flatpak-devel",
+      "epoch": "0",
+      "version": "1.18.4",
+      "release": "1.an23"
+    },
+    {
+      "name": "flatpak-doc",
+      "epoch": "0",
+      "version": "1.18.4",
+      "release": "1.an23"
+    },
+    {
+      "name": "flatpak-libs",
+      "epoch": "0",
+      "version": "1.18.4",
+      "release": "1.an23"
+    },
+    {
+      "name": "flatpak-selinux",
+      "epoch": "0",
+      "version": "1.18.4",
+      "release": "1.an23"
+    },
+    {
+      "name": "flatpak-session-helper",
+      "epoch": "0",
+      "version": "1.18.4",
+      "release": "1.an23"
+    },
+    {
+      "name": "flatpak-tests",
+      "epoch": "0",
+      "version": "1.18.4",
+      "release": "1.an23"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "ANSA-2022:0024",
+  "title": "ANSA-2022:0024: kernel security and bug fix update (Important)",
+  "product": "Anolis 8",
+  "issued": "2022-02-28",
+  "updated": "2022-02-28 21:58:30",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2021-3501:\nA flaw was found in the Linux kernel in versions before 5.12. The value of internal.ndata, in the KVM API, is mapped to an array index, which can be updated by a user process at anytime which could lead to an out-of-bounds write. The highest threat from this vulnerability is to data integrity and system availability.\n\nCVE-2021-3543:\nA flaw null pointer dereference in the Nitro Enclaves kernel driver was found in the way that Enclaves VMs forces closures on the enclave file descriptor. A local user of a host machine could use this flaw to crash the system or escalate their privileges on the system.\n\nCVE-2021-3609:\nA flaw was found in the CAN BCM networking protocol in the Linux kernel, where a local attacker can abuse a flaw in the CAN subsystem to corrupt memory, crash the system or escalate privileges.\n\nCVE-2021-4155:\nA data leak flaw was found in the way XFS_IOC_ALLOCSP IOCTL in the XFS filesystem allowed for size increase of files with unaligned size. A local attacker could use this flaw to leak data on the XFS filesystem otherwise not accessible to them.\n\nCVE-2021-20321:\nA race condition accessing file object in the Linux kernel OverlayFS subsystem was found in the way users do rename in specific way with OverlayFS. A local user could use this flaw to crash the system.\n\nCVE-2021-22543:\nAn issue was discovered in Linux: KVM through Improper handling of VM_IO|VM_PFNMAP vmas in KVM can bypass RO checks and can lead to pages being freed while still accessible by the VMM and guest. This allows users with the ability to start and control a VM to read/write random pages of memory and can result in local privilege escalation.\n\nCVE-2021-22555:\nA heap out-of-bounds write affecting Linux since v2.6.19-rc1 was discovered in net/netfilter/x_tables.c. This allows an attacker to gain privileges or cause a DoS (via heap memory corruption) through user name space\n\nCVE-2021-20317:\nA flaw was found in the Linux kernel. A corrupted timer tree caused the task wakeup to be missing in the timerqueue_add function in lib/timerqueue.c. This flaw allows a local attacker with special user privileges to cause a denial of service, slowing and eventually stopping the system while running OSP.\n\nCVE-2021-32399:\nnet/bluetooth/hci_request.c in the Linux kernel through 5.12.2 has a race condition for removal of the HCI controller.\n\nCVE-2021-33909:\nfs/seq_file.c in the Linux kernel 3.16 through 5.13.x before 5.13.4 does not properly restrict seq buffer allocations, leading to an integer overflow, an Out-of-bounds Write, and escalation to root by an unprivileged user, aka CID-8cae8cd89f05.\n\nCVE-2021-37576:\narch/powerpc/kvm/book3s_rtas.c in the Linux kernel through 5.13.5 on the powerpc platform allows KVM guest OS users to cause host OS memory corruption via rtas_args.nargs, aka CID-f62f3c20647e.\n\nCVE-2021-38201:\nnet/sunrpc/xdr.c in the Linux kernel before 5.13.4 allows remote attackers to cause a denial of service (xdr_set_page_base slab-out-of-bounds access) by performing many NFS 4.2 READ_PLUS operations.\n\nCVE-2021-43267:\nAn issue was discovered in net/tipc/crypto.c in the Linux kernel before 5.14.16. The Transparent Inter-Process Communication (TIPC) functionality allows remote attackers to exploit insufficient validation of user-supplied sizes for the MSG_CRYPTO message type.\n\nCVE-2022-0185:\nA heap-based buffer overflow flaw was found in the way the legacy_parse_param function in the Filesystem Context functionality of the Linux kernel verified the supplied parameters length. An unprivileged (in case of unprivileged user namespaces enabled, otherwise needs namespaced CAP_SYS_ADMIN privilege) local user able to open a filesystem that does not support the Filesystem Context API (and thus fallbacks to legacy handling) could use this flaw to escalate their privileges on the system.",
+  "cves": [
+    {
+      "id": "CVE-2021-20317",
+      "cvss3": "4.4/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2021-20321",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2021-22543",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2021-22555",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2021-32399",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2021-33909",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2021-3501",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2021-3543",
+      "cvss3": "6.7/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2021-3609",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2021-37576",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2021-38201",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2021-4155",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2021-43267",
+      "cvss3": "8.8/CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2022-0185",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "kernel",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "kernel-core",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "kernel-cross-headers",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "kernel-doc",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "perf",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    },
+    {
+      "name": "python3-perf",
+      "version": "4.18.0",
+      "release": "348.12.2.an8"
+    }
+  ]
+}

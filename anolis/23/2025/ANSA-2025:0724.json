@@ -1,0 +1,39 @@
+{
+  "id": "ANSA-2025:0724",
+  "title": "ANSA-2025:0724: security update arm-trusted-firmware (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2025-10-23",
+  "updated": "2025-10-23 17:12:00",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2024-6564:\nBuffer overflow in \"rcar_dev_init\" due to using due to using untrusted data (rcar_image_number) as a loop counter before verifying it against RCAR_MAX_BL3X_IMAGE. This could lead to a full bypass of secure boot.\n\nCVE-2023-49100:\nTrusted Firmware-A (TF-A) before 2.10 has a potential read out-of-bounds in the SDEI service. The input parameter passed in register x1 is not validated well enough in the function sdei_interrupt_bind. The parameter is passed to a call to plat_ic_get_interrupt_type. It can be any arbitrary value passing checks in the function plat_ic_is_sgi. A compromised Normal World (Linux kernel) can enable a root-privileged attacker to issue arbitrary SMC calls. Using this primitive, he can control the content of registers x0 through x6, which are used to send parameters to TF-A. Out-of-bounds addresses can be read in the context of TF-A (EL3). Because the read value is never returned to non-secure memory or in registers, no leak is possible. An attacker can still crash TF-A, however.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2023-49100",
+      "cvss3": "4.4/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-6564",
+      "cvss3": "6.7/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "arm-trusted-firmware",
+      "epoch": "0",
+      "version": "2.12.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "arm-trusted-firmware-armv8",
+      "epoch": "0",
+      "version": "2.12.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "arm-trusted-firmware-armv8-doc",
+      "epoch": "0",
+      "version": "2.12.1",
+      "release": "1.an23"
+    }
+  ]
+}

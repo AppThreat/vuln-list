@@ -1,0 +1,169 @@
+{
+  "id": "ANSA-2026:1210",
+  "title": "ANSA-2026:1210: kernel security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-09-03",
+  "updated": "2026-09-03 16:25:20",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2024-56602:\nIn the Linux kernel, the following vulnerability has been resolved:\nnet: ieee802154: do not leave a dangling sk pointer in ieee802154_create()\nsock_init_data() attaches the allocated sk object to the provided sock\nobject. If ieee802154_create() fails later, the allocated sk object is\nfreed, but the dangling pointer remains in the provided sock object, which\nmay allow use-after-free.\nClear the sk pointer in the sock object on error.\n\nCVE-2026-46120:\nIn the Linux kernel, the following vulnerability has been resolved:\nip6_gre: Use cached t-\u003enet in ip6erspan_changelink().\nAfter commit 5e72ce3e3980 (\"net: ipv6: Use link netns in newlink() of\nrtnl_link_ops\"), ip6erspan_newlink() correctly resolves the per-netns\nip6gre hash via link_net. ip6erspan_changelink() was not converted in\nthat series and still uses dev_net(dev), which diverges from the\ndevice's creation netns after IFLA_NET_NS_FD migration.\nThis re-inserts the tunnel into the wrong per-netns hash. The\noriginal netns keeps a stale entry. When that netns is later\ndestroyed, ip6gre_exit_rtnl_net() walks the stale entry, producing a\nslab-use-after-free reported by KASAN, followed by a kernel BUG at\nnet/core/dev.c (LIST_POISON1) in unregister_netdevice_many_notify().\nReachable from an unprivileged user namespace (unshare --user\n--map-root-user --net).\nip6gre_changelink() earlier in the same file already uses the cached\nt-\u003enet; only ip6erspan_changelink() has the wrong shape.\n\nCVE-2026-52991:\nIn the Linux kernel, the following vulnerability has been resolved:\nsched/psi: fix race between file release and pressure write\nA potential race condition exists between pressure write and cgroup file\nrelease regarding the priv member of struct kernfs_open_file, which\ntriggers the uaf reported in [1].\nConsider the following scenario involving execution on two separate CPUs:\nCPU0CPU1\n========\nvfs_rmdir()\nkernfs_iop_rmdir()\ncgroup_rmdir()\ncgroup_kn_lock_live()\ncgroup_destroy_locked()\ncgroup_addrm_files()\ncgroup_rm_file()\nkernfs_remove_by_name()\nkernfs_remove_by_name_ns()\nvfs_write()__kernfs_remove()\nnew_sync_write()kernfs_drain()\nkernfs_fop_write_iter()kernfs_drain_open_files()\ncgroup_file_write()kernfs_release_file()\npressure_write()cgroup_file_release()\nctx = of-\u003epriv;\nkfree(ctx);\nof-\u003epriv = NULL;\ncgroup_kn_unlock()\ncgroup_kn_lock_live()\ncgroup_get(cgrp)\ncgroup_kn_unlock()\nif (ctx-\u003epsi.trigger)  // here, trigger uaf for ctx, that is of-\u003epriv\nThe cgroup_rmdir() is protected by the cgroup_mutex, it also safeguards\nthe memory deallocation of of-\u003epriv performed within cgroup_file_release().\nHowever, the operations involving of-\u003epriv executed within pressure_write()\nare not entirely covered by the protection of cgroup_mutex. Consequently,\nif the code in pressure_write(), specifically the section handling the\nctx variable executes after cgroup_file_release() has completed, a uaf\nvulnerability involving of-\u003epriv is triggered.\nTherefore, the issue can be resolved by extending the scope of the\ncgroup_mutex lock within pressure_write() to encompass all code paths\ninvolving of-\u003epriv, thereby properly synchronizing the race condition\noccurring between cgroup_file_release() and pressure_write().\nAnd, if an live kn lock can be successfully acquired while executing\nthe pressure write operation, it indicates that the cgroup deletion\nprocess has not yet reached its final stage; consequently, the priv\npointer within open_file cannot be NULL. Therefore, the operation to\nretrieve the ctx value must be moved to a point *after* the live kn\nlock has been successfully acquired.\nIn another situation, specifically after entering cgroup_kn_lock_live()\nbut before acquiring cgroup_mutex, there exists a different class of\nrace condition:\nCPU0: write memory.pressure               CPU1: write cgroup.pressure=0\n===========================  =============================\nkernfs_fop_write_iter()\nkernfs_get_active_of(of)\npressure_write()\ncgroup_kn_lock_live(memory.pressure)\ncgroup_tryget(cgrp)\nkernfs_break_active_protection(kn)\n... blocks on cgroup_mutex\ncgroup_pressure_write()\ncgroup_kn_lock_live(cgroup.pressure)\ncgroup_file_show(memory.pressure, false)\nkernfs_show(false)\nkernfs_drain_open_files()\ncgroup_file_release(of)\nkfree(ctx)\nof-\u003epriv = NULL\ncgroup_kn_unlock()\n... acquires cgroup_mutex\nctx = of-\u003epriv;        // may now be NULL\nif (ctx-\u003epsi.trigger)  // NULL dereference\nConsequently, there is a possibility that of-\u003epriv is NULL, the pressure\nwrite needs to check for this.\nNow that the scope of the cgroup_mutex has been expanded, the original\nexplicit cgroup_get/put operations are no longer necessary, this is\nbecause acquiring/releasing the live kn lock inherently executes a\ncgroup get/put operation.\n[1]\nBUG: KASAN: slab-use-after-free in pressure_write+0xa4/0x210 kernel/cgroup/cgroup.c:4011\nCall Trace:\npressure_write+0xa4/0x210 kernel/cgroup/cgroup.c:4011\ncgroup_file_write+0x36f/0x790 kernel/cgroup/cgroup.c:43\n---truncated---\n\nCVE-2026-53189:\nIn the Linux kernel, the following vulnerability has been resolved:\nmm/huge_memory: update file PMD counter before folio_put()\n__split_huge_pmd_locked() updates the file/shmem RSS counter after\ndropping the PMD mapping's folio reference.  If folio_put() drops the last\nreference, mm_counter_file() can later read freed folio state via\nfolio_test_swapbacked().\nMove the counter update before folio_put().\n\nCVE-2026-63887:\nIn the Linux kernel, the following vulnerability has been resolved:\nscsi: target: iscsi: Bound iscsi_encode_text_output() appends to rsp_buf\niscsi_encode_text_output() concatenates \"key=value\\0\" records into\nlogin-\u003ersp_buf, an 8192-byte kzalloc(MAX_KEY_VALUE_PAIRS) buffer\nallocated in iscsit_alloc_login_setup_buffer(). The three sprintf() call\nsites in this function (lines 1398, 1411, 1424 in v7.1-rc2) never check\nthe remaining buffer capacity:\n*length += sprintf(output_buf, \"%s=%s\", er-\u003ekey, er-\u003evalue);\n*length += 1;\noutput_buf = textbuf + *length;\nThe 8192-byte ceiling at iscsi_target_check_login_request() bounds the\n*input* Login PDU payload, but a single PDU can carry up to 2048 minimal\nfour-byte \"a=b\\0\" pairs, each unknown key expanding to a 16-byte\n\"a=NotUnderstood\\0\" output record via iscsi_add_notunderstood_response().\n2048 * 16 = 32 KiB of output into an 8 KiB buffer, producing a ~24 KiB\nheap overrun in the kmalloc-8k slab.\nThe fix introduces a static iscsi_encode_text_record() helper that uses\nsnprintf() with a per-call bounds check against the remaining buffer,\nand threads a u32 textbuf_size parameter through\niscsi_encode_text_output(). Both call sites in\niscsi_target_handle_csg_zero() (PHASE_SECURITY) and\niscsi_target_handle_csg_one() (PHASE_OPERATIONAL) pass\nMAX_KEY_VALUE_PAIRS. On overflow the encoder logs the condition, calls\niscsi_release_extra_responses() to drop queued records, and returns -1;\nboth caller sites now emit ISCSI_STATUS_CLS_INITIATOR_ERR /\nISCSI_LOGIN_STATUS_INIT_ERR via iscsit_tx_login_rsp() before returning,\nso the initiator sees an explicit failed-login response rather than a\nsilent connection drop. (Prior to this patch only the PHASE_OPERATIONAL\ncaller did that; the PHASE_SECURITY caller is converted to the same\nshape.)\n\nCVE-2026-63888:\nIn the Linux kernel, the following vulnerability has been resolved:\nscsi: target: iscsi: Fix CRC overread and double-free in iscsit_handle_text_cmd()\nTwo latent bugs in the Text-phase handler, both present since the\noriginal LIO integration in commit e48354ce078c (\"iscsi-target: Add\niSCSI fabric support for target v4.1\"):\n1) DataDigest CRC buffer overread (4 bytes past text_in).\ntext_in is kzalloc()'d at ALIGN(payload_length, 4).  rx_size is then\nincremented by ISCSI_CRC_LEN to make room for the received DataDigest\nin the iovec, but the same (now-bumped) rx_size is passed as the\nbuffer length to iscsit_crc_buf():\nif (conn-\u003econn_ops-\u003eDataDigest) {\n...\nrx_size += ISCSI_CRC_LEN;\n}\n...\nif (conn-\u003econn_ops-\u003eDataDigest) {\ndata_crc = iscsit_crc_buf(text_in, rx_size, 0, NULL);\niscsit_crc_buf() walks rx_size bytes of text_in with crc32c(), so\nwhen DataDigest is negotiated it reads 4 bytes past the end of the\ntext_in allocation.  KASAN reproduces this directly on the unpatched\nmainline tree as slab-out-of-bounds in crc32c() called from the Text\nPDU path.  The OOB bytes feed crc32c() and are then compared against\nthe initiator-supplied checksum, so the value does not flow back to\nthe attacker, but the kernel does read past the buffer on every Text\nPDU with DataDigest=CRC32C.\nFix by passing the actual padded payload length\n(ALIGN(payload_length, 4)) that was used for the kzalloc().\n2) Stale cmd-\u003etext_in_ptr re-free (double-free) on ERL\u003e0 bad DataDigest\ndrop.\nOn DataDigest mismatch with ErrorRecoveryLevel \u003e 0 the handler\nsilently drops the PDU and lets the initiator plug the CmdSN gap:\nkfree(text_in);\nreturn 0;\ncmd-\u003etext_in_ptr still points at the freed buffer.  The next Text\nRequest on the same ITT re-enters iscsit_setup_text_cmd(), which\nunconditionally does\nkfree(cmd-\u003etext_in_ptr);\ncmd-\u003etext_in_ptr = NULL;\nfreeing the same pointer a second time.  Session teardown via\niscsit_release_cmd() has the same shape and hits the same double-free\nif the connection is dropped before a second Text Request arrives.\nOn an unmodified mainline tree the bug-1 CRC overread fires first on\nthe initial valid Text Request and perturbs the subsequent state, so\n#4 was isolated by building a kernel with only the bug-1 hunk of this\npatch applied plus temporary printk() observability around the three\nrelevant kfree() sites.  The observability prints are not part of\nthis patch.  On that build, a three-PDU Text Request sequence after\nlogin produces two back-to-back splats:\nBUG: KASAN: double-free in iscsit_setup_text_cmd+0x??\nBUG: KASAN: double-free in iscsit_release_cmd+0x??\nshowing the same pointer freed in the ERL\u003e0 drop path and again in\niscsit_setup_text_cmd() (next Text Request on the same ITT) and once\nmore in iscsit_release_cmd() (session teardown).  On distro kernels\nwith CONFIG_SLAB_FREELIST_HARDENED=y (default) the double-free\nbecomes a remote kernel BUG(); on non-hardened kernels it corrupts\nthe slab freelist.\nFix by clearing cmd-\u003etext_in_ptr after the kfree() in the ERL\u003e0 drop\npath.  With both hunks applied #4 is directly observable on the stock\ntree without observability printks; fixing bug-1 alone would mask #4\nless, not more, so the hunks are submitted together.\nBoth fixes are one-liners.  The Text PDU state machine is unchanged and\nthe wire protocol is unaffected.\n\nCVE-2026-64048:\nIn the Linux kernel, the following vulnerability has been resolved:\nnet/smc: reject CHID-0 ACCEPT that matches an empty ism_dev slot\nOn the SMC-D client, slot 0 of ini-\u003eism_dev[]/ini-\u003eism_chid[] is\nreserved for an SMC-Dv1 device. smc_find_ism_v2_device_clnt()\npopulates V2 entries starting at index 1, so when no V1 device is\nselected slot 0 is left in its kzalloc()'ed state with ism_dev[0] ==\nNULL and ism_chid[0] == 0.\nsmc_v2_determine_accepted_chid() then matches the peer's CHID against\nthe array starting from index 0 using the CHID alone. A malicious\npeer replying to a SMC-Dv2-only proposal with d1.chid == 0 matches\nthe empty slot, ini-\u003eism_selected becomes 0, and the subsequent\nism_dev[0]-\u003elgr_lock dereference in smc_conn_create() faults at\noffsetof(struct smcd_dev, lgr_lock) == 0x68:\nBUG: KASAN: null-ptr-deref in _raw_spin_lock_bh+0x79/0xe0\nWrite of size 4 at addr 0000000000000068 by task exploit/144\nCall Trace:\n_raw_spin_lock_bh\nsmc_conn_create (net/smc/smc_core.c:1997)\n__smc_connect (net/smc/af_smc.c:1447)\nsmc_connect (net/smc/af_smc.c:1720)\n__sys_connect\n__x64_sys_connect\ndo_syscall_64\nRequire ism_dev[i] to be non-NULL before accepting a CHID match.\n\nCVE-2026-64379:\nIn the Linux kernel, the following vulnerability has been resolved:\nsmb: client: mask server-provided mode to 07777 in modefromsid\nWhen modefromsid is active, parse_dacl() applies the server-provided\nsub_auth[2] value from the NFS mode SID to cf_mode without masking to\n07777. Apply the correct masking, same as in the read path.\n\nCVE-2026-68388:\nIn the Linux kernel, the following vulnerability has been resolved:\nsmb/client: handle overlapping allocated ranges in fallocate\nsmb3_simple_fallocate_range() can skip holes when an allocated range\nreturned by the server starts before the current fallocate offset. The\nskipped hole is not zero-filled, but fallocate still returns success. A\nlater write to that hole may therefore fail with ENOSPC.\nThe function queries allocated ranges so that it can preserve existing\ncontents and write zeroes only into holes. However, the server may return\na range that starts before the current fallocate offset.\nFor example, assume the fallocate request is [100, 400) and the only\nallocated range returned by the server is [0, 200):\nRequest:      [100, 400)\nServer range: [  0, 200)  allocated\nCorrect:\n[100, 200)    allocated data, skip\n[200, 400)    hole, zero-fill\nCurrent:\n[100, 300)    skipped\n[300, 400)    zero-filled afterwards\nThe current code adds the full server range length, 200, to the current\noffset 100 and moves to 300. As a result, the hole in [200, 300) is\nskipped without being zero-filled.\nFix this by advancing only over the part of the allocated range that\noverlaps the current fallocate offset.  Ignore ranges that end before the\ncurrent offset and reject ranges whose end offset overflows.\nThis also prevents a malformed range length from causing an out-of-bounds\nzero-buffer read.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-56602",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-46120",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-52991",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-53189",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-63887",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-63888",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-64048",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-64379",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-68388",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-abi-stablelists",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-cross-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-doc",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.157.1.0.1.an8"
+    }
+  ]
+}

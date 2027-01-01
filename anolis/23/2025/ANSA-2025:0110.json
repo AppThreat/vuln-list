@@ -1,0 +1,57 @@
+{
+  "id": "ANSA-2025:0110",
+  "title": "ANSA-2025:0110: security update curl (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2025-03-12",
+  "updated": "2025-03-12 16:59:38",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2024-2004:\nWhen a protocol selection parameter option disables all protocols without adding any then the default set of protocols would remain in the allowed set due to an error in the logic for removing protocols. The below command would perform a request to curl.se with a plaintext protocol which has been explicitly disabled.      curl --proto -all,-http http://curl.se  The flaw is only present if the set of selected protocols disables the entire set of available protocols, in itself a command with no practical use and therefore unlikely to be encountered in real situations. The curl security team has thus assessed this to be low severity bug.\n\nCVE-2024-2466:\nlibcurl did not check the server certificate of TLS connections done to a host specified as an IP address, when built to use mbedTLS. libcurl would wrongly avoid using the set hostname function when the specified hostname was given as an IP address, therefore completely skipping the certificate check. This affects all uses of TLS protocols (HTTPS, FTPS, IMAPS, POPS3, SMTPS, etc).\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-2004",
+      "cvss3": "5.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2024-2466",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "curl",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "6.an23"
+    },
+    {
+      "name": "curl-doc",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "6.an23"
+    },
+    {
+      "name": "curl-minimal",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "6.an23"
+    },
+    {
+      "name": "libcurl",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "6.an23"
+    },
+    {
+      "name": "libcurl-devel",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "6.an23"
+    },
+    {
+      "name": "libcurl-minimal",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "6.an23"
+    }
+  ]
+}

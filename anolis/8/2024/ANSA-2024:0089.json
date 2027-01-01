@@ -1,0 +1,69 @@
+{
+  "id": "ANSA-2024:0089",
+  "title": "ANSA-2024:0089: go-toolset:an8 security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2024-03-05",
+  "updated": "2024-03-05 18:13:47",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2023-39326:\nA malicious HTTP sender can use chunk extensions to cause a receiver reading from a request or response body to read many more bytes from the network than are in the body. A malicious HTTP client can further exploit this to cause a server to automatically read a large amount of data (up to about 1GiB) when a handler fails to read the entire body of a request. Chunk extensions are a little-used HTTP feature which permit including additional metadata in a request or response body sent using the chunked encoding. The net/http chunked encoding reader discards this metadata. A sender can exploit this by inserting a large metadata segment with each byte transferred. The chunk reader now produces an error if the ratio of real body to encoded bytes grows too small.\n\nCVE-2023-45285:\nUsing go get to fetch a module with the \".git\" suffix may unexpectedly fallback to the insecure \"git://\" protocol if the module is unavailable via the secure \"https://\" and \"git+ssh://\" protocols, even if GOINSECURE is not set for said module. This only affects users who are not using the module proxy and are fetching modules directly (i.e. GOPROXY=off).",
+  "cves": [
+    {
+      "id": "CVE-2023-39326",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2023-45285",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "delve",
+      "epoch": "0",
+      "version": "1.20.2",
+      "release": "1.0.1.module+an8.9.0+11155+43b131c6"
+    },
+    {
+      "name": "go-toolset",
+      "epoch": "0",
+      "version": "1.20.12",
+      "release": "1.module+an8.9.0+11177+e448c927"
+    },
+    {
+      "name": "golang",
+      "epoch": "0",
+      "version": "1.20.12",
+      "release": "2.0.1.module+an8.9.0+11177+e448c927"
+    },
+    {
+      "name": "golang-bin",
+      "epoch": "0",
+      "version": "1.20.12",
+      "release": "2.0.1.module+an8.9.0+11177+e448c927"
+    },
+    {
+      "name": "golang-docs",
+      "epoch": "0",
+      "version": "1.20.12",
+      "release": "2.0.1.module+an8.9.0+11177+e448c927"
+    },
+    {
+      "name": "golang-misc",
+      "epoch": "0",
+      "version": "1.20.12",
+      "release": "2.0.1.module+an8.9.0+11177+e448c927"
+    },
+    {
+      "name": "golang-src",
+      "epoch": "0",
+      "version": "1.20.12",
+      "release": "2.0.1.module+an8.9.0+11177+e448c927"
+    },
+    {
+      "name": "golang-tests",
+      "epoch": "0",
+      "version": "1.20.12",
+      "release": "2.0.1.module+an8.9.0+11177+e448c927"
+    }
+  ]
+}

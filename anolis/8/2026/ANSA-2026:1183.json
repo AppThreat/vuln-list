@@ -1,0 +1,161 @@
+{
+  "id": "ANSA-2026:1183",
+  "title": "ANSA-2026:1183: abrt security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-08-18",
+  "updated": "2026-08-18 17:19:31",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-54228:\nA time-of-check time-of-use (TOCTOU) race condition was found in the abrt-dbus D-Bus service's SetElement method. Between dump directory creation and post-create event execution, any local user can call SetElement to write arbitrary text files into the root-owned dump directory, bypassing package validation and allowing crashes of unpackaged binaries to survive post-create processing.\n\nCVE-2026-54229:\nA race condition was found in the abrt-dbus D-Bus service's ChownProblemDir method. ChownProblemDir opens the dump directory with DD_OPEN_READONLY and calls dd_chown to change ownership of all files to the caller's uid, succeeding even while post-create event handlers hold a write lock. This allows an attacker to gain filesystem-level control of the dump directory while privileged event scripts are still running.\n\nCVE-2026-54230:\nA symlink following vulnerability was found in the ABRT post-create event handler scripts in libreport. Event scripts write output files using shell redirections without the O_NOFOLLOW flag. If the target file is replaced with a symlink, the shell process running as root follows the symlink and writes content to the symlink target, allowing arbitrary file overwrites on the system.\n\nCVE-2026-54231:\nA content injection vulnerability was found in the ABRT post-create event handler scripts in libreport. The event script queries the systemd journal for log entries matching the crashed process and writes the results to files in the dump directory without sanitizing embedded control characters. A local user can inject arbitrary content into the journal output by embedding newline characters in syslog messages, controlling the content that root writes to dump directory files.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-54228",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-54229",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-54230",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-54231",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "abrt",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-addon-ccpp",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-addon-coredump-helper",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-addon-kerneloops",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-addon-pstoreoops",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-addon-vmcore",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-addon-xorg",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-cli",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-cli-ng",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-console-notification",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-dbus",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-desktop",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-gui",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-gui-libs",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-libs",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-plugin-machine-id",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-retrace-client",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "abrt-tui",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "python3-abrt",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "python3-abrt-addon",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "python3-abrt-container-addon",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "python3-abrt-doc",
+      "epoch": "0",
+      "version": "2.10.9",
+      "release": "26.0.1.an8"
+    }
+  ]
+}

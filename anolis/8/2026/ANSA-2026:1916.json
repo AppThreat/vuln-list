@@ -1,0 +1,77 @@
+{
+  "id": "ANSA-2026:1916",
+  "title": "ANSA-2026:1916: 389-ds:1.4 security update (Critical)",
+  "product": "Anolis 8",
+  "issued": "2026-12-09",
+  "updated": "2026-12-09 13:49:18",
+  "severity": "Critical",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-115422:\nA flaw was found in 389 Directory Server. The Virtual List View (VLV) candidate-list construction evaluates LDAP search filters without enforcing attribute access controls, then publishes the resulting candidate count in the VLV response control. A client permitted to issue VLV requests can submit chosen ordering assertions against protected attributes and observe changes in contentCount, disclosing protected attribute values without read or search permission on those attributes.\n\nCVE-2026-118469:\nA flaw was found in 389 Directory Server. The Virtual List View (VLV) request control's beforeCount field is not validated to be within its documented non-negative range. A VLV request using the byIndex option with a negative beforeCount value causes an integer underflow when the server computes the result window size, leading to an attempted oversized memory allocation and denial of service.\n\nCVE-2026-118472:\nA flaw was found in 389 Directory Server. A missing validation check in the Virtual List View (VLV) byValue candidate-trimming logic allows a search request that combines a server-side sort control naming an incompatible ordering rule with a VLV byValue request to crash the server via a NULL pointer dereference, resulting in denial of service.\n\nCVE-2026-119584:\nA memory leak was found in 389 Directory Server (389-ds-base). When processing an LDAP SearchRequest whose SubstringFilter contains a duplicate initial component, a duplicate final component, or a substring component with an unrecognized tag, the server's filter parser fails to release the associated memory before rejecting the request. A remote attacker who can reach the LDAP service, without needing to authenticate, can repeatedly send such malformed requests to exhaust server memory, resulting in a denial of service.\n\nCVE-2026-78701:\nA flaw was found in 389-ds-base. A remote, authenticated attacker could exploit a vulnerability in the Simple Authentication and Security Layer (SASL) UNBIND process. By sending a specially crafted request, the attacker can cause a connection to stall, leading to resource exhaustion and a Denial of Service (DoS) for the server.\n\nCVE-2026-86344:\nA flaw was found in 389-ds-base. An unauthenticated remote attacker can send a complete LDAP operation followed by the first bytes of an incomplete LDAPMessage on the same connection, causing the server to hand that connection to a second worker thread before the first worker's result is flushed. The second worker blocks until nsslapd-ioblocktimeout while holding the connection mutex, preventing delivery of the completed operation's result. Repeating this across a small number of connections proportional to the configured worker-thread pool size exhausts the entire pool under default configuration, denying service to all clients (anonymous and authenticated, plaintext and TLS) for as long as the attacker maintains the connections.\n\nCVE-2026-86345:\nA flaw was found in 389-ds-base. The server does not discard plaintext bytes already buffered from a client connection when negotiating StartTLS, allowing an on-path attacker to inject a crafted LDAP message that is processed after the TLS upgrade and whose response is delivered to the client in place of the client's own pending operation's response, due to messageID collision. This can cause a client application to treat a failed authentication (bind) attempt as successful.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-115422",
+      "cvss3": "9.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-118469",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-118472",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-119584",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-78701",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-86344",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-86345",
+      "cvss3": "9.0/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "389-ds-base",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "30.0.1.module+an8.10.0+11583+8795bffe"
+    },
+    {
+      "name": "389-ds-base-devel",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "30.0.1.module+an8.10.0+11583+8795bffe"
+    },
+    {
+      "name": "389-ds-base-legacy-tools",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "30.0.1.module+an8.10.0+11583+8795bffe"
+    },
+    {
+      "name": "389-ds-base-libs",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "30.0.1.module+an8.10.0+11583+8795bffe"
+    },
+    {
+      "name": "389-ds-base-snmp",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "30.0.1.module+an8.10.0+11583+8795bffe"
+    },
+    {
+      "name": "python3-lib389",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "30.0.1.module+an8.10.0+11583+8795bffe"
+    }
+  ]
+}

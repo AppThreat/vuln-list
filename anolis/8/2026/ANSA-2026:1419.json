@@ -1,0 +1,65 @@
+{
+  "id": "ANSA-2026:1419",
+  "title": "ANSA-2026:1419: freerdp security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-09-23",
+  "updated": "2026-09-23 13:29:32",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-55194:\nFreeRDP is a free implementation of the Remote Desktop Protocol. Prior to 3.27.0, rpc_client_recv_fragment in libfreerdp/core/gateway/rpc_client.c ensures the response reassembly stream capacity using only the server-declared alloc_hint rather than the actual StubLength about to be written. A malicious TS Gateway can send a PTYPE_RESPONSE with a small alloc_hint and a much larger frag_length, causing Stream_Write to copy attacker-controlled stub data beyond the 4096-byte pdu-\u003es buffer. This can crash the client and may permit code execution through heap corruption. This issue is fixed in version 3.27.0.\n\nCVE-2026-67288:\nFreeRDP before 3.29.0 contains a null pointer dereference vulnerability in smartcard cache request decoders that accept NULL NDR pointers for LookupName in SCARD_IOCTL_READCACHEA and SCARD_IOCTL_WRITECACHEA operations. When smartcard emulation is enabled, attackers can send crafted smartcard cache requests with NULL lookup-name pointers to trigger strlen() on a null pointer, causing client process termination.\n\nCVE-2026-67291:\nFreeRDP before 3.29.0 (affected versions \u003c= 3.28.0) contains a heap out-of-bounds read in update_process_glyph_fragments()/glyph_cache_fragment_put() in libfreerdp/cache/glyph.c. When handling a GLYPH_FRAGMENT_ADD update, the code reads a one-byte server-controlled declared fragment size but does not verify it fits within the remaining received buffer before allocating and copying that many bytes. A malicious RDP server can send a short fragment with an oversized declared size, causing the client to read beyond the allocated buffer, resulting in an out-of-bounds read and client crash.\n\nCVE-2026-67301:\nFreeRDP before 3.29.0 contains out-of-bounds read vulnerabilities in the async update message proxy for the PolygonSC and PolygonCB primary drawing orders. When AsyncUpdate is enabled (e.g., xfreerdp /async-update), update_message_PolygonSC() and update_message_PolygonCB() allocate a fresh points array but copy point data from the address of the order structure instead of from polygonSC-\u003epoints / polygonCB-\u003epoints, resulting in a client-side out-of-bounds read. A malicious or compromised RDP server sending crafted PolygonSC/PolygonCB update orders can trigger memory disclosure or a client crash.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-55194",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-67288",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-67291",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-67301",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "freerdp",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "12.0.1.an8"
+    },
+    {
+      "name": "freerdp-devel",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "12.0.1.an8"
+    },
+    {
+      "name": "freerdp-doc",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "12.0.1.an8"
+    },
+    {
+      "name": "freerdp-libs",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "12.0.1.an8"
+    },
+    {
+      "name": "libwinpr",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "12.0.1.an8"
+    },
+    {
+      "name": "libwinpr-devel",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "12.0.1.an8"
+    }
+  ]
+}

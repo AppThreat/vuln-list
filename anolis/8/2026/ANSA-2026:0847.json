@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:0847",
+  "title": "ANSA-2026:0847: postgresql-jdbc  security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-06-12",
+  "updated": "2026-06-12 17:51:31",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-42198:\npgjdbc is an open source postgresql JDBC Driver. From version 42.2.0 to before version 42.7.11, pgjdbc is vulnerable to a client-side denial of service during SCRAM-SHA-256 authentication. A malicious server can instruct the driver to perform SCRAM authentication with a very large iteration count. With a large enough value, the client spends an unbounded amount of CPU time inside PBKDF2 before authentication can fail. A single attempt ties up a CPU core. Repeated or concurrent attempts exhaust client CPU and can wedge connection pools. In affected versions, loginTimeout did not fully mitigate this problem. When loginTimeout expired, the caller could stop waiting, but the worker thread performing the connection attempt could continue running and burning CPU inside the SCRAM PBKDF2 computation. This issue has been patched in version 42.7.11.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-42198",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "postgresql-jdbc",
+      "epoch": "0",
+      "version": "42.2.14",
+      "release": "4.an8"
+    },
+    {
+      "name": "postgresql-jdbc-javadoc",
+      "epoch": "0",
+      "version": "42.2.14",
+      "release": "4.an8"
+    }
+  ]
+}

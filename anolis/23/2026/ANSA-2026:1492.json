@@ -1,0 +1,71 @@
+{
+  "id": "ANSA-2026:1492",
+  "title": "ANSA-2026:1492: python3.11 security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-10-14",
+  "updated": "2026-10-14 14:02:12",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-19553:\nssl.SSLContext.wrap_bio() didn't require the server_hostname argument\nto not be None if ssl.SSLContext.check_hostname was set. Due to a\nmissing parameter check in SSLObject, if the server_hostname argument\nisn't supplied then hostname verification would be silently skipped.\nThis defect could lead to programs where certificate hostname verification\n*appeared* to be succeeding with SSLContext.check_hostname = True and no\nValueError being raised due to misconfiguration.\nIf the program passes a server_hostname value that isn't an empty string\nor None to any of these APIs then certificate hostname verification\nproceeds as expected and the program is not affected by this vulnerability.\nMitigating this vulnerability doesn't require updating Python or applying\nthe patch. To mitigate, pass a valid non-None and non-empty\nserver_hostname value to SSLContext.wrap_bio(),\nasyncio.create_connection(), or asyncio.loop.start_tls() and\ncertificate hostname verification will proceed as expected. Upgrading to\nthe latest version of Python or applying the patch only changes the\nbehavior from silently skipping hostname verification to raising a\nValueError, similar to SSLContext.wrap_socket(), when server_hostname\nisn't supplied.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-19553",
+      "cvss3": "7.4/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "python-unversioned-command",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "33.an23"
+    },
+    {
+      "name": "python3",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "33.an23"
+    },
+    {
+      "name": "python3-debug",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "33.an23"
+    },
+    {
+      "name": "python3-devel",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "33.an23"
+    },
+    {
+      "name": "python3-idle",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "33.an23"
+    },
+    {
+      "name": "python3-libs",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "33.an23"
+    },
+    {
+      "name": "python3-test",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "33.an23"
+    },
+    {
+      "name": "python3-tkinter",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "33.an23"
+    },
+    {
+      "name": "python3.11",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "33.an23"
+    }
+  ]
+}

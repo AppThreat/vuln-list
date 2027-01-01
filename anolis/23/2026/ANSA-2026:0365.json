@@ -1,0 +1,79 @@
+{
+  "id": "ANSA-2026:0365",
+  "title": "ANSA-2026:0365: python3.11 security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-03-27",
+  "updated": "2026-03-27 15:45:56",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2025-12781:\nWhen passing data to the b64decode(), standard_b64decode(), and urlsafe_b64decode() functions in the \"base64\" module the characters \"+/\" will always be accepted, regardless of the value of \"altchars\" parameter, typically used to establish an \"alternative base64 alphabet\" such as the URL safe alphabet. This behavior matches what is recommended in earlier base64 RFCs, but newer RFCs now recommend either dropping characters outside the specified base64 alphabet or raising an error. The old behavior has the possibility of causing data integrity issues.\nThis behavior can only be insecure if your application uses an alternate base64 alphabet (without \"+/\"). If your application does not use the \"altchars\" parameter or the urlsafe_b64decode() function, then your application does not use an alternative base64 alphabet.\nThe attached patches DOES NOT make the base64-decode behavior raise an error, as this would be a change in behavior and break existing programs. Instead, the patch deprecates the behavior which will be replaced with the newly recommended behavior in a future version of Python. Users are recommended to mitigate by verifying user-controlled inputs match the base64 \nalphabet they are expecting or verify that their application would not be \naffected if the b64decode() functions accepted \"+\" or \"/\" outside of altchars.\n\nCVE-2026-3644:\nThe fix for CVE-2026-0672, which rejected control characters in http.cookies.Morsel, was incomplete. The Morsel.update(), |= operator, and unpickling paths were not patched, allowing control characters to bypass input validation. Additionally, BaseCookie.js_output() lacked the output validation applied to BaseCookie.output().\n\nCVE-2026-4519:\nThe webbrowser.open() API would accept leading dashes in the URL which \ncould be handled as command line options for certain web browsers. New \nbehavior rejects leading dashes. Users are recommended to sanitize URLs \nprior to passing to webbrowser.open().\n  ",
+  "cves": [
+    {
+      "id": "CVE-2025-12781",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-3644",
+      "cvss3": "5.4/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-4519",
+      "cvss3": "7.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "python-unversioned-command",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "19.an23"
+    },
+    {
+      "name": "python3",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "19.an23"
+    },
+    {
+      "name": "python3-debug",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "19.an23"
+    },
+    {
+      "name": "python3-devel",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "19.an23"
+    },
+    {
+      "name": "python3-idle",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "19.an23"
+    },
+    {
+      "name": "python3-libs",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "19.an23"
+    },
+    {
+      "name": "python3-test",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "19.an23"
+    },
+    {
+      "name": "python3-tkinter",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "19.an23"
+    },
+    {
+      "name": "python3.11",
+      "epoch": "0",
+      "version": "3.11.6",
+      "release": "19.an23"
+    }
+  ]
+}

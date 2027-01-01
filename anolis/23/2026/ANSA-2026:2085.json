@@ -1,0 +1,87 @@
+{
+  "id": "ANSA-2026:2085",
+  "title": "ANSA-2026:2085: kernel security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-12-22",
+  "updated": "2026-12-22 17:16:50",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-98260:\nIn the Linux kernel, the following vulnerability has been resolved: exec: Cleanup POSIX timers right after de_thread() A per-thread CPU timer holds a reference to the PID of the thread it is attached to and, while it is armed, its node is queued in that thread's posix_cputimers. The task is looked up by that PID. When a non-leader thread exec()s, de_thread() changes which task owns that PID. pid_task(timer-\u003eit.cpu.pid, PIDTYPE_PID) then returns NULL, but the node is still queued on tsk, which is alive. timer_lock_sighand() takes a failed lookup to mean that the node is already dequeued, so it has nothing to undo. begin_new_exec() calls posix_cpu_timers_exit(me) right after exec_task_namespaces() and that removes the leftover node, so the state normally stays invisible. But bprm-\u003epoint_of_no_return is set before de_thread(), so if unshare_files(), set_mm_exe_file(), exec_mmap() or exec_task_namespaces() fails, the task dies before it gets there. exit_itimers() then frees the k_itimer while its node is still queued, and reaping tsk later erases that freed node from the rbtree. In short: the non-leader thread B the parent timer_create(CLOCK_THREAD_CPUTIME_ID) timer_settime() arm_timer() // the node is queued on B execve() de_thread(B) exchange_tids(B, leader) // B's PID now belongs to the leader release_task(leader) __exit_signal(leader) posix_cpu_timers_exit(leader) // cleans leader's queue, not B's __unhash_process(leader) // that PID has no task anymore exec_mmap() mmap_read_lock_killable(old_mm) kill(B, SIGKILL) // -EINTR get_signal() do_exit() exit_itimers() posix_timer_delete() posix_cpu_timer_del() posix_timer_unhash_and_free() // freed while still queued wait4() release_task(B) posix_cpu_timers_exit(B) cleanup_timerqueue() timerqueue_del() // use-after-free Move the POSIX timer cleanup right after de_thread() before any of the later failure conditions brings the task into do_exit(). [ tglx: Move the cleanup right after de_thread() ]\n\nCVE-2026-64560:\nIn the Linux kernel, the following vulnerability has been resolved:\nposix-cpu-timers: Prevent UAF caused by non-leader exec() race\nWongi and Jungwoo decoded and reported a non-leader exec() related race\nwhich can result in an UAF:\nsys_timer_delete()exec()\nposix_cpu_timer_del()\n// Observes old leader\np = pid_task(pid, pid_type);de_thread()\nswitch_leader();\nrelease_task(old_leader)\n__exit_signal(old_leader)\nsighand = lock(old_leader, sighand);\nposix_cpu_timers*_exit();\nsighand = lock_task_sighand(p)      unhash_task(old_leader);\nsh = lock(p, sighand)          old_leader-\u003esighand = NULL;\nunlock(sighand);\n(p-\u003esighand == NULL)\nunlock(sh)\nreturn NULL;\n// Returns without action\nif(!sighand)\nreturn 0;\nfree_posix_timer();\nThis is \"harmless\" unless the deleted timer was armed and enqueued in\np-\u003esignal because on exec() a TGID targeted timer is inherited.\nAs sys_timer_delete() freed the underlying posix timer object\nrun_posix_cpu_timers() or any timerqueue related add/delete operations on\nother timers will access the freed object's timerqueue node, which results\nin an UAF.\nThere is a similar problem vs. posix_cpu_timer_set(). For regular posix\ntimers it just transiently returns -ESRCH to user space, but for the use\ncase in do_cpu_nanosleep() it's the same UAF just that the k_itimer is\nallocated on the stack.\nAlso posix_cpu_timer_rearm() fails to rearm the timer, which means it stops\nto expire.\nWhile debating solutions Frederic pointed out another problem:\nposix_cpu_timer_del(tmr)\n__exit_signal(p)\nposix_cpu_timers*_exit(p);\nunhash_task(p);\np-\u003esighand = NULL;\nsh = lock_task_sighand(p)\nsighand = p-\u003esighand;\nif (!sighand)\nreturn NULL;\nlock(sighand);\nif (!sh)\nWARN_ON_ONCE(timer_queued(tmr));\nOn weakly ordered architectures it is not guaranteed that\nposix_cpu_timer_del() will observe the stores in posix_cpu_timers*_exit()\nwhen p-\u003esighand is observed as NULL, which means the WARN() can be a false\npositive.\nSolve these issues by:\n1) Changing the store in __exit_signal() to smp_store_release().\n2) Adding a smp_acquire__after_ctrl_dep() into the !sighand path\nof lock_task_sighand().\n3) Creating a helper function for looking up the task and locking sighand\nwhich does not return when sighand == NULL. Instead it retries the\ntask lookup and only if that fails it gives up.\n4) Using that helper in the three affected functions.\n#1/#2 ensures that the reader side which observes sighand == NULL also\nobserves all preceeding stores, i.e. the stores in posix_cpu_timers*_exit()\nand the ones in unhash_task().\n#3 ensures that the above described non-leader exec() situation is handled\ngracefully. When the task lookup returns the old leader, but sighand ==\nNULL then it retries. In the non-leader exec() case the subsequent task\nlookup will observe the new leader due to #1/#2. In normal exit() scenarios\nthe subsequent lookup fails.\nWhen the task lookup fails, the function also checks whether the timer is\nstill enqueued and issues a warning if that's the case. Unfortunately there\nis nothing which can be done about it, but as the task is already not\nlonger visible the timer should not be accessed anymore. This check also\nrequires memory ordering, which is not provided when the first lookup\nfails. To achieve that the check is preceeded by a smp_rmb() which pairs\nwith the smp_wmb() in write_seqlock() in __exit_signal(). That ensures that\nthe stores in posix_cpu_timers*_exit() are visible.\nThe history of the non-leader exec() issue goes back to the early days of\nposix CPU timers, which stored a pointer to the group leader task in the\ntimer. That obviously fails when a non-leader exec() switches the leader.\ncommit e0a70217107e (\"posix-cpu-timers: workaround to suppress the problems\nwith mt exec\") added a temporary workaround for that in 2010 which surv\n---truncated---\nA flaw was found in the Linux kernel's CPU timer functionality. A race condition, which is a timing issue between different operations, can occur when a process attempts to delete a timer while another operation is still trying to access it. This can lead to a Use-After-Free (UAF) vulnerability, where the system tries to use memory that has already been released. Such a vulnerability could potentially be exploited by a local attacker to cause system instability or lead to a denial of service.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-64560",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-98260",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.2.an23"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.2.an23"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.2.an23"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.2.an23"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.2.an23"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.2.an23"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.2.an23"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.2.an23"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.2.an23"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.2.an23"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "6.6.102",
+      "release": "9.2.an23"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "ANSA-2026:1508",
+  "title": "ANSA-2026:1508: cockpit security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-10-14",
+  "updated": "2026-10-14 14:19:14",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2025-13465:\nLodash versions 4.0.0 through 4.17.22 are vulnerable to prototype pollution in the _.unset and _.omit functions. An attacker can pass crafted paths which cause Lodash to delete methods from global prototypes.\nThe issue permits deletion of properties but does not allow overwriting their original behavior.\nThis issue is patched on 4.17.23\n\nCVE-2026-4800:\nImpact:\nThe fix for CVE-2021-23337 (https://github.com/advisories/GHSA-35jh-r3h4-6jhm) added validation for the variable option in _.template but did not apply the same validation to options.imports key names. Both paths flow into the same Function() constructor sink.\nWhen an application passes untrusted input as options.imports key names, an attacker can inject default-parameter expressions that execute arbitrary code at template compilation time.\nAdditionally, _.template uses assignInWith to merge imports, which enumerates inherited properties via for..in. If Object.prototype has been polluted by any other vector, the polluted keys are copied into the imports object and passed to Function().\nPatches:\nUsers should upgrade to version 4.18.0.\nWorkarounds:\nDo not pass untrusted input as key names in options.imports. Only use developer-controlled, static key names.\n\nCVE-2026-91142:\nA flaw was found in Cockpit. An integer overflow vulnerability in the `do_lastlog()` function, specifically in the offset calculation for `lastlog` entries on ILP32 (Integer, Long, Pointer 32-bit) builds, can be exploited. A low-privileged authenticated user with a specially provisioned large User ID (UID) can cause the computed offset to wrap around. This allows the user to perform unauthorized reads and writes to other users' `lastlog` records, potentially disclosing or altering sensitive login accounting information.\n\nCVE-2026-91149:\nA flaw was found in Cockpit. An unauthenticated remote attacker can exploit this vulnerability by initiating and sustaining numerous simultaneous connections to the `cockpit-tls` service. This forces the service to create an unbounded number of detached threads, consuming system resources such as memory and file descriptors. The primary consequence is a denial of service (DoS), leading to degradation or complete unavailability of the Cockpit service for legitimate users.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2025-13465",
+      "cvss3": "8.2/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-4800",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-91142",
+      "cvss3": "3.6/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-91149",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "cockpit",
+      "epoch": "0",
+      "version": "369",
+      "release": "1.an23"
+    },
+    {
+      "name": "cockpit-bridge",
+      "epoch": "0",
+      "version": "369",
+      "release": "1.an23"
+    },
+    {
+      "name": "cockpit-doc",
+      "epoch": "0",
+      "version": "369",
+      "release": "1.an23"
+    },
+    {
+      "name": "cockpit-kdump",
+      "epoch": "0",
+      "version": "369",
+      "release": "1.an23"
+    },
+    {
+      "name": "cockpit-networkmanager",
+      "epoch": "0",
+      "version": "369",
+      "release": "1.an23"
+    },
+    {
+      "name": "cockpit-packagekit",
+      "epoch": "0",
+      "version": "369",
+      "release": "1.an23"
+    },
+    {
+      "name": "cockpit-selinux",
+      "epoch": "0",
+      "version": "369",
+      "release": "1.an23"
+    },
+    {
+      "name": "cockpit-sosreport",
+      "epoch": "0",
+      "version": "369",
+      "release": "1.an23"
+    },
+    {
+      "name": "cockpit-storaged",
+      "epoch": "0",
+      "version": "369",
+      "release": "1.an23"
+    },
+    {
+      "name": "cockpit-system",
+      "epoch": "0",
+      "version": "369",
+      "release": "1.an23"
+    },
+    {
+      "name": "cockpit-ws",
+      "epoch": "0",
+      "version": "369",
+      "release": "1.an23"
+    },
+    {
+      "name": "cockpit-ws-selinux",
+      "epoch": "0",
+      "version": "369",
+      "release": "1.an23"
+    }
+  ]
+}

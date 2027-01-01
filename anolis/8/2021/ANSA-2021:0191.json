@@ -1,0 +1,41 @@
+{
+  "id": "ANSA-2021:0191",
+  "title": "ANSA-2021:0191: curl security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2021-11-08",
+  "updated": "2021-11-08 10:57:15",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2021-22946:\nA user can tell curl \u0026gt;= 7.20.0 and \u0026lt;= 7.78.0 to require a successful upgrade to TLS when speaking to an IMAP, POP3 or FTP server (`--ssl-reqd` on the command line or`CURLOPT_USE_SSL` set to `CURLUSESSL_CONTROL` or `CURLUSESSL_ALL` withlibcurl). This requirement could be bypassed if the server would return a properly crafted but perfectly legitimate response.This flaw would then make curl silently continue its operations **withoutTLS** contrary to the instructions and expectations, exposing possibly sensitive data in clear text over the network.\n\nCVE-2021-22947:\nWhen curl \u0026gt;= 7.20.0 and \u0026lt;= 7.78.0 connects to an IMAP or POP3 server to retrieve data using STARTTLS to upgrade to TLS security, the server can respond and send back multiple responses at once that curl caches. curl would then upgrade to TLS but not flush the in-queue of cached responses but instead continue using and trustingthe responses it got *before* the TLS handshake as if they were authenticated.Using this flaw, it allows a Man-In-The-Middle attacker to first inject the fake responses, then pass-through the TLS traffic from the legitimate server and trick curl into sending data back to the user thinking the attacker's injected data comes from the TLS-protected server.",
+  "cves": [
+    {
+      "id": "CVE-2021-22946",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2021-22947",
+      "cvss3": "6.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "curl",
+      "version": "7.61.1",
+      "release": "18.an8_4.2"
+    },
+    {
+      "name": "libcurl",
+      "version": "7.61.1",
+      "release": "18.an8_4.2"
+    },
+    {
+      "name": "libcurl-devel",
+      "version": "7.61.1",
+      "release": "18.an8_4.2"
+    },
+    {
+      "name": "libcurl-minimal",
+      "version": "7.61.1",
+      "release": "18.an8_4.2"
+    }
+  ]
+}

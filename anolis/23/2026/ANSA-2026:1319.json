@@ -1,0 +1,37 @@
+{
+  "id": "ANSA-2026:1319",
+  "title": "ANSA-2026:1319: haproxy security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-09-20",
+  "updated": "2026-09-20 12:44:14",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-33555:\nAn issue was discovered in HAProxy before 3.3.6. The HTTP/3 parser does not check that the received body length matches a previously announced content-length when the stream is closed via a frame with an empty payload. This can cause desynchronization issues with the backend server and could be used for request smuggling. The earliest affected version is 2.6.\n\nCVE-2026-55203:\nHAProxy through 3.4.0, fixed in commit 5985276, contains an integer overflow vulnerability in the fcgi_conn structure's drl field that allows buffer misparse as new FCGI record headers. When contentLength is 65535 and paddingLength is 1 or more, the drl field wraps to 0, causing incorrect record consumption and allowing malicious FastCGI backends to desynchronize the FCGI framing parser, potentially causing request routing errors, response smuggling, or memory safety issues.\n\nCVE-2026-55204:\nHAProxy through  3.4.0, fixed in commit 9a6d1fe, contains a null pointer dereference vulnerability in hpack_dht_insert() within src/hpack-tbl.c that fails to validate the return value of hpack_dht_defrag() when the memory pool is exhausted. An attacker can trigger HPACK dynamic table insertions under memory pressure to dereference a NULL pointer and crash HAProxy worker processes, causing denial of service.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-33555",
+      "cvss3": "4.0/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-55203",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-55204",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "haproxy",
+      "epoch": "0",
+      "version": "3.2.0",
+      "release": "4.an23"
+    },
+    {
+      "name": "haproxy-doc",
+      "epoch": "0",
+      "version": "3.2.0",
+      "release": "4.an23"
+    }
+  ]
+}

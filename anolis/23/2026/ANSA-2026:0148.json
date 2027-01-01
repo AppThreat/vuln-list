@@ -1,0 +1,47 @@
+{
+  "id": "ANSA-2026:0148",
+  "title": "ANSA-2026:0148: openssl security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-02-06",
+  "updated": "2026-02-06 16:12:43",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2025-15467:\nIssue summary: Parsing CMS AuthEnvelopedData message with maliciously\ncrafted AEAD parameters can trigger a stack buffer overflow.\nImpact summary: A stack buffer overflow may lead to a crash, causing Denial\nof Service, or potentially remote code execution.\nWhen parsing CMS AuthEnvelopedData structures that use AEAD ciphers such as\nAES-GCM, the IV (Initialization Vector) encoded in the ASN.1 parameters is\ncopied into a fixed-size stack buffer without verifying that its length fits\nthe destination. An attacker can supply a crafted CMS message with an\noversized IV, causing a stack-based out-of-bounds write before any\nauthentication or tag verification occurs.\nApplications and services that parse untrusted CMS or PKCS#7 content using\nAEAD ciphers (e.g., S/MIME AuthEnvelopedData with AES-GCM) are vulnerable.\nBecause the overflow occurs prior to authentication, no valid key material\nis required to trigger it. While exploitability to remote code execution\ndepends on platform and toolchain mitigations, the stack-based write\nprimitive represents a severe risk.\nThe FIPS modules in 3.6, 3.5, 3.4, 3.3 and 3.0 are not affected by this\nissue, as the CMS implementation is outside the OpenSSL FIPS module\nboundary.\nOpenSSL 3.6, 3.5, 3.4, 3.3 and 3.0 are vulnerable to this issue.\nOpenSSL 1.1.1 and 1.0.2 are not affected by this issue.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2025-15467",
+      "cvss3": "9.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "openssl",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "openssl-devel",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "openssl-doc",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "openssl-libs",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "openssl-perl",
+      "epoch": "1",
+      "version": "3.0.12",
+      "release": "17.an23"
+    }
+  ]
+}

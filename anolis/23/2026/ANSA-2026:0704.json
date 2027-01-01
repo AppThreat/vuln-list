@@ -1,0 +1,57 @@
+{
+  "id": "ANSA-2026:0704",
+  "title": "ANSA-2026:0704: dnsmasq security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-05-20",
+  "updated": "2026-05-20 13:37:28",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-2291:\ndnsmasqs extract_name() function can be abused to cause a heap buffer overflow, allowing an attacker to inject false DNS cache entries, which could result in DNS lookups to redirect to an attacker-controlled IP address, or to cause a DoS.\n\nCVE-2026-4891:\nA heap out-of-bounds read vulnerability was discovered in dnsmasq's DNSSEC validation. When processing RRSIG records, dnsmasq calculates the signature length by subtracting the fixed field size from the record's declared data length. A crafted RRSIG record with a data length smaller than the fixed fields causes this calculation to underflow, potentially resulting in an out-of-bounds read and process crash.\n\nCVE-2026-4892:\nA heap buffer overflow was discovered in dnsmasq's DHCP script helper process. When processing DHCPv6 client identifiers (CLIDs), the helper hex-encodes the raw CLID bytes into a fixed-size buffer without length validation. Since DHCPv6 CLIDs can be up to 65,535 bytes, a crafted DHCPv6 packet can overflow the buffer with attacker-controlled content. The helper process runs with root privileges.\n\nCVE-2026-4893:\nA validation bypass was discovered in dnsmasq's RFC 7871 client subnet (ECS) handling. When verifying ECS source information in DNS responses, dnsmasq passes the OPT record length instead of the full packet length to the validation function.This causes all internal bounds checks to fail, completely bypassing ECS source validation and allowing an attacker to spoof client subnet information.\n\nCVE-2026-5172:\nA buffer overflow in dnsmasq’s extract_addresses() function allows an attacker to trigger a heap out-of-bounds read and crash by exploiting a malformed DNS response, enabling extract_name() to advance the pointer past the record’s end.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-2291",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-4891",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-4892",
+      "cvss3": "8.8/CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-4893",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-5172",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "dnsmasq",
+      "epoch": "0",
+      "version": "2.90",
+      "release": "2.an23"
+    },
+    {
+      "name": "dnsmasq-doc",
+      "epoch": "0",
+      "version": "2.90",
+      "release": "2.an23"
+    },
+    {
+      "name": "dnsmasq-langpack",
+      "epoch": "0",
+      "version": "2.90",
+      "release": "2.an23"
+    },
+    {
+      "name": "dnsmasq-utils",
+      "epoch": "0",
+      "version": "2.90",
+      "release": "2.an23"
+    }
+  ]
+}

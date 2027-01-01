@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:1186",
+  "title": "ANSA-2026:1186: perl-Cpanel-JSON-XS security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-08-21",
+  "updated": "2026-08-21 15:47:21",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-9334:\nCpanel::JSON::XS versions before 4.41 for Perl allow type confusion via duplicate object keys when dupkeys_as_arrayref is enabled. decode_hv() collapses duplicate object keys into an array reference under dupkeys_as_arrayref. The branch reached for a duplicate key tests SvTYPE (old_value) != SVt_RV \u0026\u0026 SvTYPE (SvRV (old_value)) != SVt_PVAV, which evaluates SvRV(old_value) before establishing that old_value is a reference. When the existing value is a plain scalar rather than an array reference, a non-reference scalar is dereferenced as a reference. A caller decoding untrusted JSON with dupkeys_as_arrayref enabled is crashed, and the incompatible access follows a pointer taken from attacker controlled scalar contents.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-9334",
+      "cvss3": "7.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-Cpanel-JSON-XS",
+      "epoch": "0",
+      "version": "4.40",
+      "release": "2.an23"
+    },
+    {
+      "name": "perl-Cpanel-JSON-XS-doc",
+      "epoch": "0",
+      "version": "4.40",
+      "release": "2.an23"
+    }
+  ]
+}

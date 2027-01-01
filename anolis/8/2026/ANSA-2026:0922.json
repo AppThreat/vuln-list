@@ -1,0 +1,53 @@
+{
+  "id": "ANSA-2026:0922",
+  "title": "ANSA-2026:0922: evince  security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-07-03",
+  "updated": "2026-07-03 15:35:38",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-46529:\nAtril Document Viewer is the default document reader of the MATE desktop environment for Linux. A single-click remote code execution vulnerability in versions prior to 1.26.3 and 1.28.4 allows an attacker to achieve arbitrary code execution as the user by tricking them into clicking a link inside a malicious PDF document. The PDF can be packaged as a polyglot file that is simultaneously a valid PDF and a valid ELF shared library, making the attack a single-file, single-click, configuration-independent RCE on stock atril installations. The root cause is `shell/ev-application.c:ev_spawn`, which builds a command line from attacker-controlled PDF link-destination fields without applying `g_shell_quote`. The cmdline is then handed to `g_app_info_create_from_commandline`, which shell-parses it back into argv — splitting any embedded `--gtk-module=PATH` into a separate argv element. GTK then `dlopen()`s the path during init, running any `__attribute__((constructor))` it finds. Versions 1.26.3 and 1.28.4 contain a patch for the issue. This is the same defect class as CVE-2023-51698 (CBT `--checkpoint-action` injection in `comics-document.c`, fixed in 1.6.2) but in a different code path (`shell/ev-application.c`) that the original patch did not touch.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-46529",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "evince",
+      "epoch": "0",
+      "version": "40.5",
+      "release": "4.an8.1"
+    },
+    {
+      "name": "evince-devel",
+      "epoch": "0",
+      "version": "40.5",
+      "release": "4.an8.1"
+    },
+    {
+      "name": "evince-libs",
+      "epoch": "0",
+      "version": "40.5",
+      "release": "4.an8.1"
+    },
+    {
+      "name": "evince-nautilus",
+      "epoch": "0",
+      "version": "40.5",
+      "release": "4.an8.1"
+    },
+    {
+      "name": "evince-previewer",
+      "epoch": "0",
+      "version": "40.5",
+      "release": "4.an8.1"
+    },
+    {
+      "name": "evince-thumbnailer",
+      "epoch": "0",
+      "version": "40.5",
+      "release": "4.an8.1"
+    }
+  ]
+}

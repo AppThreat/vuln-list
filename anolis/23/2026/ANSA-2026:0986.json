@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:0986",
+  "title": "ANSA-2026:0986: wpa_supplicant security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-07-17",
+  "updated": "2026-07-17 17:48:48",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-58374:\nIn hostapd before 2.12, a missing bounds check in AP-mode Wi-Fi 7 (IEEE 802.11be) Multi-Link Operation (MLO) association request processing allows an unauthenticated attacker within wireless range to send a crafted management frame containing a malformed Multi-Link Element or Per-STA Profile subelement. In hostapd_process_ml_assoc_req() in src/ap/ieee802_11_eht.c, the received link_id field can be parsed as value 15, but the corresponding links[] storage only has valid entries for lower link IDs (0 through 14). This causes an out-of-bounds write / small memory corruption during association processing before the 4-way handshake. The attack does not require network credentials, prior authentication, or user interaction. The confirmed practical impact is denial of service through hostapd process termination. This affects hostapd v2.11 and newer development snapshots before v2.12 when built with CONFIG_IEEE80211BE enabled. The issue is fixed in hostapd v2.12 and the upstream 2026-1 fixes.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-58374",
+      "cvss3": "7.1/CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "wpa_supplicant",
+      "epoch": "1",
+      "version": "2.11",
+      "release": "2.an23"
+    },
+    {
+      "name": "wpa_supplicant-doc",
+      "epoch": "1",
+      "version": "2.11",
+      "release": "2.an23"
+    }
+  ]
+}

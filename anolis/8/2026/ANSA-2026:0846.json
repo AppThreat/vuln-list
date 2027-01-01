@@ -1,0 +1,45 @@
+{
+  "id": "ANSA-2026:0846",
+  "title": "ANSA-2026:0846: unbound  security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-06-12",
+  "updated": "2026-06-12 17:49:06",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-42944:\nNLnet Labs Unbound 1.14.0 up to and including version 1.25.0 has a vulnerability that results in heap overflow when encoding multiple NSID and/or DNS Cookie EDNS and/or EDNS Padding options in the reply packet. The relevant options ('nsid', 'answer-cookie', 'pad-responses' (default)) need to be enabled for the vulnerability to be exploited. An adversary who can query Unbound can exploit the vulnerability by attaching multiple NSID and/or DNS Cookie EDNS and/or EDNS Padding options to the query. A flaw in the size calculation of the EDNS field truncates the correct value which allows the encoder to overflow the available space when writing. Those two combined lead to a heap overflow write of Unbound controlled data and eventually a crash. Unbound 1.25.1 contains a patch with a fix to de-duplicate the EDNS options and a fix to prevent truncation of the EDNS field size calculation.\n\nCVE-2026-42959:\nNLnet Labs Unbound up to and including version 1.25.0 has a denial of service vulnerability in the DNSSEC validator that can lead to a crash given malicious upstream replies. When Unbound constructs chase-reply messages for validation, the code uses the wrong counter to calculate write offsets for ADDITIONAL section rrsets. DNAME duplication could increase the ANSWER section count and authority filtering could decrease the AUTHORITY section count and create an uninitialized array slot. Combining these two, the validator later dereferences this uninitialized pointer, causing an immediate process crash. An adversary controlling a DNSSEC-signed domain can trigger this bug with a single query by configuring a DNAME chain with unsigned CNAMEs and a response containing unsigned AUTHORITY records alongside signed ADDITIONAL glue records. Unbound 1.25.1 contains a patch with a fix to use the proper counters to calculate the write offsets.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-42944",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-42959",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "python3-unbound",
+      "epoch": "0",
+      "version": "1.16.2",
+      "release": "9.0.1.an8"
+    },
+    {
+      "name": "unbound",
+      "epoch": "0",
+      "version": "1.16.2",
+      "release": "9.0.1.an8"
+    },
+    {
+      "name": "unbound-devel",
+      "epoch": "0",
+      "version": "1.16.2",
+      "release": "9.0.1.an8"
+    },
+    {
+      "name": "unbound-libs",
+      "epoch": "0",
+      "version": "1.16.2",
+      "release": "9.0.1.an8"
+    }
+  ]
+}

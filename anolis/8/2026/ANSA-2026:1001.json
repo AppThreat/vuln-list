@@ -1,0 +1,91 @@
+{
+  "id": "ANSA-2026:1001",
+  "title": "ANSA-2026:1001: go-toolset:an8 security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-07-21",
+  "updated": "2026-07-21 15:55:14",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-42504:\nA flaw was found in the Golang MIME (Multipurpose Internet Mail Extensions) package. A remote attacker could exploit this vulnerability by sending a maliciously-crafted MIME header containing many invalid encoded-words. This could lead to excessive CPU consumption, resulting in a Denial of Service (DoS) for the affected system.\n\nCVE-2026-42505:\nA flaw was found in the crypto/tls package in Go. Handshakes utilizing Encrypted Client Hello (ECH) could lead to de-anonymization by a passive network observer. This is due to the disclosure of pre-shared key identities within the unencrypted client hello, allowing an attacker to potentially link connections.\n\nCVE-2026-42507:\nA flaw was found in the net/textproto package in Golang. When functions in this package return errors, they include their input as part of the error message. An attacker could exploit this by injecting misleading content into these error messages, which are then printed or logged. This could lead to confusion or misinterpretation of critical system information.\n\nCVE-2026-27145:\n(*x509.Certificate).VerifyHostname previously called matchHostnames in a loop over all DNS Subject Alternative Name (SAN) entries. This caused strings.Split(host, \".\") to execute repeatedly on the same input hostname. With a large DNS SAN list, verification costs scaled quadratically based on the number of SAN entries multiplied by the hostname's label count. Because x509.Verify validates hostnames before building the certificate chain, this overhead occurred even for untrusted certificates.\n\nCVE-2026-39821:\nThe ToASCII and ToUnicode functions incorrectly accept Punycode-encoded labels that decode to an ASCII-only label. For example, ToUnicode(\"xn--example-.com\") incorrectly returns the name \"example.com\" rather than an error. This behavior can lead to privilege escalation in programs using the idna package. For example, a program which performs privilege checks on the ASCII hostname may reject \"example.com\" but permit \"xn--example-.com\". If that program subsequently converts the ASCII hostname to Unicode, it will inadvertently permits access to the Unicode name \"example.com\".\n\nCVE-2026-39822:\nOn Unix systems, opening a file in an os.Root improperly follows symlinks to locations outside of the Root when the final path component of the a path is a symbolic link and the path ends in /. For example, 'root.Open(\"symlink/\")' will open \"symlink\" even when \"symlink\" is a symbolic link pointing outside of the root.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-27145",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-39821",
+      "cvss3": "8.2/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-39822",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-42504",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-42505",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-42507",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "delve",
+      "epoch": "0",
+      "version": "1.26.1",
+      "release": "1.0.3.module+an8.10.0+11448+730f19d7"
+    },
+    {
+      "name": "go-toolset",
+      "epoch": "0",
+      "version": "1.26.5",
+      "release": "1.0.2.module+an8.10.0+11448+730f19d7"
+    },
+    {
+      "name": "golang",
+      "epoch": "0",
+      "version": "1.26.5",
+      "release": "1.0.2.module+an8.10.0+11448+730f19d7"
+    },
+    {
+      "name": "golang-bin",
+      "epoch": "0",
+      "version": "1.26.5",
+      "release": "1.0.2.module+an8.10.0+11448+730f19d7"
+    },
+    {
+      "name": "golang-docs",
+      "epoch": "0",
+      "version": "1.26.5",
+      "release": "1.0.2.module+an8.10.0+11448+730f19d7"
+    },
+    {
+      "name": "golang-misc",
+      "epoch": "0",
+      "version": "1.26.5",
+      "release": "1.0.2.module+an8.10.0+11448+730f19d7"
+    },
+    {
+      "name": "golang-race",
+      "epoch": "0",
+      "version": "1.26.5",
+      "release": "1.0.2.module+an8.10.0+11448+730f19d7"
+    },
+    {
+      "name": "golang-src",
+      "epoch": "0",
+      "version": "1.26.5",
+      "release": "1.0.2.module+an8.10.0+11448+730f19d7"
+    },
+    {
+      "name": "golang-tests",
+      "epoch": "0",
+      "version": "1.26.5",
+      "release": "1.0.2.module+an8.10.0+11448+730f19d7"
+    }
+  ]
+}

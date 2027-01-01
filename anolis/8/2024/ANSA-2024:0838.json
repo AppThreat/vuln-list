@@ -1,0 +1,255 @@
+{
+  "id": "ANSA-2024:0838",
+  "title": "ANSA-2024:0838: container-tools:an8 security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2024-08-16",
+  "updated": "2024-08-16 16:44:04",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2023-45290:\nWhen parsing a multipart form (either explicitly with Request.ParseMultipartForm or implicitly with Request.FormValue, Request.PostFormValue, or Request.FormFile), limits on the total size of the parsed form were not applied to the memory consumed while reading a single form line. This permits a maliciously crafted input containing very long lines to cause allocation of arbitrarily large amounts of memory, potentially leading to memory exhaustion. With fix, the ParseMultipartForm function now correctly limits the maximum size of form lines.\n\nCVE-2024-1394:\nA memory leak flaw was found in Golang in the RSA encrypting/decrypting code, which might lead to a resource exhaustion vulnerability using attacker-controlled inputs​. The memory leak happens in github.com/golang-fips/openssl/openssl/rsa.go#L113. The objects leaked are pkey​ and ctx​. That function uses named return parameters to free pkey​ and ctx​ if there is an error initializing the context or setting the different properties. All return statements related to error cases follow the \"return nil, nil, fail(...)\" pattern, meaning that pkey​ and ctx​ will be nil inside the deferred function that should free them.\n\nCVE-2024-24783:\nVerifying a certificate chain which contains a certificate with an unknown public key algorithm will cause Certificate.Verify to panic. This affects all crypto/tls clients, and servers that set Config.ClientAuth to VerifyClientCertIfGiven or RequireAndVerifyClientCert. The default behavior is for TLS servers to not verify client certificates.\n\nCVE-2024-24784:\nThe ParseAddressList function incorrectly handles comments (text within parentheses) within display names. Since this is a misalignment with conforming address parsers, it can result in different trust decisions being made by programs using different parsers.\n\nCVE-2024-24789:\nThe archive/zip package's handling of certain types of invalid zip files differs from the behavior of most zip implementations. This misalignment could be exploited to create an zip file with contents that vary depending on the implementation reading the file. The archive/zip package now rejects files containing these errors.\n\nCVE-2024-3727:\nA flaw was found in the github.com/containers/image library. This flaw allows attackers to trigger unexpected authenticated registry accesses on behalf of a victim user, causing resource exhaustion, local path traversal, and other attacks.\n\nCVE-2024-37298:\ngorilla/schema converts structs to and from form values. Prior to version 1.4.1 Running `schema.Decoder.Decode()` on a struct that has a field of type `[]struct{...}` opens it up to malicious attacks regarding memory allocations, taking advantage of the sparse slice functionality. Any use of `schema.Decoder.Decode()` on a struct with arrays of other structs could be vulnerable to this memory exhaustion vulnerability. Version 1.4.1 contains a patch for the issue.\n\nCVE-2024-6104:\ngo-retryablehttp prior to 0.7.7 did not sanitize urls when writing them to its log file. This could lead to go-retryablehttp writing sensitive HTTP basic auth credentials to its log file. This vulnerability, CVE-2024-6104, was fixed in go-retryablehttp 0.7.7.",
+  "cves": [
+    {
+      "id": "CVE-2023-45290",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2024-1394",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-24783",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2024-24784",
+      "cvss3": "5.4/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2024-24789",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2024-3727",
+      "cvss3": "8.3/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2024-37298",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-6104",
+      "cvss3": "6.0/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:C/C:H/I:N/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "aardvark-dns",
+      "epoch": "2",
+      "version": "1.10.0",
+      "release": "2.0.1.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "buildah",
+      "epoch": "1",
+      "version": "1.34.0",
+      "release": "1.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "buildah-tests",
+      "epoch": "1",
+      "version": "1.34.0",
+      "release": "1.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "cockpit-podman",
+      "epoch": "0",
+      "version": "84.1",
+      "release": "1.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "conmon",
+      "epoch": "3",
+      "version": "2.1.10",
+      "release": "1.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "container-selinux",
+      "epoch": "2",
+      "version": "2.229.0",
+      "release": "2.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "containernetworking-plugins",
+      "epoch": "1",
+      "version": "1.4.0",
+      "release": "5.0.1.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "containers-common",
+      "epoch": "2",
+      "version": "1",
+      "release": "82.0.1.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "crit",
+      "epoch": "0",
+      "version": "3.18",
+      "release": "5.0.1.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "criu",
+      "epoch": "0",
+      "version": "3.18",
+      "release": "5.0.1.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "criu-devel",
+      "epoch": "0",
+      "version": "3.18",
+      "release": "5.0.1.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "criu-libs",
+      "epoch": "0",
+      "version": "3.18",
+      "release": "5.0.1.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "crun",
+      "epoch": "0",
+      "version": "1.14.3",
+      "release": "2.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "fuse-overlayfs",
+      "epoch": "0",
+      "version": "1.13",
+      "release": "1.0.1.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "libslirp",
+      "epoch": "0",
+      "version": "4.4.0",
+      "release": "2.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "libslirp-devel",
+      "epoch": "0",
+      "version": "4.4.0",
+      "release": "2.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "netavark",
+      "epoch": "2",
+      "version": "1.10.3",
+      "release": "1.0.1.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "oci-seccomp-bpf-hook",
+      "epoch": "0",
+      "version": "1.2.10",
+      "release": "1.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "podman",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "12.0.1.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "podman-catatonit",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "12.0.1.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "podman-docker",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "12.0.1.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "podman-gvproxy",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "12.0.1.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "podman-plugins",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "12.0.1.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "podman-remote",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "12.0.1.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "podman-tests",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "12.0.1.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "python-podman",
+      "epoch": "0",
+      "version": "4.9.0",
+      "release": "2.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "python3-criu",
+      "epoch": "0",
+      "version": "3.18",
+      "release": "5.0.1.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "python3-podman",
+      "epoch": "0",
+      "version": "4.9.0",
+      "release": "2.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "runc",
+      "epoch": "1",
+      "version": "1.1.12",
+      "release": "4.0.1.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "skopeo",
+      "epoch": "2",
+      "version": "1.14.5",
+      "release": "3.0.1.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "skopeo-tests",
+      "epoch": "2",
+      "version": "1.14.5",
+      "release": "3.0.1.module+an8.9.0+11235+293febc5"
+    },
+    {
+      "name": "slirp4netns",
+      "epoch": "0",
+      "version": "1.2.3",
+      "release": "1.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "toolbox",
+      "epoch": "0",
+      "version": "0.0.99.5",
+      "release": "2.0.1.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "toolbox-tests",
+      "epoch": "0",
+      "version": "0.0.99.5",
+      "release": "2.0.1.module+an8.9.0+11207+6086c433"
+    },
+    {
+      "name": "udica",
+      "epoch": "0",
+      "version": "0.2.6",
+      "release": "21.module+an8.9.0+11207+6086c433"
+    }
+  ]
+}

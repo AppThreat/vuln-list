@@ -1,0 +1,91 @@
+{
+  "id": "ANSA-2024:0433",
+  "title": "ANSA-2024:0433: bind9.16 security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2024-06-05",
+  "updated": "2024-06-05 14:12:55",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2023-4408:\nThe DNS message parsing code in `named` includes a section whose computational complexity is overly high. It does not cause problems for typical DNS traffic, but crafted queries and responses may cause excessive CPU load on the affected `named` instance by exploiting this flaw. This issue affects both authoritative servers and recursive resolvers.\nThis issue affects BIND 9 versions 9.0.0 through 9.16.45, 9.18.0 through 9.18.21, 9.19.0 through 9.19.19, 9.9.3-S1 through 9.11.37-S1, 9.16.8-S1 through 9.16.45-S1, and 9.18.11-S1 through 9.18.21-S1.\n\nCVE-2023-50387:\nCertain DNSSEC aspects of the DNS protocol (in RFC 4033, 4034, 4035, 6840, and related RFCs) allow remote attackers to cause a denial of service (CPU consumption) via one or more DNSSEC responses, aka the \"KeyTrap\" issue. One of the concerns is that, when there is a zone with many DNSKEY and RRSIG records, the protocol specification implies that an algorithm must evaluate all combinations of DNSKEY and RRSIG records.\n\nCVE-2023-50868:\nThe Closest Encloser Proof aspect of the DNS protocol (in RFC 5155 when RFC 9276 guidance is skipped) allows remote attackers to cause a denial of service (CPU consumption for SHA-1 computations) via DNSSEC responses in a random subdomain attack, aka the \"NSEC3\" issue. The RFC 5155 specification implies that an algorithm must perform thousands of iterations of a hash function in certain situations.\n\nCVE-2023-5517:\nA flaw in query-handling code can cause `named` to exit prematurely with an assertion failure when:\n- `nxdomain-redirect \u003cdomain\u003e;` is configured, and\n- the resolver receives a PTR query for an RFC 1918 address that would normally result in an authoritative NXDOMAIN response.\nThis issue affects BIND 9 versions 9.12.0 through 9.16.45, 9.18.0 through 9.18.21, 9.19.0 through 9.19.19, 9.16.8-S1 through 9.16.45-S1, and 9.18.11-S1 through 9.18.21-S1.\n\nCVE-2023-5679:\nA bad interaction between DNS64 and serve-stale may cause `named` to crash with an assertion failure during recursive resolution, when both of these features are enabled.\nThis issue affects BIND 9 versions 9.16.12 through 9.16.45, 9.18.0 through 9.18.21, 9.19.0 through 9.19.19, 9.16.12-S1 through 9.16.45-S1, and 9.18.11-S1 through 9.18.21-S1.\n\nCVE-2023-6516:\nTo keep its cache database efficient, `named` running as a recursive resolver occasionally attempts to clean up the database. It uses several methods, including some that are asynchronous: a small chunk of memory pointing to the cache element that can be cleaned up is first allocated and then queued for later processing. It was discovered that if the resolver is continuously processing query patterns triggering this type of cache-database maintenance, `named` may not be able to handle the cleanup events in a timely manner. This in turn enables the list of queued cleanup events to grow infinitely large over time, allowing the configured `max-cache-size` limit to be significantly exceeded.\nThis issue affects BIND 9 versions 9.16.0 through 9.16.45 and 9.16.8-S1 through 9.16.45-S1.",
+  "cves": [
+    {
+      "id": "CVE-2023-4408",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2023-50387",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2023-50868",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2023-5517",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2023-5679",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2023-6516",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bind9.16",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.14.an8.5"
+    },
+    {
+      "name": "bind9.16-chroot",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.14.an8.5"
+    },
+    {
+      "name": "bind9.16-devel",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.14.an8.5"
+    },
+    {
+      "name": "bind9.16-dnssec-utils",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.14.an8.5"
+    },
+    {
+      "name": "bind9.16-doc",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.14.an8.5"
+    },
+    {
+      "name": "bind9.16-libs",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.14.an8.5"
+    },
+    {
+      "name": "bind9.16-license",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.14.an8.5"
+    },
+    {
+      "name": "bind9.16-utils",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.14.an8.5"
+    },
+    {
+      "name": "python3-bind9.16",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.14.an8.5"
+    }
+  ]
+}

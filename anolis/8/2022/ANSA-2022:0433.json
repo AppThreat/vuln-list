@@ -1,0 +1,81 @@
+{
+  "id": "ANSA-2022:0433",
+  "title": "ANSA-2022:0433: Moderate: openssh security, bug fix, and enhancement update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2022-06-15",
+  "updated": "2022-06-15 11:25:25",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2018-20685:\nIn OpenSSH 7.9, scp.c in the scp client allows remote SSH servers to bypass intended access restrictions via the filename of . or an empty filename. The impact is modifying the permissions of the target directory on the client side.\n\nCVE-2019-6109:\nAn issue was discovered in OpenSSH 7.9. Due to missing character encoding in the progress display, a malicious server (or Man-in-The-Middle attacker) can employ crafted object names to manipulate the client output, e.g., by using ANSI control codes to hide additional files being transferred. This affects refresh_progress_meter() in progressmeter.c.\n\nCVE-2019-6111:\nAn issue was discovered in OpenSSH 7.9. Due to the scp implementation being derived from 1983 rcp, the server chooses which files/directories are sent to the client. However, the scp client only performs cursory validation of the object name returned (only directory traversal attacks are prevented). A malicious scp server (or Man-in-The-Middle attacker) can overwrite arbitrary files in the scp client target directory. If recursive operation (-r) is performed, the server can manipulate subdirectories as well (for example, to overwrite the .ssh/authorized_keys file).\n\nCVE-2020-14145:\nThe client side in OpenSSH 5.7 through 8.4 has an Observable Discrepancy leading to an information leak in the algorithm negotiation. This allows man-in-the-middle attackers to target initial connection attempts (where no host key for the server has been cached by the client). NOTE: some reports state that 8.5 and 8.6 are also affected.\n\nCVE-2021-41617:\nsshd in OpenSSH 6.2 through 8.x before 8.8, when certain non-default configurations are used, allows privilege escalation because supplemental groups are not initialized as expected. Helper programs for AuthorizedKeysCommand and AuthorizedPrincipalsCommand may run with privileges associated with group memberships of the sshd process, if the configuration specifies running the command as a different user.",
+  "cves": [
+    {
+      "id": "CVE-2018-20685",
+      "cvss3": "5.3/CVSS:3.0/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2019-6109",
+      "cvss3": "3.1/CVSS:3.0/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N"
+    },
+    {
+      "id": "CVE-2019-6111",
+      "cvss3": "5.3/CVSS:3.0/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2020-14145",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2021-41617",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "openssh",
+      "epoch": "0",
+      "version": "8.0p1",
+      "release": "13.0.1.an8"
+    },
+    {
+      "name": "openssh-askpass",
+      "epoch": "0",
+      "version": "8.0p1",
+      "release": "13.0.1.an8"
+    },
+    {
+      "name": "openssh-cavs",
+      "epoch": "0",
+      "version": "8.0p1",
+      "release": "13.0.1.an8"
+    },
+    {
+      "name": "openssh-clients",
+      "epoch": "0",
+      "version": "8.0p1",
+      "release": "13.0.1.an8"
+    },
+    {
+      "name": "openssh-keycat",
+      "epoch": "0",
+      "version": "8.0p1",
+      "release": "13.0.1.an8"
+    },
+    {
+      "name": "openssh-ldap",
+      "epoch": "0",
+      "version": "8.0p1",
+      "release": "13.0.1.an8"
+    },
+    {
+      "name": "openssh-server",
+      "epoch": "0",
+      "version": "8.0p1",
+      "release": "13.0.1.an8"
+    },
+    {
+      "name": "pam_ssh_agent_auth",
+      "epoch": "0",
+      "version": "0.10.3",
+      "release": "7.13.0.1.an8"
+    }
+  ]
+}

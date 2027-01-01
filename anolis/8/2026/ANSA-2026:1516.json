@@ -1,0 +1,173 @@
+{
+  "id": "ANSA-2026:1516",
+  "title": "ANSA-2026:1516: postgresql security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-10-19",
+  "updated": "2026-10-19 18:52:41",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-14662:\nInteger wraparound in PostgreSQL tsvector and tsquery data type functions allows an unprivileged database user to cause the server to undersize an allocation and write out-of-bounds, via crafted large inputs.  This may execute arbitrary code as the operating system user running the database.  These types are typically sourced from application logic, not taken from the application's user.  Hence, application users attacking the database, through the application as a conduit, are unlikely.  CVE-2026-6473 had fixed similar problems.  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n\nCVE-2026-14664:\nHeap buffer overflow in PostgreSQL regexp allows the query author to execute arbitrary code as the operating system user running the database, via text that would not pass encoding validation.  This shares heritage with CVE-2026-2006, but this case involved unanticipated data growth when round-tripped through pg_wchar.  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n\nCVE-2026-14668:\nType confusion regarding input of PostgreSQL ctid data type selectivity estimator allows an object creator to view a calculation derived from the value of an arbitrary 4-byte span of memory, via a chosen non-ctid input.  While the calculation loses precision, substantial memory value recovery appears possible.  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n\nCVE-2026-14669:\nHeap buffer overflow in PostgreSQL to_char(timestamptz) allows the party choosing the timezone to execute arbitrary code as the operating system user running the database, via a long POSIX timezone abbreviation.  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n\nCVE-2026-14670:\nHeap buffer overflow in PostgreSQL plperl return of a tied hash allows the function owner to execute arbitrary code as the operating system user running the database, via a crafted function body.  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n\nCVE-2026-14671:\nType confusion in PostgreSQL module \"refint\" allows an object creator to execute arbitrary code as the operating system user running the database.  The fix for this emerged as a non-security bug report, and the fix appear in the git repository with subject \"refint: Remove plan cache.\", without a CVE number.  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n\nCVE-2026-14677:\nInteger wraparound in PostgreSQL 32-bit builds of pltcl and plperl allows an object creator to cause the server to undersize an allocation and write out-of-bounds via crafted function bodies.  This may execute arbitrary code as the operating system user running the database.  CVE-2026-6473 had fixed similar problems.  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n\nCVE-2026-14679:\nStack buffer overflow in PostgreSQL argument name matching allows an object creator to achieve unknown impacts via OUT parameter count.  The attack can write only 0x0 and 0x1 bytes.  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n\nCVE-2026-14680:\nType confusion with PostgreSQL \"internal\" data type arguments allows any user to execute arbitrary code as the operating system user running the database, via calls to functions with that argument type.  Type \"internal\" represents a class of mutually-incompatible data structures not intended for access from SQL.  The system intended to prevent such function calls, but this prevention had gaps.  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n\nCVE-2026-15741:\nSQL injection in PostgreSQL EXTRACT() deparse allows an object owner to execute arbitrary SQL as a superuser via a hostile object definition.  Attacks affect expression deparse consumers broadly, including pg_dump, psql commands like \\sf, and any similar usage in non-core tools.  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n\nCVE-2026-15742:\nInteger wraparound in PostgreSQL fuzzystrmatch allows a user to direct writes to a huge range of addresses, executing arbitrary code as the operating system user running the database, via extreme inputs to SQL function levenshtein() or levenshtein_less_equal().  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n\nCVE-2026-16239:\nType confusion in PostgreSQL \"portal\"/cursor lifecycle allows a user to execute arbitrary code as the operating system user running the database, via re-creation of a cursor or other portal with different types.  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n\nCVE-2026-18408:\nUntrusted data inclusion in pg_dump in PostgreSQL allows a malicious superuser of the origin server to inject arbitrary code for restore-time execution as the client operating system account running psql to restore the dump, via psql \\restrict meta-command input expansion.  The fix for CVE-2025-8714 introduced \\restrict and \\unrestrict to block this attack, but \\unrestrict itself was sufficient for an attack.  pg_dumpall is also affected.  pg_restore is affected when used to generate a plain-format dump.  Non-core use of \\restrict would be affected, but we've not identified non-core use.  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n\nCVE-2026-19385:\nHeap buffer overflow in PostgreSQL pg_dump of long function transform lists allows an object creator to execute arbitrary code as the operating system user running pg_dump, via a crafted transform list.  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n\nCVE-2026-6464:\nUntrusted data inclusion in PostgreSQL psql COPY may allow a server administrator to elicit execution of data lines as psql commands, via error injection.  If the \"COPY FROM STDIN\" or \"\\copy FROM STDIN\" command fails before the server indicates that it awaits input rows, psql processes the in-line data rows as psql commands.  \"COPY FROM\" with a filename is unaffected.  The server administrator has no inherent control over the data rows, so a complete attack requires the attacker to separately acquire control of both the server and the data rows.  Alternatively, an attacker controlling data rows alone might complete an attack through a coincidental error that they don't control.  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n\nCVE-2026-6471:\nMissing authorization in PostgreSQL logical decoding allows a non-superuser holding REPLICATION privilege to dlopen any file visible to the operating system account running the server, via the choice of logical decoding plugin.  This in turn runs arbitrary code as that account.  Versions before PostgreSQL 18.5, 17.11, 16.15, 15.19, and 14.24 are affected.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-14662",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-14664",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-14668",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-14669",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-14670",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-14671",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-14677",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-14679",
+      "cvss3": "7.1/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-14680",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-15741",
+      "cvss3": "8.0/CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-15742",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-16239",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-18408",
+      "cvss3": "8.4/CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-19385",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-6464",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-6471",
+      "cvss3": "7.2/CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "pg_repack",
+      "epoch": "0",
+      "version": "1.4.6",
+      "release": "3.module+an8.7.0+10998+db03f438"
+    },
+    {
+      "name": "pgaudit",
+      "epoch": "0",
+      "version": "1.4.0",
+      "release": "7.module+an8.10.0+11420+6683745d"
+    },
+    {
+      "name": "postgres-decoderbufs",
+      "epoch": "0",
+      "version": "0.10.0",
+      "release": "2.module+an8.10.0+11420+6683745d"
+    },
+    {
+      "name": "postgresql",
+      "epoch": "0",
+      "version": "12.22",
+      "release": "10.0.1.module+an8.10.0+11475+eb68bc92"
+    },
+    {
+      "name": "postgresql-contrib",
+      "epoch": "0",
+      "version": "12.22",
+      "release": "10.0.1.module+an8.10.0+11475+eb68bc92"
+    },
+    {
+      "name": "postgresql-docs",
+      "epoch": "0",
+      "version": "12.22",
+      "release": "10.0.1.module+an8.10.0+11475+eb68bc92"
+    },
+    {
+      "name": "postgresql-plperl",
+      "epoch": "0",
+      "version": "12.22",
+      "release": "10.0.1.module+an8.10.0+11475+eb68bc92"
+    },
+    {
+      "name": "postgresql-plpython3",
+      "epoch": "0",
+      "version": "12.22",
+      "release": "10.0.1.module+an8.10.0+11475+eb68bc92"
+    },
+    {
+      "name": "postgresql-pltcl",
+      "epoch": "0",
+      "version": "12.22",
+      "release": "10.0.1.module+an8.10.0+11475+eb68bc92"
+    },
+    {
+      "name": "postgresql-server",
+      "epoch": "0",
+      "version": "12.22",
+      "release": "10.0.1.module+an8.10.0+11475+eb68bc92"
+    },
+    {
+      "name": "postgresql-server-devel",
+      "epoch": "0",
+      "version": "12.22",
+      "release": "10.0.1.module+an8.10.0+11475+eb68bc92"
+    },
+    {
+      "name": "postgresql-static",
+      "epoch": "0",
+      "version": "12.22",
+      "release": "10.0.1.module+an8.10.0+11475+eb68bc92"
+    },
+    {
+      "name": "postgresql-test",
+      "epoch": "0",
+      "version": "12.22",
+      "release": "10.0.1.module+an8.10.0+11475+eb68bc92"
+    },
+    {
+      "name": "postgresql-test-rpm-macros",
+      "epoch": "0",
+      "version": "12.22",
+      "release": "10.0.1.module+an8.10.0+11475+eb68bc92"
+    },
+    {
+      "name": "postgresql-upgrade",
+      "epoch": "0",
+      "version": "12.22",
+      "release": "10.0.1.module+an8.10.0+11475+eb68bc92"
+    },
+    {
+      "name": "postgresql-upgrade-devel",
+      "epoch": "0",
+      "version": "12.22",
+      "release": "10.0.1.module+an8.10.0+11475+eb68bc92"
+    }
+  ]
+}

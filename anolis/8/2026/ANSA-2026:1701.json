@@ -1,0 +1,55 @@
+{
+  "id": "ANSA-2026:1701",
+  "title": "ANSA-2026:1701: python-pillow security update (Critical)",
+  "product": "Anolis 8",
+  "issued": "2026-11-09",
+  "updated": "2026-11-09 16:51:51",
+  "severity": "Critical",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-112393:\nPillow is a Python imaging library. From 2.0.0 until 13.0.0, Pillow has a heap buffer overflow and stale-heap disclosure in _tiffWriteProc when saving compressed TIFF data through libtiff to a target without a usable fileno(), such as BytesIO. The callback sizes its allocation from the prior buffer size instead of the current write position, allowing an attacker-controlled out-of-line TIFF tag or retained ICC profile to be copied beyond the allocation after libtiff seeks forward. This overflow can crash the process and may allow code execution. Independently, unwritten alignment gaps in compressed TIFF output larger than 64 KiB can disclose stale heap bytes without a crafted tag. File paths and targets with real file descriptors are unaffected. This issue is fixed in version 13.0.0.\n\nCVE-2026-112398:\nPillow is a Python imaging library. Prior to 13.0.0, Pillow's FlashPix JPEG-tile decoder can write decoded scanlines beyond the allocated tile buffer. FlashPix (FPX) JPEG decoding selects raw mode LA with two bytes per pixel, while an unrecognized JPEG mode can be decoded as JCS_UNKNOWN with four components, causing ImagingJpegDecode to write four-component scanlines into the two-byte tile buffer. An attacker can supply a crafted OLE2 FlashPix file to an application with the optional olefile dependency installed that opens or thumbnails untrusted input. This can corrupt heap memory and may allow arbitrary code execution. This issue is fixed in version 13.0.0.\n\nCVE-2026-112900:\nPillow is a Python imaging library. From 2.6.0 until 13.0.0, Pillow is vulnerable to argument injection when invoking Ghostscript for EPS input. EpsImagePlugin.Ghostscript passes a caller-controlled input filename after -f without converting it to a safe absolute path, so a name beginning with a hyphen can be interpreted as a Ghostscript option. An attacker who controls the filename can inject Ghostscript arguments. Arbitrary command execution specifically requires a leading @ argument-file filename and control of the referenced text file containing additional Ghostscript arguments; the reported chain reproduces with the default -dSAFER invocation. This issue is fixed in version 13.0.0.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-112393",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-112398",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-112900",
+      "cvss3": "9.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "python-pillow",
+      "epoch": "0",
+      "version": "5.1.1",
+      "release": "36.an8"
+    },
+    {
+      "name": "python3-pillow",
+      "epoch": "0",
+      "version": "5.1.1",
+      "release": "36.an8"
+    },
+    {
+      "name": "python3-pillow-devel",
+      "epoch": "0",
+      "version": "5.1.1",
+      "release": "36.an8"
+    },
+    {
+      "name": "python3-pillow-doc",
+      "epoch": "0",
+      "version": "5.1.1",
+      "release": "36.an8"
+    },
+    {
+      "name": "python3-pillow-tk",
+      "epoch": "0",
+      "version": "5.1.1",
+      "release": "36.an8"
+    }
+  ]
+}

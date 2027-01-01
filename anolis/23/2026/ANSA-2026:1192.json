@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:1192",
+  "title": "ANSA-2026:1192: gzip security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-08-21",
+  "updated": "2026-08-21 15:47:26",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-41992:\nGNU gzip contains a global buffer overflow vulnerability in the LZH decompression logic caused by improper reuse of shared global state between different decompression formats within a single execution. GNU gzip maintains a global array that is shared across the LZ77, LZW, and LZH decompression routines and is not reinitialized between files processed in the same invocation. By decompressing a specially crafted LZW file followed by a specially crafted LZH file in a single gzip -d command, an attacker can poison the shared global state and subsequently trigger an out-of-bounds read in the LZH decoder. The LZH decompression logic follows stale values left in the shared array, causing reads past the end of the allocated global buffer. This issue has been fixed in the commit 63dbf6b3b9e6e781df1a6a64e609b10e23969681\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-41992",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "gzip",
+      "epoch": "0",
+      "version": "1.12",
+      "release": "4.an23"
+    },
+    {
+      "name": "gzip-doc",
+      "epoch": "0",
+      "version": "1.12",
+      "release": "4.an23"
+    }
+  ]
+}

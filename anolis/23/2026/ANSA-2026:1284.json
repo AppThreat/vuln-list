@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:1284",
+  "title": "ANSA-2026:1284: perl-Date-Manip security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-09-20",
+  "updated": "2026-09-20 12:08:39",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-60075:\nDate::Manip versions through 6.99 for Perl allow CPU exhaustion via quadratic backtracking in the unanchored time substitution in _parse_time.\n_parse_time removes a time from anywhere in the string with the unanchored substitution `s/$timerx/ /`, where $timerx is an auto-generated alternation of time patterns reached through a leading `(?:$atrx|^|\\s+)`. The engine therefore retries the match at every position of an interior whitespace run: at each start position the leading `\\s+` consumes the rest of the run greedily, the time alternation fails because the run holds no digits, and the engine backtracks a space at a time across the run before advancing the start position, which is quadratic in the length of the run. No time need be present in the string for this to happen, only a long run of whitespace, and the parse time rises about fourfold for each doubling of the run: a few kilobytes of whitespace costs seconds of CPU per parse and tens of kilobytes costs minutes.\nAny caller that passes an untrusted string of unbounded length to ParseDate(), Date::Manip::Date-\u003eparse() or -\u003eparse_time() can be made to spend unbounded CPU in a single parse, a denial of service.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-60075",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-Date-Manip",
+      "epoch": "0",
+      "version": "6.90",
+      "release": "2.an23"
+    },
+    {
+      "name": "perl-Date-Manip-doc",
+      "epoch": "0",
+      "version": "6.90",
+      "release": "2.an23"
+    }
+  ]
+}

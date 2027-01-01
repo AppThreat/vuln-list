@@ -1,0 +1,47 @@
+{
+  "id": "ANSA-2026:1759",
+  "title": "ANSA-2026:1759: libsoup security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-11-13",
+  "updated": "2026-11-13 19:55:35",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-102556:\nA flaw was found in libsoup. When handling an incoming WebSocket Pong frame, SoupWebsocketConnection emitted the ::pong signal with a GByteArray pointer even though the signal is declared to pass a GBytes. Applications connecting a handler that follows the documented GBytes API can trigger heap corruption or a crash upon receiving a crafted Pong.\n\nCVE-2026-102557:\nA flaw was found in libsoup. When reassembling fragmented WebSocket messages into a GByteArray, libsoup did not adequately cap total message size against the limits of the underlying buffer type. A remote peer could send fragments that caused size truncation while the implementation still used the full length, leading to heap corruption or a crash.\n\nCVE-2026-102558:\nA flaw was found in libsoup. When max-incoming-payload-size is unlimited (0), SoupWebsocketConnection could grow its incoming GByteArray based on an attacker-controlled frame length until the length wrapped, causing a heap buffer overflow while reading frame data.\n\nCVE-2026-102559:\nA flaw was found in libsoup. When constructing a masked WebSocket client frame for a very large outgoing payload, size values passed to GByteArray allocation APIs could be truncated while the masking routine still used the full length, causing a heap buffer overflow.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-102556",
+      "cvss3": "8.6/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-102557",
+      "cvss3": "8.6/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-102558",
+      "cvss3": "8.6/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-102559",
+      "cvss3": "8.6/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "libsoup",
+      "epoch": "0",
+      "version": "2.62.3",
+      "release": "19.0.1.an8"
+    },
+    {
+      "name": "libsoup-devel",
+      "epoch": "0",
+      "version": "2.62.3",
+      "release": "19.0.1.an8"
+    },
+    {
+      "name": "libsoup-doc",
+      "epoch": "0",
+      "version": "2.62.3",
+      "release": "19.0.1.an8"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ANSA-2023:0296",
+  "title": "ANSA-2023:0296: python-flask security update (Important)",
+  "product": "Anolis 7",
+  "issued": "2023-06-20",
+  "updated": "2023-06-20 16:35:24",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 7 that fix the following vulnerabilities:\n\nCVE-2023-30861:\nFlask is a lightweight WSGI web application framework. When all of the following conditions are met, a response containing data intended for one client may be cached and subsequently sent by the proxy to other clients. If the proxy also caches `Set-Cookie` headers, it may send one client's `session` cookie to other clients. The severity depends on the application's use of the session and the proxy's behavior regarding cookies. The risk depends on all these conditions being met. 1. The application must be hosted behind a caching proxy that does not strip cookies or ignore responses with cookies. 2. The application sets `session.permanent = True` 3. The application does not access or modify the session at any point during a request. 4. `SESSION_REFRESH_EACH_REQUEST` enabled (the default). 5. The application does not set a `Cache-Control` header to indicate that a page is private or should not be cached. This happens because vulnerable versions of Flask only set the `Vary: Cookie` header when the session is accessed or modified, not when it is refreshed (re-sent to update the expiration) without being accessed or modified. This issue has been fixed in versions 2.3.2 and 2.2.5.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2023-30861",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "python-flask",
+      "version": "0.10.1",
+      "release": "7.an7"
+    },
+    {
+      "name": "python-flask-doc",
+      "version": "0.10.1",
+      "release": "7.an7"
+    }
+  ]
+}

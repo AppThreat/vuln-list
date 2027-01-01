@@ -1,0 +1,39 @@
+{
+  "id": "ANSA-2026:2042",
+  "title": "ANSA-2026:2042: skopeo security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-12-17",
+  "updated": "2026-12-17 16:14:26",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-116591:\ncompress provides various compression algorithms. Prior to 1.20.2, the zstd DecodeAll and streaming decoder paths can panic when a crafted two-block frame reaches huff0.ReadTable with an FSE normalized count of 32768 that readNCount stores in int16 as -32768. The wrapped count allows buildDtable to retain stale fse.Scratch decode-table state from the prior block, and nextFast then derives an out-of-range state and indexes beyond the table instead of returning a decode error. Both blocks are required to preserve and then reuse the stale state, allowing untrusted zstd input to crash an application. This issue is fixed in version 1.20.2.\n\nCVE-2026-78660:\nHistorically, we have been rather lax about malformed framing-related headers in our HTTP/2 implementation, as they cannot interfere with HTTP/2 framing. However, this makes it possible for our HTTP/2 implementation to forward responses containing such headers to an HTTP/1 client when acting as a reverse proxy. If the HTTP/1 client also does not behave strictly enough, this can result in response smuggling.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-116591",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-78660",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "skopeo",
+      "epoch": "1",
+      "version": "1.25.2",
+      "release": "1.an23"
+    },
+    {
+      "name": "skopeo-doc",
+      "epoch": "1",
+      "version": "1.25.2",
+      "release": "1.an23"
+    },
+    {
+      "name": "skopeo-tests",
+      "epoch": "1",
+      "version": "1.25.2",
+      "release": "1.an23"
+    }
+  ]
+}

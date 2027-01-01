@@ -1,0 +1,69 @@
+{
+  "id": "ANSA-2024:0137",
+  "title": "ANSA-2024:0137: cups security and bug fix update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2024-04-07",
+  "updated": "2024-04-07 17:58:07",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2023-32324:\nOpenPrinting CUPS is an open source printing system. In versions 2.4.2 and prior, a heap buffer overflow vulnerability would allow a remote attacker to launch a denial of service (DoS) attack. A buffer overflow vulnerability in the function `format_log_line` could allow remote attackers to cause a DoS on the affected system. Exploitation of the vulnerability can be triggered when the configuration file `cupsd.conf` sets the value of `loglevel `to `DEBUG`. No known patches or workarounds exist at time of publication.\n\nCVE-2023-34241:\nOpenPrinting CUPS is a standards-based, open source printing system for Linux and other Unix-like operating systems. Starting in version 2.0.0 and prior to version 2.4.6, CUPS logs data of free memory to the logging service AFTER the connection has been closed, when it should have logged the data right before. This is a use-after-free bug that impacts the entire cupsd process.\nThe exact cause of this issue is the function `httpClose(con-\u003ehttp)` being called in `scheduler/client.c`. The problem is that httpClose always, provided its argument is not null, frees the pointer at the end of the call, only for cupsdLogClient to pass the pointer to httpGetHostname. This issue happens in function `cupsdAcceptClient` if LogLevel is warn or higher and in two scenarios: there is a double-lookup for the IP Address (HostNameLookups Double is set in `cupsd.conf`) which fails to resolve, or if CUPS is compiled with TCP wrappers and the connection is refused by rules from `/etc/hosts.allow` and `/etc/hosts.deny`.\nVersion 2.4.6 has a patch for this issue.",
+  "cves": [
+    {
+      "id": "CVE-2023-32324",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2023-34241",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "cups",
+      "epoch": "1",
+      "version": "2.2.6",
+      "release": "54.0.1.an8"
+    },
+    {
+      "name": "cups-client",
+      "epoch": "1",
+      "version": "2.2.6",
+      "release": "54.0.1.an8"
+    },
+    {
+      "name": "cups-devel",
+      "epoch": "1",
+      "version": "2.2.6",
+      "release": "54.0.1.an8"
+    },
+    {
+      "name": "cups-doc",
+      "epoch": "1",
+      "version": "2.2.6",
+      "release": "54.0.1.an8"
+    },
+    {
+      "name": "cups-filesystem",
+      "epoch": "1",
+      "version": "2.2.6",
+      "release": "54.0.1.an8"
+    },
+    {
+      "name": "cups-ipptool",
+      "epoch": "1",
+      "version": "2.2.6",
+      "release": "54.0.1.an8"
+    },
+    {
+      "name": "cups-libs",
+      "epoch": "1",
+      "version": "2.2.6",
+      "release": "54.0.1.an8"
+    },
+    {
+      "name": "cups-lpd",
+      "epoch": "1",
+      "version": "2.2.6",
+      "release": "54.0.1.an8"
+    }
+  ]
+}

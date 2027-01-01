@@ -1,0 +1,107 @@
+{
+  "id": "ANSA-2025:0675",
+  "title": "ANSA-2025:0675: jetty security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2025-09-28",
+  "updated": "2025-09-28 15:49:11",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2025-5115:\nIn Eclipse Jetty, versions \u003c=9.4.57, \u003c=10.0.25, \u003c=11.0.25, \u003c=12.0.21, \u003c=12.1.0.alpha2, an HTTP/2 client may trigger the server to send RST_STREAM frames, for example by sending frames that are malformed or that should not be sent in a particular stream state, therefore forcing the server to consume resources such as CPU and memory.\nFor example, a client can open a stream and then send WINDOW_UPDATE frames with window size increment of 0, which is illegal.\nPer specification  https://www.rfc-editor.org/rfc/rfc9113.html#name-window_update , the server should send a RST_STREAM frame.\nThe client can now open another stream and send another bad WINDOW_UPDATE, therefore causing the server to consume more resources than necessary, as this case does not exceed the max number of concurrent streams, yet the client is able to create an enormous amount of streams in a short period of time.\nThe attack can be performed with other conditions (for example, a DATA frame for a closed stream) that cause the server to send a RST_STREAM frame.\nLinks:\n*   https://github.com/jetty/jetty.project/security/advisories/GHSA-mmxm-8w33-wc4h\n  ",
+  "cves": [
+    {
+      "id": "CVE-2025-5115",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "jetty",
+      "epoch": "0",
+      "version": "9.4.43",
+      "release": "7.an23"
+    },
+    {
+      "name": "jetty-client",
+      "epoch": "0",
+      "version": "9.4.43",
+      "release": "7.an23"
+    },
+    {
+      "name": "jetty-continuation",
+      "epoch": "0",
+      "version": "9.4.43",
+      "release": "7.an23"
+    },
+    {
+      "name": "jetty-http",
+      "epoch": "0",
+      "version": "9.4.43",
+      "release": "7.an23"
+    },
+    {
+      "name": "jetty-io",
+      "epoch": "0",
+      "version": "9.4.43",
+      "release": "7.an23"
+    },
+    {
+      "name": "jetty-jaas",
+      "epoch": "0",
+      "version": "9.4.43",
+      "release": "7.an23"
+    },
+    {
+      "name": "jetty-javadoc",
+      "epoch": "0",
+      "version": "9.4.43",
+      "release": "7.an23"
+    },
+    {
+      "name": "jetty-jmx",
+      "epoch": "0",
+      "version": "9.4.43",
+      "release": "7.an23"
+    },
+    {
+      "name": "jetty-security",
+      "epoch": "0",
+      "version": "9.4.43",
+      "release": "7.an23"
+    },
+    {
+      "name": "jetty-server",
+      "epoch": "0",
+      "version": "9.4.43",
+      "release": "7.an23"
+    },
+    {
+      "name": "jetty-servlet",
+      "epoch": "0",
+      "version": "9.4.43",
+      "release": "7.an23"
+    },
+    {
+      "name": "jetty-util",
+      "epoch": "0",
+      "version": "9.4.43",
+      "release": "7.an23"
+    },
+    {
+      "name": "jetty-util-ajax",
+      "epoch": "0",
+      "version": "9.4.43",
+      "release": "7.an23"
+    },
+    {
+      "name": "jetty-webapp",
+      "epoch": "0",
+      "version": "9.4.43",
+      "release": "7.an23"
+    },
+    {
+      "name": "jetty-xml",
+      "epoch": "0",
+      "version": "9.4.43",
+      "release": "7.an23"
+    }
+  ]
+}

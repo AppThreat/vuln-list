@@ -1,0 +1,59 @@
+{
+  "id": "ANSA-2026:1293",
+  "title": "ANSA-2026:1293: criu security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-09-20",
+  "updated": "2026-09-20 12:17:46",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-18107:\nA flaw was found in CRIU's handling of restartable sequences (rseq) during checkpoint/restore. A malicious process inside a container can register an rseq critical section that hijacks CRIU's parasite code injection during checkpoint, allowing it to spoof the process credentials saved in the checkpoint image. On restore, the container process gains elevated capabilities and zeroed UIDs/GIDs.\nThe practical impact on Red Hat products is limited by several factors: checkpoint/restore requires root privileges (podman) or cluster-admin RBAC (OpenShift) to trigger and cannot be initiated from within the container itself; on OpenShift prior to 4.17 the feature required explicit opt-in, and on 4.17+ the kubelet checkpoint API RBAC is not configured by default; OpenShift enforces user namespaces by default for regular workloads (hostUsers is gated behind admin-only SCCs), which makes the spoofed capabilities namespace-scoped and ineffective for privilege escalation; SELinux type enforcement (container_t) blocks privilege transitions independently of capabilities; seccomp filters persist through checkpoint/restore and cannot be corrupted via the parasite; and kernel mount namespace ownership checks on RHEL 9/10 kernels prevent mount-based container escape even with spoofed capabilities.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-18107",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "crit",
+      "epoch": "0",
+      "version": "3.19",
+      "release": "3.an23"
+    },
+    {
+      "name": "criu",
+      "epoch": "0",
+      "version": "3.19",
+      "release": "3.an23"
+    },
+    {
+      "name": "criu-devel",
+      "epoch": "0",
+      "version": "3.19",
+      "release": "3.an23"
+    },
+    {
+      "name": "criu-doc",
+      "epoch": "0",
+      "version": "3.19",
+      "release": "3.an23"
+    },
+    {
+      "name": "criu-libs",
+      "epoch": "0",
+      "version": "3.19",
+      "release": "3.an23"
+    },
+    {
+      "name": "criu-ns",
+      "epoch": "0",
+      "version": "3.19",
+      "release": "3.an23"
+    },
+    {
+      "name": "python3-criu",
+      "epoch": "0",
+      "version": "3.19",
+      "release": "3.an23"
+    }
+  ]
+}

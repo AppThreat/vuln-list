@@ -1,0 +1,590 @@
+{
+  "id": "ANSA-2021:0075",
+  "title": "ANSA-2021:0075: virt:an and virt-devel:an security and bug fix update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2021-09-06",
+  "updated": "2021-09-06 14:12:26",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2020-13754:\nhw/pci/msix.c in QEMU 4.2.0 allows guest OS users to trigger an out-of-bounds access via a crafted address in an msi-x mmio operation.\n\nCVE-2020-27617:\neth_get_gso_type in net/eth.c in QEMU 4.2.1 allows guest OS users to trigger an assertion failure. A guest can crash the QEMU process via packet data that lacks a valid Layer 3 protocol.\n\nCVE-2021-20221:\nAn out-of-bounds heap buffer access issue was found in the ARM Generic Interrupt Controller emulator of QEMU up to and including qemu 4.2.0on aarch64 platform. The issue occurs because while writing an interrupt ID to the controller memory area, it is not masked to be 4 bits wide. It may lead to the said issue while updating controller state fields and their subsequent processing. A privileged guest user may use this flaw to crash the QEMU process on the host resulting in DoS scenario.\n\nCVE-2021-3416:\nA potential stack overflow via infinite loop issue was found in various NIC emulators of QEMU in versions up to and including 5.2.0. The issue occurs in loopback mode of a NIC wherein reentrant DMA checks get bypassed. A guest user/process may use this flaw to consume CPU cycles or crash the QEMU process on the host resulting in DoS scenario.\n\nCVE-2021-3504:\nA flaw was found in the hivex library in versions before 1.3.20. It is caused due to a lack of bounds check within the hivex_open function. An attacker could input a specially crafted Windows Registry (hive) file which would cause hivex to read memory beyond its normal bounds or cause the program to crash. The highest threat from this vulnerability is to system availability.",
+  "cves": [
+    {
+      "id": "CVE-2020-13754",
+      "cvss3": "5.0/CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:C/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2020-27617",
+      "cvss3": "3.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2021-20221",
+      "cvss3": "2.5/CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:C/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2021-3416",
+      "cvss3": "3.2/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:C/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2021-3504",
+      "cvss3": "5.4/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "hivex",
+      "version": "1.3.18",
+      "release": "21.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "hivex-devel",
+      "version": "1.3.18",
+      "release": "21.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-bash-completion",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-benchmarking",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-devel",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-gfs2",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-gobject",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-gobject-devel",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-inspect-icons",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-java",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-java-devel",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-javadoc",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-man-pages-ja",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-man-pages-uk",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-rescue",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-rsync",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-tools",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-tools-c",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-winsupport",
+      "version": "8.2",
+      "release": "1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libguestfs-xfs",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libiscsi",
+      "version": "1.18.0",
+      "release": "8.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "libiscsi-devel",
+      "version": "1.18.0",
+      "release": "8.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "libiscsi-utils",
+      "version": "1.18.0",
+      "release": "8.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "libnbd",
+      "version": "1.2.2",
+      "release": "1.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "libnbd-devel",
+      "version": "1.2.2",
+      "release": "1.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "libvirt",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-admin",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-bash-completion",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-client",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-config-network",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-config-nwfilter",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-interface",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-network",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-nodedev",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-nwfilter",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-qemu",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-secret",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-storage",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-storage-core",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-storage-disk",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-storage-gluster",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-storage-iscsi",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-storage-iscsi-direct",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-storage-logical",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-storage-mpath",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-storage-rbd",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-driver-storage-scsi",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-daemon-kvm",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-dbus",
+      "version": "1.3.0",
+      "release": "2.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-devel",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-docs",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-libs",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-lock-sanlock",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-nss",
+      "version": "6.0.0",
+      "release": "35.1.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "libvirt-python",
+      "version": "6.0.0",
+      "release": "1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "lua-guestfs",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "nbdfuse",
+      "version": "1.2.2",
+      "release": "1.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "nbdkit",
+      "version": "1.16.2",
+      "release": "4.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "nbdkit-bash-completion",
+      "version": "1.16.2",
+      "release": "4.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "nbdkit-basic-filters",
+      "version": "1.16.2",
+      "release": "4.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "nbdkit-basic-plugins",
+      "version": "1.16.2",
+      "release": "4.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "nbdkit-curl-plugin",
+      "version": "1.16.2",
+      "release": "4.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "nbdkit-devel",
+      "version": "1.16.2",
+      "release": "4.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "nbdkit-example-plugins",
+      "version": "1.16.2",
+      "release": "4.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "nbdkit-gzip-plugin",
+      "version": "1.16.2",
+      "release": "4.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "nbdkit-linuxdisk-plugin",
+      "version": "1.16.2",
+      "release": "4.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "nbdkit-python-plugin",
+      "version": "1.16.2",
+      "release": "4.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "nbdkit-server",
+      "version": "1.16.2",
+      "release": "4.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "nbdkit-ssh-plugin",
+      "version": "1.16.2",
+      "release": "4.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "nbdkit-vddk-plugin",
+      "version": "1.16.2",
+      "release": "4.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "nbdkit-xz-filter",
+      "version": "1.16.2",
+      "release": "4.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "netcf",
+      "version": "0.2.8",
+      "release": "12.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "netcf-devel",
+      "version": "0.2.8",
+      "release": "12.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "netcf-libs",
+      "version": "0.2.8",
+      "release": "12.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "ocaml-hivex",
+      "version": "1.3.18",
+      "release": "21.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "ocaml-hivex-devel",
+      "version": "1.3.18",
+      "release": "21.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "ocaml-libguestfs",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "ocaml-libguestfs-devel",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "ocaml-libnbd",
+      "version": "1.2.2",
+      "release": "1.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "ocaml-libnbd-devel",
+      "version": "1.2.2",
+      "release": "1.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "perl-Sys-Guestfs",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "perl-Sys-Virt",
+      "version": "6.0.0",
+      "release": "1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "perl-hivex",
+      "version": "1.3.18",
+      "release": "21.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "python3-hivex",
+      "version": "1.3.18",
+      "release": "21.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "python3-libguestfs",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "python3-libnbd",
+      "version": "1.2.2",
+      "release": "1.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "python3-libvirt",
+      "version": "6.0.0",
+      "release": "1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "qemu-guest-agent",
+      "version": "4.2.0",
+      "release": "48.0.1.module+an8.4.0+10380+f5bd2a4a.3"
+    },
+    {
+      "name": "qemu-img",
+      "version": "4.2.0",
+      "release": "48.0.1.module+an8.4.0+10380+f5bd2a4a.3"
+    },
+    {
+      "name": "qemu-kvm",
+      "version": "4.2.0",
+      "release": "48.0.1.module+an8.4.0+10380+f5bd2a4a.3"
+    },
+    {
+      "name": "qemu-kvm-block-curl",
+      "version": "4.2.0",
+      "release": "48.0.1.module+an8.4.0+10380+f5bd2a4a.3"
+    },
+    {
+      "name": "qemu-kvm-block-gluster",
+      "version": "4.2.0",
+      "release": "48.0.1.module+an8.4.0+10380+f5bd2a4a.3"
+    },
+    {
+      "name": "qemu-kvm-block-iscsi",
+      "version": "4.2.0",
+      "release": "48.0.1.module+an8.4.0+10380+f5bd2a4a.3"
+    },
+    {
+      "name": "qemu-kvm-block-rbd",
+      "version": "4.2.0",
+      "release": "48.0.1.module+an8.4.0+10380+f5bd2a4a.3"
+    },
+    {
+      "name": "qemu-kvm-block-ssh",
+      "version": "4.2.0",
+      "release": "48.0.1.module+an8.4.0+10380+f5bd2a4a.3"
+    },
+    {
+      "name": "qemu-kvm-common",
+      "version": "4.2.0",
+      "release": "48.0.1.module+an8.4.0+10380+f5bd2a4a.3"
+    },
+    {
+      "name": "qemu-kvm-core",
+      "version": "4.2.0",
+      "release": "48.0.1.module+an8.4.0+10380+f5bd2a4a.3"
+    },
+    {
+      "name": "qemu-kvm-tests",
+      "version": "4.2.0",
+      "release": "48.0.1.module+an8.4.0+10380+f5bd2a4a.3"
+    },
+    {
+      "name": "ruby-hivex",
+      "version": "1.3.18",
+      "release": "21.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "ruby-libguestfs",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "seabios",
+      "version": "1.13.0",
+      "release": "2.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "seabios-bin",
+      "version": "1.13.0",
+      "release": "2.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "seavgabios-bin",
+      "version": "1.13.0",
+      "release": "2.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "sgabios",
+      "epoch": "1",
+      "version": "0.20170427git",
+      "release": "3.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "sgabios-bin",
+      "epoch": "1",
+      "version": "0.20170427git",
+      "release": "3.module+an8.4.0+10287+3be9aa75"
+    },
+    {
+      "name": "supermin",
+      "version": "5.1.19",
+      "release": "10.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "supermin-devel",
+      "version": "5.1.19",
+      "release": "10.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "virt-dib",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    },
+    {
+      "name": "virt-v2v",
+      "version": "1.40.2",
+      "release": "27.0.1.module+an8.4.0+10380+f5bd2a4a"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "ANSA-2026:2065",
+  "title": "ANSA-2026:2065: nodejs security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-12-17",
+  "updated": "2026-12-17 16:30:11",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-143941:\nA use-after-free in Node.js HTTP/2 file responses lets a remote, unauthenticated client crash a server that uses stream.respondWithFD(). FileHandle::ReadStart() hands the in-flight read to the libuv thread pool, but the read only refers to its FileHandle through a raw pointer, and the FileHandle is a weak object kept alive by its JavaScript wrapper. When the client resets the stream with RST_STREAM while that read is still pending, the JavaScript object becomes unreachable and the FileHandle is garbage collected, freeing the uv_fs_t request that libuv still holds. When the read completes, libuv dereferences the freed request and the process terminates with a segmentation fault. The attack works over TLS and cleartext HTTP/2 with default settings. This vulnerability affects Node.js 26.x, 24.x, and 22.x.\n\nCVE-2026-143942:\nA client certificate validation flaw in Node.js TLS lets a client keep socket.authorized set to true after switching to an untrusted certificate. onServerSocketSecure() in lib/internal/tls/wrap.js runs for every server handshake, including TLS 1.2 renegotiation, and sets authorized to true when the client certificate is valid, but never resets it to false when a later certificate fails verification. On a server configured with requestCert, a ca and rejectUnauthorized set to false, which checks authorized together with the certificate identity to authenticate users, a client that first connects with any certificate issued by the trusted CA can renegotiate with a certificate for any other identity, issued by an untrusted CA, and still be reported as authorized, impersonating that user. This vulnerability affects Node.js 26.x, 24.x, and 22.x.\n\nCVE-2026-143943:\nAn incomplete fix for CVE-2026-106072 in Node.js TLS hostname verification lets a certificate that only carries a DNS name authenticate an IPv6 endpoint. tls.checkServerIdentity() classifies a host as an IP address with net.isIP(), but a bracketed IPv6 literal such as [::1], which is what new URL().hostname returns, is never recognized as an IP, so it is matched against the certificate DNS names instead of its IP address SANs. A certificate containing a DNS name of [::1] and no IP address SAN is therefore accepted for that host, while the correct certificate carrying the IP address SAN is refused. An attacker able to present such a certificate, typically issued by a private or internal CA, can impersonate the IPv6 server to clients that pass the bracketed hostname to https.request() or tls.connect() and read or modify their traffic. This vulnerability affects Node.js 26.x, 24.x, and 22.x.\n\nCVE-2026-143947:\nA client certificate authorization bypass in Node.js TLS lets a client authenticated for one SNI hostname resume its session on another hostname served by the same server that does not trust its certificate. When a server implements the documented external session cache through the 'newSession' and 'resumeSession' events, loadSession() passes the cached session returned by the application to OpenSSL before the SNI context of the new connection is selected, and the cached session carries no binding to the hostname it was created for. On a server that hosts several hostnames with server.addContext(), each with its own client CA, and requires client certificates, a client holding a valid certificate for one tenant can obtain a TLS 1.2 session there, reconnect with the SNI name of another tenant and resume it, and is reported as authorized for that tenant, reaching resources a fresh handshake would refuse. This vulnerability affects Node.js 26.x, 24.x, and 22.x.\n\nCVE-2026-143949:\nAn authorization bypass in Node.js net lets clients from blocked addresses reach a TCP server whose blockList stops being enforced after the server is transferred to a Worker. A net.Server created with the blockList option rejects listed peers in onconnection() before a socket is created or the connection event is emitted, but when a listening server is transferred with worker.postMessage(..., [server]), Server.prototype[kTransfer] copies the other construction-time options without the block list, and the server rebuilt in the receiving Worker has none. Every connection is then accepted, including from addresses the application explicitly blocked, and reaches the application's connection handler without any error or warning. An application that relies on blockList to restrict which network peers can connect therefore silently fails open once it moves its listening server to a Worker. This vulnerability affects Node.js 26.x and 24.x.\n\nCVE-2026-144275:\nAn incomplete fix for CVE-2026-123871 in Node.js proxy support lets proxy credentials reach error messages when the proxy URL cannot be parsed. The fallback in redactProxyUrl() only removed credentials found between a literal // and an @ with no / in between, so an unencoded /, \\, ? or # or a line break in the credentials, an http:/ or http:\\\\ separator, or a missing scheme left the username and password, in full or in part, in ERR_PROXY_INVALID_CONFIG messages, and ProxyConfig.href was not always redacted in ERR_PROXY_TUNNEL messages. With NODE_USE_ENV_PROXY, a proxy URL that only the fetch dispatcher rejects also printed the raw value on stderr before user code runs. The proxy URL comes from the environment or the application, but these messages reach a much wider audience, such as stderr, container logs and log aggregation services. This vulnerability affects Node.js 26.x, 24.x, and 22.x.\n\nCVE-2026-144276:\nAn incomplete fix for CVE-2026-58040 in Node.js HTTPS lets a server certificate that fails a per-request checkServerIdentity callback be accepted when the request is made through http.request() with an explicit https.Agent. The fix for CVE-2026-58040 marks requests that carry their own checkServerIdentity so that the agent does not hand them a reused socket or resume a cached TLS session, but the mark was only set inside https.request(), so a request created with http.request({ protocol: 'https:', agent, checkServerIdentity }) reached the same agent unmarked. Such a request could be served on a kept-alive socket or a resumed session established by an earlier request without the check, and the callback was never run. An attacker able to intercept the connection with a certificate that chains to a trusted CA but fails the application's pin can therefore read responses intended for the pinned server. This vulnerability affects Node.js 26.x, 24.x, and 22.x.\n\nCVE-2026-144277:\nAn incomplete fix for CVE-2026-48934 in Node.js TLS lets a client skip hostname verification by resuming a session that was obtained from a connection whose server identity check failed. When a client connects with rejectUnauthorized set to false and the server certificate does not match the requested servername, the connection still completes and the resulting session is bound to the claimed servername. If the application later passes that session to tls.connect() with rejectUnauthorized set to true and the same servername, the handshake is resumed, checkServerIdentity is not run again because the session is reused, and the socket is reported as authorized for a peer that never proved that identity. An attacker that can present a certificate from a trusted CA for a different name to the first connection can then be accepted as the intended server on the later verified connection, and read the data the client sends. This vulnerability affects Node.js 26.x, 24.x, and 22.x.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-143941",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-143942",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-143943",
+      "cvss3": "7.4/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-143947",
+      "cvss3": "6.8/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-143949",
+      "cvss3": "4.8/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-144275",
+      "cvss3": "6.2/CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-144276",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-144277",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "nodejs",
+      "epoch": "1",
+      "version": "24.24.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "nodejs-devel",
+      "epoch": "1",
+      "version": "24.24.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "nodejs-docs",
+      "epoch": "1",
+      "version": "24.24.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "nodejs-full-i18n",
+      "epoch": "1",
+      "version": "24.24.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "nodejs-libs",
+      "epoch": "1",
+      "version": "24.24.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "nodejs-npm",
+      "epoch": "1",
+      "version": "11.21.3",
+      "release": "1.24.24.0.1.an23"
+    },
+    {
+      "name": "v8-13.6-devel",
+      "epoch": "3",
+      "version": "13.6.233.17",
+      "release": "1.24.24.0.1.an23"
+    }
+  ]
+}

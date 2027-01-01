@@ -1,0 +1,47 @@
+{
+  "id": "ANSA-2026:0240",
+  "title": "ANSA-2026:0240: libsoup security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-03-05",
+  "updated": "2026-03-05 08:53:27",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-1760:\nA flaw was found in SoupServer. This HTTP request smuggling vulnerability occurs because SoupServer improperly handles requests that combine Transfer-Encoding: chunked and Connection: keep-alive headers. A remote, unauthenticated client can exploit this by sending specially crafted requests, causing SoupServer to fail to close the connection as required by RFC 9112. This allows the attacker to smuggle additional requests over the persistent connection, leading to unintended request processing and potential denial-of-service (DoS) conditions.\n\nCVE-2026-1761:\nA flaw was found in libsoup. This stack-based buffer overflow vulnerability occurs during the parsing of multipart HTTP responses due to an incorrect length calculation. A remote attacker can exploit this by sending a specially crafted multipart HTTP response, which can lead to memory corruption. This issue may result in application crashes or arbitrary code execution in applications that process untrusted server responses, and it does not require authentication or user interaction.\n\nCVE-2026-1801:\nA flaw was found in libsoup, an HTTP client/server library. This HTTP Request Smuggling vulnerability arises from non-RFC-compliant parsing in the soup_filter_input_stream_read_line() logic, where libsoup accepts malformed chunk headers, such as lone line feed (LF) characters instead of the required carriage return and line feed (CRLF). A remote attacker can exploit this without authentication or user interaction by sending specially crafted chunked requests. This allows libsoup to parse and process multiple HTTP requests from a single network message, potentially leading to information disclosure.\n\nCVE-2026-2369:\nNo description is available for this CVE.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-1760",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2026-1761",
+      "cvss3": "8.6/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:L"
+    },
+    {
+      "id": "CVE-2026-1801",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-2369",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "libsoup",
+      "epoch": "0",
+      "version": "2.74.3",
+      "release": "22.an23"
+    },
+    {
+      "name": "libsoup-devel",
+      "epoch": "0",
+      "version": "2.74.3",
+      "release": "22.an23"
+    },
+    {
+      "name": "libsoup-doc",
+      "epoch": "0",
+      "version": "2.74.3",
+      "release": "22.an23"
+    }
+  ]
+}

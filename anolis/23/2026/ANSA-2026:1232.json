@@ -1,0 +1,35 @@
+{
+  "id": "ANSA-2026:1232",
+  "title": "ANSA-2026:1232: libssh2 security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-09-10",
+  "updated": "2026-09-10 19:09:13",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-66032:\nlibssh2 through 1.11.1, fixed in commit 5e47761, contains a double-free vulnerability in the sftp_open() function in src/sftp.c that allows a malicious SSH server to corrupt the heap of any authenticated client opening an SFTP session. When a server responds to SSH_FXP_OPEN with SSH_FXP_STATUS containing FX_OK, the response data buffer is freed, and if a subsequent sftp_packet_require() call returns a specific error such as LIBSSH2_ERROR_CHANNEL_PACKET_EXCEEDED, the same pointer is freed a second time, enabling tcache dup conditions on glibc systems that allow overlapping allocations and function pointer overwrites.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-66032",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "libssh2",
+      "epoch": "0",
+      "version": "1.11.1",
+      "release": "4.an23"
+    },
+    {
+      "name": "libssh2-devel",
+      "epoch": "0",
+      "version": "1.11.1",
+      "release": "4.an23"
+    },
+    {
+      "name": "libssh2-docs",
+      "epoch": "0",
+      "version": "1.11.1",
+      "release": "4.an23"
+    }
+  ]
+}

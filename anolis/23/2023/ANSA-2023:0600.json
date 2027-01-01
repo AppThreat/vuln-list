@@ -1,0 +1,31 @@
+{
+  "id": "ANSA-2023:0600",
+  "title": "ANSA-2023:0600: squashfs-tools security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2023-10-19",
+  "updated": "2023-10-19 15:20:01",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2021-40153:\nsquashfs_opendir in unsquash-1.c in Squashfs-Tools 4.5 stores the filename in the directory entry; this is then used by unsquashfs to create the new file during the unsquash. The filename is not validated for traversal outside of the destination directory, and thus allows writing to locations outside of the destination.\n\nCVE-2021-41072:\nsquashfs_opendir in unsquash-2.c in Squashfs-Tools 4.5 allows Directory Traversal, a different vulnerability than CVE-2021-40153. A squashfs filesystem that has been crafted to include a symbolic link and then contents under the same filename in a filesystem can cause unsquashfs to first create the symbolic link pointing outside the expected directory, and then the subsequent write operation will cause the unsquashfs process to write through the symbolic link elsewhere in the filesystem.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2021-40153",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H"
+    },
+    {
+      "id": "CVE-2021-41072",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "squashfs-tools",
+      "version": "4.6.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "squashfs-tools-doc",
+      "version": "4.6.1",
+      "release": "1.an23"
+    }
+  ]
+}

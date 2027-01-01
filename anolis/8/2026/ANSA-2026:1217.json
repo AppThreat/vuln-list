@@ -1,0 +1,61 @@
+{
+  "id": "ANSA-2026:1217",
+  "title": "ANSA-2026:1217: 389-ds-base security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-09-03",
+  "updated": "2026-09-03 16:32:28",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-11770:\nA flaw was found in 389 Directory Server. An unauthenticated remote attacker can inject LDAP search filters into the CleanAllRUV replication status-check extended operation. Because the handler performs the search against cn=config with elevated replication plugin privileges and returns a boolean match result, the attacker can extract sensitive server configuration metadata, including replication bind DNs and password storage scheme information.\n\nCVE-2026-11788:\nA flaw was found in 389 Directory Server. The dereference control plugin does not check for allocation failure before using a BER structure, allowing an unauthenticated remote attacker to crash the LDAP server when the system is under memory pressure.\n\nCVE-2026-15722:\nA stack buffer overflow flaw was found in 389 Directory Server (389-ds-base). The get_ruvelement_from_berval() function in repl5_ruv.c copies digit characters from a network-supplied RUV berval into a fixed 16-byte stack buffer without bounds checking. A remote unauthenticated attacker can crash the LDAP server by sending a crafted StartNSDS50ReplicationRequest extended operation containing a replica ID field with more than 16 digit characters. The overflow occurs during payload decoding, before any authorization check. Stack protectors limit impact to denial of service.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-11770",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-11788",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-15722",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "389-ds-base",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "26.0.1.module+an8.10.0+11463+84c31b48"
+    },
+    {
+      "name": "389-ds-base-devel",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "26.0.1.module+an8.10.0+11463+84c31b48"
+    },
+    {
+      "name": "389-ds-base-legacy-tools",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "26.0.1.module+an8.10.0+11463+84c31b48"
+    },
+    {
+      "name": "389-ds-base-libs",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "26.0.1.module+an8.10.0+11463+84c31b48"
+    },
+    {
+      "name": "389-ds-base-snmp",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "26.0.1.module+an8.10.0+11463+84c31b48"
+    },
+    {
+      "name": "python3-lib389",
+      "epoch": "0",
+      "version": "1.4.3.39",
+      "release": "26.0.1.module+an8.10.0+11463+84c31b48"
+    }
+  ]
+}

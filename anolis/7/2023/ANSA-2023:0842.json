@@ -1,0 +1,106 @@
+{
+  "id": "ANSA-2023:0842",
+  "title": "ANSA-2023:0842: kernel security update (Important)",
+  "product": "Anolis 7",
+  "issued": "2023-12-11",
+  "updated": "2023-12-11 16:51:26",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 7 that fix the following vulnerabilities:\n\nCVE-2022-40982:\nInformation exposure through microarchitectural state after transient execution in certain vector execution units for some Intel(R) Processors may allow an authenticated user to potentially enable information disclosure via local access.\n\nCVE-2023-3611:\nAn out-of-bounds write vulnerability in the Linux kernel's net/sched: sch_qfq component can be exploited to achieve local privilege escalation. The qfq_change_agg() function in net/sched/sch_qfq.c allows an out-of-bounds write because lmax is updated according to packet sizes without bounds checks. We recommend upgrading past commit 3e337087c3b5805fe0b8a46ba622a962880b5d64.\n\nCVE-2023-3776:\nA use-after-free vulnerability in the Linux kernel's net/sched: cls_fw component can be exploited to achieve local privilege escalation. If tcf_change_indev() fails, fw_set_parms() will immediately return an error after incrementing or decrementing the reference counter in tcf_bind_filter(). If an attacker can control the reference counter and set it to zero, they can cause the reference to be freed, leading to a use-after-free vulnerability. We recommend upgrading past commit 0323bce598eea038714f941ce2b22541c46d488f.\n\nCVE-2023-4128:\n** REJECT ** DO NOT USE THIS CVE RECORD. ConsultIDs: CVE-2023-4206, CVE-2023-4207, CVE-2023-4208. Reason: This record is a duplicate of CVE-2023-4206, CVE-2023-4207, CVE-2023-4208. Notes: All CVE users should reference CVE-2023-4206, CVE-2023-4207, CVE-2023-4208 instead of this record. All references and descriptions in this record have been removed to prevent accidental usage.\n\nCVE-2023-4206:\nA use-after-free vulnerability in the Linux kernel's net/sched: cls_route component can be exploited to achieve local privilege escalation. When route4_change() is called on an existing filter, the whole tcf_result struct is always copied into the new instance of the filter. This causes a problem when updating a filter bound to a class, as tcf_unbind_filter() is always called on the old instance in the success path, decreasing filter_cnt of the still referenced class and allowing it to be deleted, leading to a use-after-free. We recommend upgrading past commit b80b829e9e2c1b3f7aae34855e04d8f6ecaf13c8.\n\nCVE-2023-4207:\nA use-after-free vulnerability in the Linux kernel's net/sched: cls_fw component can be exploited to achieve local privilege escalation. When fw_change() is called on an existing filter, the whole tcf_result struct is always copied into the new instance of the filter. This causes a problem when updating a filter bound to a class, as tcf_unbind_filter() is always called on the old instance in the success path, decreasing filter_cnt of the still referenced class and allowing it to be deleted, leading to a use-after-free. We recommend upgrading past commit 76e42ae831991c828cffa8c37736ebfb831ad5ec.\n\nCVE-2023-4208:\nA use-after-free vulnerability in the Linux kernel's net/sched: cls_u32 component can be exploited to achieve local privilege escalation. When u32_change() is called on an existing filter, the whole tcf_result struct is always copied into the new instance of the filter. This causes a problem when updating a filter bound to a class, as tcf_unbind_filter() is always called on the old instance in the success path, decreasing filter_cnt of the still referenced class and allowing it to be deleted, leading to a use-after-free. We recommend upgrading past commit 3044b16e7c6fe5d24b1cdbcf1bd0a9d92d1ebd81.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2022-40982",
+      "cvss3": "6.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2023-3611",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2023-3776",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2023-4128",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2023-4206",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2023-4207",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2023-4208",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "version": "3.10.0",
+      "release": "1160.105.1.0.1.an7"
+    },
+    {
+      "name": "kernel",
+      "version": "3.10.0",
+      "release": "1160.105.1.0.1.an7"
+    },
+    {
+      "name": "kernel-abi-whitelists",
+      "version": "3.10.0",
+      "release": "1160.105.1.0.1.an7"
+    },
+    {
+      "name": "kernel-debug",
+      "version": "3.10.0",
+      "release": "1160.105.1.0.1.an7"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "version": "3.10.0",
+      "release": "1160.105.1.0.1.an7"
+    },
+    {
+      "name": "kernel-devel",
+      "version": "3.10.0",
+      "release": "1160.105.1.0.1.an7"
+    },
+    {
+      "name": "kernel-doc",
+      "version": "3.10.0",
+      "release": "1160.105.1.0.1.an7"
+    },
+    {
+      "name": "kernel-headers",
+      "version": "3.10.0",
+      "release": "1160.105.1.0.1.an7"
+    },
+    {
+      "name": "kernel-tools",
+      "version": "3.10.0",
+      "release": "1160.105.1.0.1.an7"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "version": "3.10.0",
+      "release": "1160.105.1.0.1.an7"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "version": "3.10.0",
+      "release": "1160.105.1.0.1.an7"
+    },
+    {
+      "name": "perf",
+      "version": "3.10.0",
+      "release": "1160.105.1.0.1.an7"
+    },
+    {
+      "name": "python-perf",
+      "version": "3.10.0",
+      "release": "1160.105.1.0.1.an7"
+    }
+  ]
+}

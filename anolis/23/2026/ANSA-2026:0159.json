@@ -1,0 +1,59 @@
+{
+  "id": "ANSA-2026:0159",
+  "title": "ANSA-2026:0159: glib2 security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-02-06",
+  "updated": "2026-02-06 16:23:34",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-0988:\nA flaw was found in glib. Missing validation of offset and count parameters in the g_buffered_input_stream_peek() function can lead to an integer overflow during length calculation. When specially crafted values are provided, this overflow results in an incorrect size being passed to memcpy(), triggering a buffer overflow. This can cause application crashes, leading to a Denial of Service (DoS).\n\nCVE-2026-1484:\nA flaw was found in the GLib Base64 encoding routine when processing very large input data. Due to incorrect use of integer types during length calculation, the library may miscalculate buffer boundaries. This can cause memory writes outside the allocated buffer. Applications that process untrusted or extremely large Base64 input using GLib may crash or behave unpredictably.\n\nCVE-2026-1485:\nA flaw was found in Glib's content type parsing logic. This buffer underflow vulnerability occurs because the length of a header line is stored in a signed integer, which can lead to integer wraparound for very large inputs. This results in pointer underflow and out-of-bounds memory access. Exploitation requires a local user to install or process a specially crafted treemagic file, which can lead to local denial of service or application instability.\n\nCVE-2026-1489:\nA flaw was found in GLib. An integer overflow vulnerability in its Unicode case conversion implementation can lead to memory corruption. By processing specially crafted and extremely large Unicode strings, an attacker could trigger an undersized memory allocation, resulting in out-of-bounds writes. This could cause applications utilizing GLib for string conversion to crash or become unstable.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-0988",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2026-1484",
+      "cvss3": "4.2/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:L"
+    },
+    {
+      "id": "CVE-2026-1485",
+      "cvss3": "2.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2026-1489",
+      "cvss3": "5.4/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "glib2",
+      "epoch": "0",
+      "version": "2.78.3",
+      "release": "11.an23"
+    },
+    {
+      "name": "glib2-devel",
+      "epoch": "0",
+      "version": "2.78.3",
+      "release": "11.an23"
+    },
+    {
+      "name": "glib2-doc",
+      "epoch": "0",
+      "version": "2.78.3",
+      "release": "11.an23"
+    },
+    {
+      "name": "glib2-static",
+      "epoch": "0",
+      "version": "2.78.3",
+      "release": "11.an23"
+    },
+    {
+      "name": "glib2-tests",
+      "epoch": "0",
+      "version": "2.78.3",
+      "release": "11.an23"
+    }
+  ]
+}

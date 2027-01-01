@@ -1,0 +1,77 @@
+{
+  "id": "ANSA-2026:0951",
+  "title": "ANSA-2026:0951: curl security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-07-16",
+  "updated": "2026-07-16 15:52:55",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-5545:\nlibcurl might in some circumstances reuse the wrong connection when asked to\ndo an authenticated HTTP(S) request after a Negotiate-authenticated one, when\nboth use the same host.\nlibcurl features a pool of recent connections so that subsequent requests can\nreuse an existing connection to avoid overhead.\nWhen reusing a connection a range of criteria must be met. Due to a logical\nerror in the code, a request that was issued by an application could\nwrongfully reuse an existing connection to the same server that was\nauthenticated using different credentials.\nAn application that first uses Negotiate authentication to a server with\n`user1:password1` and then does another operation to the same server asking\nfor any authentication method but for `user2:password2` (while the previous\nconnection is still alive) - the second request gets confused and wrongly\nreuses the same connection and sends the new request over that connection\nthinking it uses a mix of user1's and user2's credentials when it is in fact\nstill using the connection authenticated for user1...\n\nCVE-2026-6253:\ncurl might erroneously pass on credentials for a first proxy to a second\nproxy.\nThis can happen when the following conditions are true:\n1. curl is setup to use specific different proxies for different URL schemes\n2. the first proxy needs credentials\n3. the second proxy uses no credentials\n4. while using the first proxy (using say `http://`), curl is asked to follow\na redirect to a URL using another scheme (say `https://`), accessed using a\nsecond, different, proxy\n\nCVE-2026-6276:\nUsing libcurl, when a custom `Host:` header is first set for an HTTP request\nand a second request is subsequently done using the same *easy handle* but\nwithout the custom `Host:` header set, the second request would use stale\ninformation and pass on cookies meant for the first host in the second\nrequest. Leak them.\n\nCVE-2026-6429:\nWhen asked to both use a `.netrc` file for credentials and to follow HTTP\nredirects, libcurl could leak the password used for the first host to the\nfollowed-to host under certain circumstances.\n\nCVE-2026-8924:\nA flaw in curl’s cookie parsing logic allows a malicious HTTP server to set\n'super cookies' that bypass the Public Suffix List check. This enables an\nattacker-controlled origin to inject cookies that curl subsequently scopes and\ntransmits to unrelated third-party domains.\n\nCVE-2026-8927:\nWhen reusing a libcurl handle for sequential transfers driven by\nenvironment-variable proxy configuration, libcurl fails to clear the proxy\nauthentication state between requests. Specifically, if the initial transfer\nauthenticates against `proxyA` using Digest auth, a subsequent transfer routed\nthrough `proxyB` erroneously leaks the `Proxy-Authorization:` header intended\nsolely for `proxyA`.\n\nCVE-2026-9547:\nWhen a libcurl-based application performs transfers via `SCP://` or `SFTP://`\nand utilizes the `CURLOPT_SSH_KEYFUNCTION` callback, it may silently accept an\nuntrusted server. This vulnerability occurs when a server presents a host key\ntype that does not match the specific key type already recorded for that host\nin the `known_hosts` file. Instead of rejecting the mismatch, the callback\nmechanism fails to properly enforce the restriction, allowing the connection\nto succeed without warning and risking a potential man-in-the-middle attack.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-5545",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-6253",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-6276",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-6429",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-8924",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-8927",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-9547",
+      "cvss3": "7.4/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "curl",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "24.an23"
+    },
+    {
+      "name": "curl-doc",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "24.an23"
+    },
+    {
+      "name": "curl-minimal",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "24.an23"
+    },
+    {
+      "name": "libcurl",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "24.an23"
+    },
+    {
+      "name": "libcurl-devel",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "24.an23"
+    },
+    {
+      "name": "libcurl-minimal",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "24.an23"
+    }
+  ]
+}

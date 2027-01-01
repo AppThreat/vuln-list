@@ -1,0 +1,193 @@
+{
+  "id": "ANSA-2026:0776",
+  "title": "ANSA-2026:0776: php security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-06-03",
+  "updated": "2026-06-03 16:18:21",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-6735:\nA flaw was found in PHP, specifically within the PHP-FPM status page. Due to improper sanitation of user data, a remote attacker can craft a malicious URL. When a user views the PHP-FPM status page with this crafted URL, it can lead to the execution of arbitrary JavaScript code (Cross-Site Scripting or XSS) on their machine, potentially compromising their browser session or leading to further attacks.\n\nCVE-2026-7262:\nA flaw was found in PHP. When a PHP SOAP server has a typemap configured, the apache:Map decoding process checks the incorrect variable in case of a missing value element. This incorrect check leads to a NULL pointer dereference and allows a remote unauthenticated attacker to crash the PHP SOAP server process, resulting in a denial of service.\n\nCVE-2026-7568:\nA flaw was found in PHP. The metaphone() function in ext/standard/metaphone.c uses a signed int variable to track the current position within the input string. When an input string is longer than 2,147,483,647 bytes, a signed integer overflow can occur, leading to undefined behavior and an out-of-bounds read. This issue can cause a denial of service.\n\nCVE-2026-6722:\nIn PHP versions 8.2.* before 8.2.31, 8.3.* before 8.3.31, 8.4.* before 8.4.21, and 8.5.* before 8.5.6, the SOAP extension's object deduplication mechanism stores pointers to PHP objects in a global map without incrementing their reference counts. When an apache:Map node contains duplicate keys, processing the second entry overwrites the first in the temporary result map, freeing the original PHP object while its stale pointer remains in the map. A subsequent href reference to the freed node can copy the dangling pointer into the result. As PHP string allocations can reclaim the freed memory region, an attacker with control over the SOAP request body can exploit this use-after-free to achieve remote code execution.\n\nCVE-2025-14179:\nIn PHP versions 8.2.* before 8.2.31, 8.3.* before 8.3.31, 8.4.* before 8.4.21, and 8.5.* before 8.5.6, the PDO Firebird driver improperly handles NUL bytes when preparing SQL queries. During token-by-token query construction, a string token containing a NUL byte is copied via strncat(), which stops at the NUL byte, dropping the closing quote and causing subsequent SQL tokens to be interpreted as part of the string. This allows SQL injection when attacker-controlled values are quoted via PDO::quote() and embedded in SQL statements.\nCVE-2026-7261:\nIn PHP versions 8.2.* before 8.2.31, 8.3.* before 8.3.31, 8.4.* before 8.4.21, and 8.5.* before 8.5.6, when SoapServer is configured with SOAP_PERSISTENCE_SESSION, the handler object is persisted across requests via session storage. However, in the case SOAP requests results in an error, the persistance is handled incorrectly, resulting in freeing the object while keeping a pointer to it, which may lead to use-after-free. This may lead to memory corruption, information disclosure, or process crashes, with confidentiality, integrity, and availability impact on the vulnerable system.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2025-14179",
+      "cvss3": "9.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-6722",
+      "cvss3": "9.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-6735",
+      "cvss3": "5.4/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-7261",
+      "cvss3": "9.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-7262",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-7568",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "php",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-bcmath",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-cli",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-common",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-dba",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-dbg",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-devel",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-embedded",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-enchant",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-ffi",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-fpm",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-gd",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-gmp",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-intl",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-ldap",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-mbstring",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-mysqlnd",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-odbc",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-opcache",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-pdo",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-pgsql",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-process",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-snmp",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-soap",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-sodium",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-xml",
+      "epoch": "0",
+      "version": "8.3.31",
+      "release": "1.an23"
+    }
+  ]
+}

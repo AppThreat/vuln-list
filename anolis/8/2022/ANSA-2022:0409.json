@@ -1,0 +1,37 @@
+{
+  "id": "ANSA-2022:0409",
+  "title": "ANSA-2022:0409: Moderate: flatpak security and bug fix update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2022-06-15",
+  "updated": "2022-06-15 10:53:13",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2021-43860:\nFlatpak is a Linux application sandboxing and distribution framework. Prior to versions 1.12.3 and 1.10.6, Flatpak doesn't properly validate that the permissions displayed to the user for an app at install time match the actual permissions granted to the app at runtime, in the case that there's a null byte in the metadata file of an app. Therefore apps can grant themselves permissions without the consent of the user. Flatpak shows permissions to the user during install by reading them from the \"xa.metadata\" key in the commit metadata. This cannot contain a null terminator, because it is an untrusted GVariant. Flatpak compares these permissions to the *actual* metadata, from the \"metadata\" file to ensure it wasn't lied to. However, the actual metadata contents are loaded in several places where they are read as simple C-style strings. That means that, if the metadata file includes a null terminator, only the content of the file from *before* the terminator gets compared to xa.metadata. Thus, any permissions that appear in the metadata file after a null terminator are applied at runtime but not shown to the user. So maliciously crafted apps can give themselves hidden permissions. Users who have Flatpaks installed from untrusted sources are at risk in case the Flatpak has a maliciously crafted metadata file, either initially or in an update. This issue is patched in versions 1.12.3 and 1.10.6. As a workaround, users can manually check the permissions of installed apps by checking the metadata file or the xa.metadata key on the commit metadata.",
+  "cves": [
+    {
+      "id": "CVE-2021-43860",
+      "cvss3": "8.2/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "flatpak",
+      "version": "1.8.7",
+      "release": "1.an8"
+    },
+    {
+      "name": "flatpak-libs",
+      "version": "1.8.7",
+      "release": "1.an8"
+    },
+    {
+      "name": "flatpak-selinux",
+      "version": "1.8.7",
+      "release": "1.an8"
+    },
+    {
+      "name": "flatpak-session-helper",
+      "version": "1.8.7",
+      "release": "1.an8"
+    }
+  ]
+}

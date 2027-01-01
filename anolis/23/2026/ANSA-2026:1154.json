@@ -1,0 +1,61 @@
+{
+  "id": "ANSA-2026:1154",
+  "title": "ANSA-2026:1154: gstreamer1-plugins-bad-free security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-08-12",
+  "updated": "2026-08-12 18:36:32",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-12891:\nA flaw was found in the GStreamer gst-plugins-bad package. When processing a malformed H.266/VVC video stream with a crafted aspect ratio indicator value, the H.266 parser performs an out-of-bounds read of up to 8 bytes from adjacent memory. This flaw allows an attacker to craft a malicious H.266 video file or stream that, when processed by a GStreamer-based application, could leak limited memory contents through video metadata, potentially exposing sensitive information from the application's address space.\n\nCVE-2026-14935:\nA logic vulnerability was found in GStreamer's webrtcbin component. The _check_sdp_crypto() function contains an inverted boolean condition that causes it to accept remote SDP offers or answers that lack the required a=fingerprint attribute, while incorrectly rejecting those that include it. An attacker with the ability to intercept and modify WebRTC signaling messages could exploit this to bypass the SDP-level DTLS certificate fingerprint binding, weakening defenses against man-in-the-middle attacks on media streams.\n\nCVE-2026-3085:\nGStreamer rtpqdm2depay Heap-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.\nThe specific flaw exists within the processing of X-QDM RTP payloads. The issue results from the lack of proper validation of the length of user-supplied data prior to copying it to a heap-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28851.\n\nCVE-2026-52721:\nMultiple out-of-bounds read vulnerabilities were found in GStreamer's pcapparse element. Malformed PCAP records can trigger reads beyond buffer boundaries during IPv4/TCP header parsing. This element is primarily used in debugging pipelines, limiting real-world exposure. A local attacker could trick a user into processing a specially crafted PCAP file, potentially leading to a crash or information disclosure.\n\nCVE-2026-52722:\nA signed integer overflow vulnerability was found in GStreamer's VMnc decoder. A crafted VMnc stream with large cursor dimensions can overflow signed integer payload-size arithmetic, bypassing a length check and leading to out-of-bounds reads. A remote attacker could trick a user into opening a specially crafted VMnc file, potentially causing a crash or information disclosure.\n\nCVE-2026-59691:\nA heap buffer overflow vulnerability was found in GStreamer's rfbsrc plugin. When a client connects to a malicious RFB/VNC server that advertises a 16bpp framebuffer and sends Hextile-encoded updates, the Hextile background fill path writes 32-bit pixel values into a buffer allocated for 16-bit pixels. This type mismatch causes an out-of-bounds heap write that can lead to denial of service (process crash) and potential memory corruption.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-12891",
+      "cvss3": "4.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-14935",
+      "cvss3": "3.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-3085",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-52721",
+      "cvss3": "5.3/CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-52722",
+      "cvss3": "7.1/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-59691",
+      "cvss3": "7.1/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "gstreamer1-plugins-bad-free",
+      "epoch": "0",
+      "version": "1.28.5",
+      "release": "1.an23"
+    },
+    {
+      "name": "gstreamer1-plugins-bad-free-devel",
+      "epoch": "0",
+      "version": "1.28.5",
+      "release": "1.an23"
+    },
+    {
+      "name": "gstreamer1-plugins-bad-free-doc",
+      "epoch": "0",
+      "version": "1.28.5",
+      "release": "1.an23"
+    },
+    {
+      "name": "gstreamer1-plugins-bad-free-libs",
+      "epoch": "0",
+      "version": "1.28.5",
+      "release": "1.an23"
+    }
+  ]
+}

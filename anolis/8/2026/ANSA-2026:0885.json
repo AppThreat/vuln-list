@@ -1,0 +1,53 @@
+{
+  "id": "ANSA-2026:0885",
+  "title": "ANSA-2026:0885: opencryptoki  security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2026-06-26",
+  "updated": "2026-06-26 14:50:11",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-40253:\nopenCryptoki is a PKCS#11 library and provides tooling for Linux and AIX. In versions 3.26.0 and below, the BER/DER decoding functions in the shared common library (asn1.c) accept a raw pointer but no buffer length parameter, and trust attacker-controlled BER length fields without validating them against actual buffer boundaries. All primitive decoders are affected: ber_decode_INTEGER, ber_decode_SEQUENCE, ber_decode_OCTET_STRING, ber_decode_BIT_STRING, and ber_decode_CHOICE. Additionally, ber_decode_INTEGER can produce integer underflows when the encoded length is zero. An attacker supplying a malformed BER-encoded cryptographic object through PKCS#11 operations such as C_CreateObject or C_UnwrapKey, token loading from disk, or remote backend communication can trigger out-of-bounds reads. This affects all token backends (Soft, ICA, CCA, TPM, EP11, ICSF) since the vulnerable code is in the shared common library. A patch is available thorugh commit ed378f463ef73364c89feb0fc923f4dc867332a3.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-40253",
+      "cvss3": "6.8/CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "opencryptoki",
+      "epoch": "0",
+      "version": "3.22.0",
+      "release": "3.an8.3"
+    },
+    {
+      "name": "opencryptoki-devel",
+      "epoch": "0",
+      "version": "3.22.0",
+      "release": "3.an8.3"
+    },
+    {
+      "name": "opencryptoki-icsftok",
+      "epoch": "0",
+      "version": "3.22.0",
+      "release": "3.an8.3"
+    },
+    {
+      "name": "opencryptoki-libs",
+      "epoch": "0",
+      "version": "3.22.0",
+      "release": "3.an8.3"
+    },
+    {
+      "name": "opencryptoki-swtok",
+      "epoch": "0",
+      "version": "3.22.0",
+      "release": "3.an8.3"
+    },
+    {
+      "name": "opencryptoki-tpmtok",
+      "epoch": "0",
+      "version": "3.22.0",
+      "release": "3.an8.3"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "id": "ANSA-2025:0877",
+  "title": "ANSA-2025:0877: grub2 security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2025-11-27",
+  "updated": "2025-11-27 11:28:37",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2025-54770:\nA vulnerability has been identified in the GRUB2 bootloader's network module that poses an immediate Denial of Service (DoS) risk. This flaw is a Use-after-Free issue, caused because the net_set_vlan command is not properly unregistered when the network module is unloaded from memory. An attacker who can execute this command can force the system to access memory locations that are no longer valid. Successful exploitation leads directly to system instability, which can result in a complete crash and halt system availability\n\nCVE-2025-61661:\nA vulnerability has been identified in the GRUB (Grand Unified Bootloader) component. This flaw occurs because the bootloader mishandles string conversion when reading information from a USB device, allowing an attacker to exploit inconsistent length values. A local attacker can connect a maliciously configured USB device during the boot sequence to trigger this issue. A successful exploitation may lead GRUB to crash, leading to a Denial of Service. Data corruption may be also possible, although given the complexity of the exploit the impact is most likely limited.\n\nCVE-2025-61662:\nA Use-After-Free vulnerability has been discovered in GRUB's gettext module. This flaw stems from a programming error where the gettext command remains registered in memory after its module is unloaded. An attacker can exploit this condition by invoking the orphaned command, causing the application to access a memory location that is no longer valid. An attacker could exploit this vulnerability to cause grub to crash, leading to a Denial of Service. Possible data integrity or confidentiality compromise is not discarded.\n\nCVE-2025-61663:\nA vulnerability has been identified in the GRUB2 bootloader's normal command that poses an immediate Denial of Service (DoS) risk. This flaw is a Use-after-Free issue, caused because the normal command is not properly unregistered when the module is unloaded. An attacker who can execute this command can force the system to access memory locations that are no longer valid. Successful exploitation leads directly to system instability, which can result in a complete crash and halt system availability. Impact on the data integrity and confidentiality is also not discarded.\n\nCVE-2024-56737:\nGNU GRUB (aka GRUB2) through 2.12 has a heap-based buffer overflow in fs/hfs.c via crafted sblock data in an HFS filesystem.\n\nCVE-2025-0686:\nA flaw was found in grub2. When performing a symlink lookup from a romfs filesystem, grub's romfs filesystem module uses user-controlled parameters from the filesystem geometry to determine the internal buffer size, however, it improperly checks for integer overflows. A maliciously crafted filesystem may lead some of those buffer size calculations to overflow, causing it to perform a grub_malloc() operation with a smaller size than expected. As a result, the grub_romfs_read_symlink() may cause out-of-bounds writes when the calling grub_disk_read() function. This issue may be leveraged to corrupt grub's internal critical data and can result in arbitrary code execution by-passing secure boot protections.\n\nCVE-2025-0685:\nA flaw was found in grub2. When reading data from a jfs filesystem, grub's jfs filesystem module uses user-controlled parameters from the filesystem geometry to determine the internal buffer size, however, it improperly checks for integer overflows. A maliciouly crafted filesystem may lead some of those buffer size calculations to overflow, causing it to perform a grub_malloc() operation with a smaller size than expected. As a result, the grub_jfs_lookup_symlink() function will write past the internal buffer length during grub_jfs_read_file(). This issue can be leveraged to corrupt grub's internal critical data and may result in arbitrary code execution, by-passing secure boot protections.\n\nCVE-2025-0684:\nA flaw was found in grub2. When performing a symlink lookup from a reiserfs filesystem, grub's reiserfs fs module uses user-controlled parameters from the filesystem geometry to determine the internal buffer size, however, it improperly checks for integer overflows. A maliciouly crafted filesystem may lead some of those buffer size calculations to overflow, causing it to perform a grub_malloc() operation with a smaller size than expected. As a result, the grub_reiserfs_read_symlink() will call grub_reiserfs_read_real() with a overflown length parameter, leading to a heap based out-of-bounds write during data reading. This flaw may be leveraged to corrupt grub's internal critical data and can result in arbitrary code execution, by-passing secure boot protections.\n\nCVE-2025-1125:\nWhen reading data from a hfs filesystem, grub's hfs filesystem module uses user-controlled parameters from the filesystem metadata to calculate the internal buffers size, however it misses to properly check for integer overflows. A maliciouly crafted filesystem may lead some of those buffer size calculation to overflow, causing it to perform a grub_malloc() operation with a smaller size than expected. As a result the hfsplus_open_compressed_real() function will write past of the internal buffer length. This flaw may be leveraged to corrupt grub's internal critical data and may result in arbitrary code execution by-passing secure boot protections.\n\nCVE-2024-45778:\nA stack overflow flaw was found when reading a BFS file system. A crafted BFS filesystem may lead to an uncontrolled loop, causing grub2 to crash.\n\nCVE-2024-45780:\nA flaw was found in grub2. When reading tar files, grub2 allocates an internal buffer for the file name. However, it fails to properly verify the allocation against possible integer overflows. It's possible to cause the allocation length to overflow with a crafted tar file, leading to a heap out-of-bounds write. This flaw eventually allows an attacker to circumvent secure boot protections.\n\nCVE-2025-0689:\nWhen reading data from disk, the grub's UDF filesystem module utilizes the user controlled data length metadata to allocate its internal buffers. In certain scenarios, while iterating through disk sectors, it assumes the read size from the disk is always smaller than the allocated buffer size which is not guaranteed. A crafted filesystem image may lead to a heap-based buffer overflow resulting in critical data to be corrupted, resulting in the risk of arbitrary code execution by-passing secure boot protections.\n\nCVE-2024-45779:\nAn integer overflow flaw was found in the BFS file system driver in grub2. When reading a file with an indirect extent map, grub2 fails to validate the number of extent entries to be read. A crafted or corrupted BFS filesystem may cause an integer overflow during the file reading, leading to a heap of bounds read. As a consequence, sensitive data may be leaked, or grub2 will crash.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2024-45778",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-45779",
+      "cvss3": "6.0/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-45780",
+      "cvss3": "6.7/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2024-56737",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-0684",
+      "cvss3": "6.4/CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-0685",
+      "cvss3": "6.4/CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-0686",
+      "cvss3": "6.4/CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-0689",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-1125",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-54770",
+      "cvss3": "4.9/CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2025-61661",
+      "cvss3": "4.8/CVSS:3.1/AV:P/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H"
+    },
+    {
+      "id": "CVE-2025-61662",
+      "cvss3": "4.9/CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2025-61663",
+      "cvss3": "4.9/CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "grub2",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-common",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-doc",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-efi-aa64",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-efi-aa64-cdboot",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-efi-aa64-modules",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-efi-ia32",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-efi-ia32-cdboot",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-efi-ia32-modules",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-efi-loongarch64",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-efi-loongarch64-cdboot",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-efi-loongarch64-modules",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-efi-riscv64",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-efi-riscv64-cdboot",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-efi-riscv64-modules",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-efi-x64",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-efi-x64-cdboot",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-efi-x64-modules",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-emu",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-emu-modules",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-pc",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-pc-modules",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-tools",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-tools-efi",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-tools-extra",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    },
+    {
+      "name": "grub2-tools-minimal",
+      "epoch": "1",
+      "version": "2.12",
+      "release": "17.an23"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "id": "ANSA-2026:0775",
+  "title": "ANSA-2026:0775: ANSA: kernel security and bug fix update: kernel-5.10.134-19.6 (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-05-28",
+  "updated": "2026-05-28 19:55:09",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-46333:\nIn the Linux kernel, the following vulnerability has been resolved:\nptrace: slightly saner 'get_dumpable()' logic\nThe 'dumpability' of a task is fundamentally about the memory image of\nthe task - the concept comes from whether it can core dump or not - and\nmakes no sense when you don't have an associated mm.\nAnd almost all users do in fact use it only for the case where the task\nhas a mm pointer.\nBut we have one odd special case: ptrace_may_access() uses 'dumpable' to\ncheck various other things entirely independently of the MM (typically\nexplicitly using flags like PTRACE_MODE_READ_FSCREDS).  Including for\nthreads that no longer have a VM (and maybe never did, like most kernel\nthreads).\nIt's not what this flag was designed for, but it is what it is.\nThe ptrace code does check that the uid/gid matches, so you do have to\nbe uid-0 to see kernel thread details, but this means that the\ntraditional \"drop capabilities\" model doesn't make any difference for\nthis all.\nMake it all make a *bit* more sense by saying that if you don't have a\nMM pointer, we'll use a cached \"last dumpability\" flag if the thread\never had a MM (it will be zero for kernel threads since it is never\nset), and require a proper CAP_SYS_PTRACE capability to override.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-46333",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel-core",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel-debug-modules-internal",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel-modules-internal",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "19.6.an8"
+    }
+  ]
+}

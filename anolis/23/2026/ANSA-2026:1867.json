@@ -1,0 +1,39 @@
+{
+  "id": "ANSA-2026:1867",
+  "title": "ANSA-2026:1867: libsoup security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-12-04",
+  "updated": "2026-12-04 10:39:03",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-102556:\nA flaw was found in libsoup. When handling an incoming WebSocket Pong frame, SoupWebsocketConnection emitted the ::pong signal with a GByteArray pointer even though the signal is declared to pass a GBytes. Applications connecting a handler that follows the documented GBytes API can trigger heap corruption or a crash upon receiving a crafted Pong.\n\nCVE-2026-15713:\nA vulnerability was found in libsoup's HTTP/2 protocol implementation. The library fails to correctly release memory context blocks under specific stream termination conditions, such as when an HTTP/2 connection encounters window exhaustion or explicit stream resets. A remote, unauthenticated attacker acting as a malicious network peer can trick the connection engine into allocating stream states that are subsequently leaked during cleanup. Over a sustained period, this flaw allows the remote attacker to consume the system's heap allocations incrementally, triggering a denial of service (DoS) through an ultimate Out-of-Memory (OOM) application crash.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-102556",
+      "cvss3": "8.6/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-15713",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "libsoup",
+      "epoch": "0",
+      "version": "2.74.3",
+      "release": "34.an23"
+    },
+    {
+      "name": "libsoup-devel",
+      "epoch": "0",
+      "version": "2.74.3",
+      "release": "34.an23"
+    },
+    {
+      "name": "libsoup-doc",
+      "epoch": "0",
+      "version": "2.74.3",
+      "release": "34.an23"
+    }
+  ]
+}

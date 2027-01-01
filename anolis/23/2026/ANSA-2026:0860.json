@@ -1,0 +1,57 @@
+{
+  "id": "ANSA-2026:0860",
+  "title": "ANSA-2026:0860: gnutls security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-06-18",
+  "updated": "2026-06-18 19:21:40",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-33846:\nA heap buffer overflow vulnerability exists in the DTLS handshake fragment reassembly logic of GnuTLS. The issue arises in merge_handshake_packet() where incoming handshake fragments are matched and merged based solely on handshake type, without validating that the message_length field remains consistent across all fragments of the same logical message. An attacker can exploit this by sending crafted DTLS fragments with conflicting message_length values, causing the implementation to allocate a buffer based on a smaller initial fragment and subsequently write beyond its bounds using larger, inconsistent fragments. Because the merge operation does not enforce proper bounds checking against the allocated buffer size, this results in an out-of-bounds write on the heap. The vulnerability is remotely exploitable without authentication via the DTLS handshake path and can lead to application crashes or potential memory corruption.\n\nCVE-2026-3833:\nA flaw was found in gnutls. This vulnerability occurs because gnutls performs case-sensitive comparisons of `nameConstraints` labels, specifically for `dNSName` (DNS) or `rfc822Name` (email) constraints within `excludedSubtrees` or `permittedSubtrees`. A remote attacker can exploit this by crafting a leaf certificate with casing differences in the Subject Alternative Name (SAN), leading to a policy bypass where a certificate that should be rejected is instead accepted. This could result in unauthorized access or information disclosure.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-33846",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-3833",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "gnutls",
+      "epoch": "0",
+      "version": "3.8.2",
+      "release": "11.an23"
+    },
+    {
+      "name": "gnutls-c++",
+      "epoch": "0",
+      "version": "3.8.2",
+      "release": "11.an23"
+    },
+    {
+      "name": "gnutls-dane",
+      "epoch": "0",
+      "version": "3.8.2",
+      "release": "11.an23"
+    },
+    {
+      "name": "gnutls-devel",
+      "epoch": "0",
+      "version": "3.8.2",
+      "release": "11.an23"
+    },
+    {
+      "name": "gnutls-doc",
+      "epoch": "0",
+      "version": "3.8.2",
+      "release": "11.an23"
+    },
+    {
+      "name": "gnutls-utils",
+      "epoch": "0",
+      "version": "3.8.2",
+      "release": "11.an23"
+    }
+  ]
+}

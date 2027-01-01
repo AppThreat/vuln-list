@@ -1,0 +1,111 @@
+{
+  "id": "ANSA-2024:0519",
+  "title": "ANSA-2024:0519: kernel security and bug fix update (Important)",
+  "product": "Anolis 7",
+  "issued": "2024-06-27",
+  "updated": "2024-06-27 10:51:07",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 7 that fix the following vulnerabilities:\n\nCVE-2020-36558:\nA race condition in the Linux kernel before 5.5.7 involving VT_RESIZEX could lead to a NULL pointer dereference and general protection fault.\n\nCVE-2023-2002:\nA vulnerability was found in the HCI sockets implementation due to a missing capability check in net/bluetooth/hci_sock.c in the Linux Kernel. This flaw allows an attacker to unauthorized execution of management commands, compromising the confidentiality, integrity, and availability of Bluetooth communication.\n\nCVE-2023-25775:\nImproper access control in the Intel(R) Ethernet Controller RDMA driver for linux before version 1.9.30 may allow an unauthenticated user to potentially enable escalation of privilege via network access.\n\nCVE-2023-4622:\nA use-after-free vulnerability in the Linux kernel's af_unix component can be exploited to achieve local privilege escalation.\nThe unix_stream_sendpage() function tries to add data to the last skb in the peer's recv queue without locking the queue. Thus there is a race where unix_stream_sendpage() could access an skb locklessly that is being released by garbage collection, resulting in use-after-free.\nWe recommend upgrading past commit 790c2f9d15b594350ae9bca7b236f2b1859de02c.\n\nCVE-2023-4623:\nA use-after-free vulnerability in the Linux kernel's net/sched: sch_hfsc (HFSC qdisc traffic control) component can be exploited to achieve local privilege escalation.\nIf a class with a link-sharing curve (i.e. with the HFSC_FSC flag set) has a parent without a link-sharing curve, then init_vf() will call vttree_insert() on the parent, but vttree_remove() will be skipped in update_vf(). This leaves a dangling pointer that can cause a use-after-free.\nWe recommend upgrading past commit b3d26c5702c7d6c45456326e56d2ccf3f103e60f.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2020-36558",
+      "cvss3": "5.1/CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2023-2002",
+      "cvss3": "6.8/CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:H"
+    },
+    {
+      "id": "CVE-2023-25775",
+      "cvss3": "5.6/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2023-4622",
+      "cvss3": "6.6/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:H"
+    },
+    {
+      "id": "CVE-2023-4623",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.118.1.0.1.an7"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.118.1.0.1.an7"
+    },
+    {
+      "name": "kernel-abi-whitelists",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.118.1.0.1.an7"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.118.1.0.1.an7"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.118.1.0.1.an7"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.118.1.0.1.an7"
+    },
+    {
+      "name": "kernel-doc",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.118.1.0.1.an7"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.118.1.0.1.an7"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.118.1.0.1.an7"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.118.1.0.1.an7"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.118.1.0.1.an7"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.118.1.0.1.an7"
+    },
+    {
+      "name": "python-perf",
+      "epoch": "0",
+      "version": "3.10.0",
+      "release": "1160.118.1.0.1.an7"
+    }
+  ]
+}

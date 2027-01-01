@@ -1,0 +1,185 @@
+{
+  "id": "ANSA-2026:2011",
+  "title": "ANSA-2026:2011: php security update (Critical)",
+  "product": "Anolis 23",
+  "issued": "2026-12-17",
+  "updated": "2026-12-17 15:51:55",
+  "severity": "Critical",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-128064:\nMixed-case HTTPS and FTPS URLs can expose data in plaintext. The HTTP and FTP stream wrappers recognise URL schemes case-insensitively, but enable TLS only when the scheme contains a lowercase \"s\" at a fixed position. A URL such as HTTPS:// or FTPS:// passed to file_get_contents(), fopen() or other stream functions, or received as an HTTP redirect target, is therefore handled over unencrypted HTTP or FTP. An attacker able to observe the network traffic can read data the application expected TLS to protect, including credentials, request bodies and transferred files. This issue affects PHP versions before 8.2.36, 8.3.* before 8.3.37, 8.4.* before 8.4.28 and 8.5.* before 8.5.13.\n\nCVE-2026-128090:\nPHAR OpenSSL signature bypass via algorithm downgrade. The Phar extension selects the signature verification method from the signature type stored in the archive, and only the OpenSSL types consult the separate .pubkey file holding the trusted public key. An attacker who can modify an OpenSSL-signed Phar archive, but not its public key file, can switch the signature type to a keyless hash such as SHA-256 with a recomputed digest, so the altered archive passes verification even with phar.require_hash enabled. An application that loads the archive may then execute attacker-controlled PHP code. Native, tar-based and zip-based phars are affected. This issue affects PHP versions before 8.2.36, 8.3.* before 8.3.37, 8.4.* before 8.4.28 and 8.5.* before 8.5.13.\n\nCVE-2026-129289:\nPHP-FPM request smuggling through an unread HTTP request body. PHP does not discard the unread part of an HTTP request body at request shutdown when the application has opened php://input without reading it to the end. When the front end reuses backend connections, which is not the default in nginx or Apache (for example nginx with fastcgi_keep_conn on, or Apache mod_proxy_fcgi with enablereuse=on), PHP-FPM can parse the leftover bytes as a new FastCGI request. An unauthenticated remote attacker can use a single crafted multipart/form-data request to forge a backend request with chosen parameters such as SCRIPT_FILENAME, REMOTE_ADDR and PHP_ADMIN_VALUE, which can lead to execution of attacker-controlled PHP code. With LSAPI, subsequent requests on the connection can be disrupted. This issue affects PHP versions before 8.2.36, 8.3.* before 8.3.37, 8.4.* before 8.4.28 and 8.5.* before 8.5.13.\n\nCVE-2026-15353:\nSOAP information disclosure through malformed array dimensions. The SOAP extension reads an uninitialized array position when decoding an encoded array whose arraySize attribute is empty, whitespace-only or non-numeric, or when such dimensions come from a WSDL definition. Four bytes of unrelated heap data can then be used as an integer key in the decoded array. An unauthenticated remote client can trigger this with a crafted request to a SoapServer endpoint, and a malicious SOAP server with a response to SoapClient. Heap memory is disclosed only if the application returns or otherwise exposes the decoded array. This issue affects PHP versions before 8.2.36, 8.3.* before 8.3.37, 8.4.* before 8.4.28 and 8.5.* before 8.5.13.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-128064",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-128090",
+      "cvss3": "7.1/CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-129289",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-15353",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "php",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-bcmath",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-cli",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-common",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-dba",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-dbg",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-devel",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-embedded",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-enchant",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-ffi",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-fpm",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-gd",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-gmp",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-intl",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-ldap",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-mbstring",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-mysqlnd",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-odbc",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-opcache",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-pdo",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-pgsql",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-process",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-snmp",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-soap",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-sodium",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    },
+    {
+      "name": "php-xml",
+      "epoch": "0",
+      "version": "8.3.37",
+      "release": "1.an23"
+    }
+  ]
+}

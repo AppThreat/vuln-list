@@ -1,0 +1,243 @@
+{
+  "id": "ANSA-2024:0923",
+  "title": "ANSA-2024:0923: container-tools:an8 security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2024-09-26",
+  "updated": "2024-09-26 16:51:54",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2023-45290:\nWhen parsing a multipart form (either explicitly with Request.ParseMultipartForm or implicitly with Request.FormValue, Request.PostFormValue, or Request.FormFile), limits on the total size of the parsed form were not applied to the memory consumed while reading a single form line. This permits a maliciously crafted input containing very long lines to cause allocation of arbitrarily large amounts of memory, potentially leading to memory exhaustion. With fix, the ParseMultipartForm function now correctly limits the maximum size of form lines.\n\nCVE-2024-24783:\nVerifying a certificate chain which contains a certificate with an unknown public key algorithm will cause Certificate.Verify to panic. This affects all crypto/tls clients, and servers that set Config.ClientAuth to VerifyClientCertIfGiven or RequireAndVerifyClientCert. The default behavior is for TLS servers to not verify client certificates.\n\nCVE-2024-24784:\nThe ParseAddressList function incorrectly handles comments (text within parentheses) within display names. Since this is a misalignment with conforming address parsers, it can result in different trust decisions being made by programs using different parsers.\n\nCVE-2024-24788:\nA malformed DNS message in response to a query can cause the Lookup functions to get stuck in an infinite loop.\n\nCVE-2024-24791:\nThe net/http HTTP/1.1 client mishandled the case where a server responds to a request with an \"Expect: 100-continue\" header with a non-informational (200 or higher) status. This mishandling could leave a client connection in an invalid state, where the next request sent on the connection will fail. An attacker sending a request to a net/http/httputil.ReverseProxy proxy can exploit this mishandling to cause a denial of service by sending \"Expect: 100-continue\" requests which elicit a non-informational response from the backend. Each such request leaves the proxy with an invalid connection, and causes one subsequent request using that connection to fail.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2023-45290",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    },
+    {
+      "id": "CVE-2024-24783",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2024-24784",
+      "cvss3": "5.4/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2024-24788",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-24791",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "aardvark-dns",
+      "epoch": "2",
+      "version": "1.10.0",
+      "release": "2.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "buildah",
+      "epoch": "2",
+      "version": "1.33.8",
+      "release": "4.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "buildah-tests",
+      "epoch": "2",
+      "version": "1.33.8",
+      "release": "4.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "cockpit-podman",
+      "epoch": "0",
+      "version": "84.1",
+      "release": "1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "conmon",
+      "epoch": "3",
+      "version": "2.1.10",
+      "release": "1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "container-selinux",
+      "epoch": "2",
+      "version": "2.229.0",
+      "release": "2.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "containernetworking-plugins",
+      "epoch": "1",
+      "version": "1.4.0",
+      "release": "5.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "containers-common",
+      "epoch": "2",
+      "version": "1",
+      "release": "82.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "crit",
+      "epoch": "0",
+      "version": "3.18",
+      "release": "5.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "criu",
+      "epoch": "0",
+      "version": "3.18",
+      "release": "5.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "criu-devel",
+      "epoch": "0",
+      "version": "3.18",
+      "release": "5.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "criu-libs",
+      "epoch": "0",
+      "version": "3.18",
+      "release": "5.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "crun",
+      "epoch": "0",
+      "version": "1.14.3",
+      "release": "2.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "fuse-overlayfs",
+      "epoch": "0",
+      "version": "1.13",
+      "release": "1.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "libslirp",
+      "epoch": "0",
+      "version": "4.4.0",
+      "release": "2.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "libslirp-devel",
+      "epoch": "0",
+      "version": "4.4.0",
+      "release": "2.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "netavark",
+      "epoch": "2",
+      "version": "1.10.3",
+      "release": "1.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "oci-seccomp-bpf-hook",
+      "epoch": "0",
+      "version": "1.2.10",
+      "release": "1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "podman",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "13.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "podman-catatonit",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "13.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "podman-docker",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "13.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "podman-gvproxy",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "13.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "podman-plugins",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "13.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "podman-remote",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "13.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "podman-tests",
+      "epoch": "4",
+      "version": "4.9.4",
+      "release": "13.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "python-podman",
+      "epoch": "0",
+      "version": "4.9.0",
+      "release": "2.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "python3-criu",
+      "epoch": "0",
+      "version": "3.18",
+      "release": "5.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "python3-podman",
+      "epoch": "0",
+      "version": "4.9.0",
+      "release": "2.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "runc",
+      "epoch": "1",
+      "version": "1.1.12",
+      "release": "4.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "skopeo",
+      "epoch": "2",
+      "version": "1.14.5",
+      "release": "3.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "skopeo-tests",
+      "epoch": "2",
+      "version": "1.14.5",
+      "release": "3.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "slirp4netns",
+      "epoch": "0",
+      "version": "1.2.3",
+      "release": "1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "toolbox",
+      "epoch": "0",
+      "version": "0.0.99.5",
+      "release": "2.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "toolbox-tests",
+      "epoch": "0",
+      "version": "0.0.99.5",
+      "release": "2.0.1.module+an8.9.0+11257+d476ec85"
+    },
+    {
+      "name": "udica",
+      "epoch": "0",
+      "version": "0.2.6",
+      "release": "21.module+an8.9.0+11257+d476ec85"
+    }
+  ]
+}

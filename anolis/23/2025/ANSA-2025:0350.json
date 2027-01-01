@@ -1,0 +1,39 @@
+{
+  "id": "ANSA-2025:0350",
+  "title": "ANSA-2025:0350: security update libpcap (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2025-06-16",
+  "updated": "2025-06-16 13:19:24",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2023-7256:\nIn affected libpcap versions during the setup of a remote packet capture the internal function sock_initaddress() calls getaddrinfo() and possibly freeaddrinfo(), but does not clearly indicate to the caller function whether freeaddrinfo() still remains to be called after the function returns.  This makes it possible in some scenarios that both the function and its caller call freeaddrinfo() for the same allocated memory block.  A similar problem was reported in Apple libpcap, to which Apple assigned CVE-2023-40400.\n\nCVE-2024-8006:\nRemote packet capture support is disabled by default in libpcap.  When a user builds libpcap with remote packet capture support enabled, one of the functions that become available is pcap_findalldevs_ex().  One of the function arguments can be a filesystem path, which normally means a directory with input data files.  When the specified path cannot be used as a directory, the function receives NULL from opendir(), but does not check the return value and passes the NULL value to readdir(), which causes a NULL pointer derefence.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2023-7256",
+      "cvss3": "4.4/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2024-8006",
+      "cvss3": "4.4/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "libpcap",
+      "epoch": "14",
+      "version": "1.10.4",
+      "release": "2.an23"
+    },
+    {
+      "name": "libpcap-devel",
+      "epoch": "14",
+      "version": "1.10.4",
+      "release": "2.an23"
+    },
+    {
+      "name": "libpcap-doc",
+      "epoch": "14",
+      "version": "1.10.4",
+      "release": "2.an23"
+    }
+  ]
+}

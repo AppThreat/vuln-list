@@ -1,0 +1,65 @@
+{
+  "id": "ANSA-2023:0851",
+  "title": "ANSA-2023:0851: curl security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2023-12-14",
+  "updated": "2023-12-14 11:05:54",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2023-46219:\nWhen saving HSTS data to an excessively long file name, curl could end up removing all contents, making subsequent requests using that file unaware of the HSTS status they should otherwise use.\n\nCVE-2023-46218:\nThis flaw allows a malicious HTTP server to set \"super cookies\" in curl that are then passed back to more origins than what is otherwise allowed or possible. This allows a site to set cookies that then would get sent to different and unrelated sites and domains. It could do this by exploiting a mixed case flaw in curl's function that verifies a given cookie domain against the Public Suffix List (PSL). For example a cookie could be set with `domain=co.UK` when the URL used a lower case hostname `curl.co.uk`, even though `co.uk` is listed as a PSL domain.\n\nCVE-2024-9681:\nWhen curl is asked to use HSTS, the expiry time for a subdomain might overwrite a parent domain's cache entry, making it end sooner or later than otherwise intended. This affects curl using applications that enable HSTS and use URLs with the insecure `HTTP://` scheme and perform transfers with hosts like `x.example.com` as well as `example.com` where the first host is a subdomain of the second host. (The HSTS cache either needs to have been populated manually or there needs to have been previous HTTPS accesses done as the cache needs to have entries for the domains involved to trigger this problem.) When `x.example.com` responds with `Strict-Transport-Security:` headers, this bug can make the subdomain's expiry timeout *bleed over* and get set for the parent domain `example.com` in curl's HSTS cache. The result of a triggered bug is that HTTP accesses to `example.com` get converted to HTTPS for a different period of time than what was asked for by the origin server. If `example.com` for example stops supporting HTTPS at its expiry time, curl might then fail to access `http://example.com` until the (wrongly set) timeout expires. This bug can also expire the parent's entry *earlier*, thus making curl inadvertently switch back to insecure HTTP earlier than otherwise intended.\n\nCVE-2024-2398:\nWhen an application tells libcurl it wants to allow HTTP/2 server push, and the amount of received headers for the push surpasses the maximum allowed limit (1000), libcurl aborts the server push. When aborting, libcurl inadvertently does not free all the previously allocated headers and instead leaks the memory. Further, this error condition fails silently and is therefore not easily detected by an application.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2023-46218",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2023-46219",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2024-2398",
+      "cvss3": "8.6/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L"
+    },
+    {
+      "id": "CVE-2024-9681",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "curl",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "6.an23"
+    },
+    {
+      "name": "curl-doc",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "6.an23"
+    },
+    {
+      "name": "curl-minimal",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "6.an23"
+    },
+    {
+      "name": "libcurl",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "6.an23"
+    },
+    {
+      "name": "libcurl-devel",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "6.an23"
+    },
+    {
+      "name": "libcurl-minimal",
+      "epoch": "1",
+      "version": "8.4.0",
+      "release": "6.an23"
+    }
+  ]
+}

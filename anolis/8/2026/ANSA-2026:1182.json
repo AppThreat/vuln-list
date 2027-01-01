@@ -1,0 +1,91 @@
+{
+  "id": "ANSA-2026:1182",
+  "title": "ANSA-2026:1182: bind9.16 security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-08-18",
+  "updated": "2026-08-18 17:18:33",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-10723:\nBIND may accept incorrect child-zone NSEC3 records as valid, which could allow an attacker to forge authenticated NXDOMAIN responses.\nThis issue affects BIND 9 versions 9.18.0 through 9.18.50, 9.20.0 through 9.20.24, 9.21.0 through 9.21.23, 9.11.3-S1 through 9.18.50-S1, and 9.20.9-S1 through 9.20.24-S1.\n\nCVE-2026-11331:\nAn attacker who knows (or guesses) that a resolver uses RPZ with wildcard CNAME policies can craft query names long enough to trigger a NAMETOOLONG error condition during RPZ processing. This is not handled correctly and may lead to defeating the RPZ rule. It also may lead to an unexpected exit of the BIND 9 software.\nThis issue affects BIND 9 versions 9.16.0 through 9.18.50, 9.20.0 through 9.20.24, 9.21.0 through 9.21.23, 9.16.8-S1 through 9.18.50-S1, and 9.20.9-S1 through 9.20.24-S1.\n\nCVE-2026-11622:\nA DNSSEC validating resolver that is under a random subdomain attack against a DNSSEC-signed zone can suffer from runaway memory usage. The attacker needs to be able to send queries faster than the resolver can perform validation. The increased memory usage can be orders of magnitude beyond the limit configured in the `max-cache-size` parameter.\nThis issue affects BIND 9 versions 9.11.0 through 9.18.50, 9.20.0 through 9.20.24, 9.21.0 through 9.21.23, 9.11.3-S1 through 9.18.50-S1, and 9.20.9-S1 through 9.20.24-S1.\n\nCVE-2026-11721:\nIt is possible for an attacker's zone to respond to a query with an RRSIG that has a smaller number of labels than the zone in which the RRSIG is contained. This causes `named` to produce a wildcard name for a zone that is shorter than the attacker's zone, which can result in cache poisoning. For this attack to have any effect, the resolver under attack must have set `synth-from-dnssec yes;` (which is the default).\nThis issue affects BIND 9 versions 9.11.0 through 9.18.50, 9.20.0 through 9.20.24, 9.21.0 through 9.21.23, 9.11.3-S1 through 9.18.50-S1, and 9.20.9-S1 through 9.20.24-S1.\n\nCVE-2026-13204:\nIf a provably insecure domain is covered by both an NSEC and NSEC3 record at the parent, and there exist an RRSIG for only one of these types, then BIND may exit unexpectedly with an assertion while validating this proof.\nThis issue affects BIND 9 versions 9.11.0 through 9.18.50, 9.20.0 through 9.20.24, 9.21.0 through 9.21.23, 9.11.3-S1 through 9.18.50-S1, and 9.20.9-S1 through 9.20.24-S1.\n\nCVE-2026-13321:\nThe BIND resolver accepts validly-signed NSEC records where the \"Next Domain Name\" field points outside the signer's zone.\nThis issue affects BIND 9 versions 9.11.0 through 9.18.50, 9.20.0 through 9.20.24, 9.21.0 through 9.21.23, 9.11.3-S1 through 9.18.50-S1, and 9.20.9-S1 through 9.20.24-S1.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-10723",
+      "cvss3": "6.8/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-11331",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-11622",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-11721",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-13204",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-13321",
+      "cvss3": "8.6/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bind9.16",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.22.an8.12"
+    },
+    {
+      "name": "bind9.16-chroot",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.22.an8.12"
+    },
+    {
+      "name": "bind9.16-devel",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.22.an8.12"
+    },
+    {
+      "name": "bind9.16-dnssec-utils",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.22.an8.12"
+    },
+    {
+      "name": "bind9.16-doc",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.22.an8.12"
+    },
+    {
+      "name": "bind9.16-libs",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.22.an8.12"
+    },
+    {
+      "name": "bind9.16-license",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.22.an8.12"
+    },
+    {
+      "name": "bind9.16-utils",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.22.an8.12"
+    },
+    {
+      "name": "python3-bind9.16",
+      "epoch": "32",
+      "version": "9.16.23",
+      "release": "0.22.an8.12"
+    }
+  ]
+}

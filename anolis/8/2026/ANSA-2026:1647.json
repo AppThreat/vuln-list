@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:1647",
+  "title": "ANSA-2026:1647: grafana security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-11-05",
+  "updated": "2026-11-05 09:51:14",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-15815:\nGrafana OSS and Grafana Enterprise did not safely resolve symbolic links when\nextracting plugin archives. A crafted plugin archive can chain relative symbolic link\nentries to escape the plugin installation directory, writing arbitrary files and an\nexecutable backend binary outside that directory. The dropped executable runs with the\nprivileges of the Grafana server process, resulting in remote code execution.\nPlugin archives are extracted before their signature is verified, so a valid plugin\nsignature does not prevent the write. An operator can therefore be affected by\ninstalling a plugin that appears legitimate, as well as by installing a plugin from an\narbitrary archive using grafana-cli, the GF_INSTALL_PLUGINS environment variable, or\npreinstall configuration.\nGrafana Enterprise is affected because it includes the same plugin extraction code as\nGrafana OSS.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-15815",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "grafana",
+      "epoch": "0",
+      "version": "9.2.10",
+      "release": "36.0.1.an8"
+    },
+    {
+      "name": "grafana-selinux",
+      "epoch": "0",
+      "version": "9.2.10",
+      "release": "36.0.1.an8"
+    }
+  ]
+}

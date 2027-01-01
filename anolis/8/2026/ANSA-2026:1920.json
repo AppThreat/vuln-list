@@ -1,0 +1,69 @@
+{
+  "id": "ANSA-2026:1920",
+  "title": "ANSA-2026:1920: freerdp security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-12-09",
+  "updated": "2026-12-09 14:06:02",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-110830:\nFreeRDP before 3.32.0 fails to close prior serial handles in serial_process_irp_create, allowing a malicious RDP server to exhaust file descriptors. Attackers can send repeated serial IRP_MJ_CREATE requests to accumulate descriptors and terminate the client at the CommReadFile FD_SETSIZE assertion.\n\nCVE-2026-121392:\nFreeRDP before 3.32.2 contains an improper certificate validation vulnerability in tls_verify_certificate() that accepts Common Name fallback despite non-matching SAN entries and matches IP literals against DNS strings. Man-in-the-middle attackers holding a certificate from a client-trusted CA can bypass server identity checks to intercept RDP sessions, including keystrokes, clipboard, and screen content.\n\nCVE-2026-121953:\nFreeRDP before 3.32.2 has a use-after-free in the client's rdpgfx dynamic virtual channel: a duplicate-name channel with a new ChannelId overwrites the listener's single callback slot, which rdpgfx_on_close frees without clearing. A malicious RDP server can open and close such a channel, then send a PDU on the original channel to crash the client or potentially execute code.\n\nCVE-2026-121957:\nFreeRDP before 3.32.2 contains a use-after-free vulnerability that allows malicious RDP servers to corrupt client memory by racing the RDPGFX ResetGraphics handler against the planar bitmap decoder. Attackers can send ResetGraphics while concurrently sending compressed bitmaps of 32 bpp or more to trigger heap use-after-free or out-of-bounds read/write on shared planar buffers.\n\nCVE-2026-121964:\nFreeRDP before 3.32.2 contains a heap-based buffer overflow in the RD Gateway RPC client, where rpc_client_recv_fragment writes BIND_ACK and ALTER_CONTEXT_RESP fragments into a persistent PDU stream after checking only total capacity rather than remaining capacity from the current stream position. A malicious or compromised RD Gateway can send crafted RPC fragments with manipulated alloc_hint and frag_length values to overwrite client heap memory with attacker-controlled data, causing a crash or potentially arbitrary code execution.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-110830",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-121392",
+      "cvss3": "7.4/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+    },
+    {
+      "id": "CVE-2026-121953",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-121957",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-121964",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "freerdp",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "16.0.1.an8"
+    },
+    {
+      "name": "freerdp-devel",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "16.0.1.an8"
+    },
+    {
+      "name": "freerdp-doc",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "16.0.1.an8"
+    },
+    {
+      "name": "freerdp-libs",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "16.0.1.an8"
+    },
+    {
+      "name": "libwinpr",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "16.0.1.an8"
+    },
+    {
+      "name": "libwinpr-devel",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "16.0.1.an8"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "ANSA-2026:1707",
+  "title": "ANSA-2026:1707: freerdp security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-11-09",
+  "updated": "2026-11-09 17:17:56",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-109242:\nFreeRDP before 3.0.0 and 3.6.0 before 3.32.0 renders uninitialized heap memory from un-decoded progressive tiles because the tile-\u003ecurrent buffer is allocated without zeroing. A malicious RDP server can send a crafted WBT_TILE_FIRST then WBT_TILE_UPGRADE sequence to paint heap bytes onscreen or abort the client process.\n\nCVE-2026-110837:\nFreeRDP 2.0.0 before 3.32.0, when built with WITH_LAME=ON and WITH_DSP_FFMPEG=OFF, has a heap-based buffer overflow in freerdp_dsp_decode_mp3 because the right-channel PCM pointer is offset by a byte count treated as short elements. A malicious RDP server can send MP3 audio over rdpsnd so decoded samples cross the heap allocation, crashing the client.\n\nCVE-2026-111880:\nFreeRDP versions from 2.0.0 before 3.32.0 contain a heap out-of-bounds write in the server hash-callback NTLM path that fails to validate the MIC offset. Unauthenticated attackers can send a crafted AUTHENTICATE_MESSAGE with a backward session-key offset and MIC offset to write 16 zero bytes beyond the allocation.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-109242",
+      "cvss3": "7.1/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-110837",
+      "cvss3": "7.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-111880",
+      "cvss3": "7.4/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "freerdp",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "15.0.1.an8"
+    },
+    {
+      "name": "freerdp-devel",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "15.0.1.an8"
+    },
+    {
+      "name": "freerdp-doc",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "15.0.1.an8"
+    },
+    {
+      "name": "freerdp-libs",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "15.0.1.an8"
+    },
+    {
+      "name": "libwinpr",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "15.0.1.an8"
+    },
+    {
+      "name": "libwinpr-devel",
+      "epoch": "2",
+      "version": "2.11.7",
+      "release": "15.0.1.an8"
+    }
+  ]
+}

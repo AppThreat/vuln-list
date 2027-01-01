@@ -1,0 +1,125 @@
+{
+  "id": "ANSA-2026:1610",
+  "title": "ANSA-2026:1610: glibc security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-10-29",
+  "updated": "2026-10-29 12:16:04",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-89092:\nThe nscd service in the GNU C Library 2.3.4 onwards may crash due to a \nstack overflow when a malicious DNS server returns too large a response \nfor a DNS query, resulting in degraded DNS resolution for the system.\nExploitation of this bug needs a system that has nscd enabled and using \nan untrusted DNS server for name resolution, with the compromised DNS \nserver being capable of processing records large enough to result in a \nstack overflow in an nscd thread stack.  During experimentation, bind 9 \nwas unable to handle large records, but that could change in future or \nwith a different name server.  In typical installations, nscd is \nexecuted in an isolated context as its own user without a shell, due to \nwhich any compromise of that service is isolated.\nThere is a remote possibility of nscd cache corruption if an attacker \nmanages to get the stack pointer into a desired point in the heap, \npotentially resulting in other caches in nscd being overwritten with \ncorrupt data through the stack overflow, until the buggy code path \neventually results in a crash.\nFinally, a crash in nscd may result in performance degradation when \nresolving names, but it does not result in a denial of service.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-89092",
+      "cvss3": "4.2/CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "compat-libpthread-nonshared",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "glibc",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "glibc-all-langpacks",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "glibc-benchtests",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "glibc-common",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "glibc-devel",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "glibc-doc",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "glibc-gconv-extra",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "glibc-langpack-en",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "glibc-langpack-zh",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "glibc-locale-source",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "glibc-minimal-langpack",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "glibc-nss-devel",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "glibc-static",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "glibc-utils",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "libnsl",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "nss_db",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    },
+    {
+      "name": "nss_hesiod",
+      "epoch": "0",
+      "version": "2.38",
+      "release": "35.an23"
+    }
+  ]
+}

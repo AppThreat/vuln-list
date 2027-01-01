@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:0907",
+  "title": "ANSA-2026:0907: perl-Text-CSV_XS security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-07-01",
+  "updated": "2026-07-01 15:15:18",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-7111:\nText::CSV_XS versions before 1.62 for Perl have a use-after-free when registered callbacks extend the Perl argument stack, which may enable type confusion or memory corruption. The Parse, print, getline, and getline_all methods invoke registered callbacks (for example after_parse, before_print, or on_error) and cache the Perl argument stack pointer across the call. If a callback extends the argument stack enough to trigger a reallocation, the return value is written through the stale pointer into the freed buffer, and the caller reads the original  argument as the return value instead. Calling code that expects parsed data from getline_all receives the Text::CSV_XS object in its place, leading to logic errors or crashes. Text::CSV_XS objects used without any registered callbacks are not affected.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-7111",
+      "cvss3": "8.4/CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-Text-CSV_XS",
+      "epoch": "0",
+      "version": "1.64",
+      "release": "1.an23"
+    },
+    {
+      "name": "perl-Text-CSV_XS-doc",
+      "epoch": "0",
+      "version": "1.64",
+      "release": "1.an23"
+    }
+  ]
+}

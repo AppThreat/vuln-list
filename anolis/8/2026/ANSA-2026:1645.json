@@ -1,0 +1,1307 @@
+{
+  "id": "ANSA-2026:1645",
+  "title": "ANSA-2026:1645: glibc security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2026-11-05",
+  "updated": "2026-11-05 09:42:39",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-18374:\nPassing an effectively empty string to the `,ccs=` syntax extension of the mode argument in the `fopen` function in the GNU C Library version 2.45 or earlier may result in a heap buffer overflow when the mode string input to the function is attacker controlled.\nThis usage pattern is not seen in applications in common GNU/Linux distributions and applications that process user-supplied values for `ccs` should not pass them through without validation.\n\nCVE-2026-19542:\nCalling tdelete on a sufficiently deep tree in the GNU C Library version 2.1 to 2.44 may write one pointer past the end of an alloca-allocated array on the stack, which may crash the application.\nThe tdelete implementation keeps an explicit stack of parent nodes for rebalancing, which is grown as needed while descending the tree.  Two rebalancing branches push an additional entry without checking the capacity, and write past the array when the stack is exactly full. Triggering this requires a node at a depth of exactly 40 (or 40 plus a multiple of 20), which implies a tree with at least a million nodes, so an attacker must drive a large number of insertions and deletions through an application that uses tsearch and tdelete.  The written value is a pointer into a tree node and is not directly attacker controlled.  No affected application in common distributions has been identified.\n\nCVE-2026-77117:\nConverting crafted SHIFT_JISX0213 input to UCS-4 or the internal wide character encoding, for example with iconv, in the GNU C Library version 2.3 to 2.44 may result in the converter making no progress, causing the calling application to hang.\nSome SHIFT_JISX0213 sequences decode to two code points.  If the output buffer has room for only the first one, the converter stores the second in the conversion state and returns E2BIG, but it never clears that pending character after emitting it on the next call.  The converter then keeps emitting the pending character without consuming further input, so an application that retries the conversion loops forever. The input must be attacker controlled and the application must convert it with an output buffer small enough to split the two code points. Only the SHIFT_JISX0213 character set is affected, which is not commonly used.  The related defect in the EUC_JISX0213 converter is tracked separately as CVE-2026-80489.\n\nCVE-2026-80489:\nConverting crafted EUC_JISX0213 input to UCS-4 or the internal wide character encoding, for example with iconv, in the GNU C Library version 2.3 to 2.44 may result in the converter making no progress, causing the calling application to hang.\nSome EUC_JISX0213 sequences decode to two code points.  If the output buffer has room for only the first one, the converter stores the second in the conversion state and returns E2BIG, but it never clears that pending character after emitting it on the next call.  The converter then keeps emitting the pending character without consuming further input, so an application that retries the conversion loops forever. The input must be attacker controlled and the application must convert it with an output buffer small enough to split the two code points. Only the EUC_JISX0213 character set is affected, which is not commonly used.  The related defect in SHIFT_JISX0213 converter is tracked separately as CVE-2026-77117.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-18374",
+      "cvss3": "4.9/CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2026-19542",
+      "cvss3": "4.2/CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:L"
+    },
+    {
+      "id": "CVE-2026-77117",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-80489",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "compat-libpthread-nonshared",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-all-langpacks",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-benchtests",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-common",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-devel",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-doc",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-headers",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-aa",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-af",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-agr",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ak",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-am",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-an",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-anp",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ar",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-as",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ast",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ayc",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-az",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-be",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-bem",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ber",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-bg",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-bhb",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-bho",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-bi",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-bn",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-bo",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-br",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-brx",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-bs",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-byn",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ca",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ce",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-chr",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-cmn",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-crh",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-cs",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-csb",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-cv",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-cy",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-da",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-de",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-doi",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-dsb",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-dv",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-dz",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-el",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-en",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-eo",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-es",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-et",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-eu",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-fa",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ff",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-fi",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-fil",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-fo",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-fr",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-fur",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-fy",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ga",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-gd",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-gez",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-gl",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-gu",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-gv",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ha",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-hak",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-he",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-hi",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-hif",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-hne",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-hr",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-hsb",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ht",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-hu",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-hy",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ia",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-id",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ig",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ik",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-is",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-it",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-iu",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ja",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ka",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-kab",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-kk",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-kl",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-km",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-kn",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ko",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-kok",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ks",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ku",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-kw",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ky",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-lb",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-lg",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-li",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-lij",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ln",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-lo",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-lt",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-lv",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-lzh",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-mag",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-mai",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-mfe",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-mg",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-mhr",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-mi",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-miq",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-mjw",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-mk",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ml",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-mn",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-mni",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-mr",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ms",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-mt",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-my",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-nan",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-nb",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-nds",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ne",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-nhn",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-niu",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-nl",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-nn",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-nr",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-nso",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-oc",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-om",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-or",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-os",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-pa",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-pap",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-pl",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ps",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-pt",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-quz",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-raj",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ro",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ru",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-rw",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-sa",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-sah",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-sat",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-sc",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-sd",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-se",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-sgs",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-shn",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-shs",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-si",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-sid",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-sk",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-sl",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-sm",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-so",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-sq",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-sr",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ss",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-st",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-sv",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-sw",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-szl",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ta",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-tcy",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-te",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-tg",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-th",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-the",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ti",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-tig",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-tk",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-tl",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-tn",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-to",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-tpi",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-tr",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ts",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-tt",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ug",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-uk",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-unm",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ur",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-uz",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-ve",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-vi",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-wa",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-wae",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-wal",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-wo",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-xh",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-yi",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-yo",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-yue",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-yuw",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-zh",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-langpack-zu",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-locale-source",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-minimal-langpack",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-nss-devel",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-static",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "glibc-utils",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "libnsl",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "nscd",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "nss_db",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    },
+    {
+      "name": "nss_hesiod",
+      "epoch": "0",
+      "version": "2.28",
+      "release": "251.0.2.an8.48"
+    }
+  ]
+}

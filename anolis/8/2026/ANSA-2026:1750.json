@@ -1,0 +1,27 @@
+{
+  "id": "ANSA-2026:1750",
+  "title": "ANSA-2026:1750: perl-YAML:1.24 security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-11-13",
+  "updated": "2026-11-13 19:14:37",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2017-20285:\nYAML versions before 1.30 for Perl allow a loaded document to trigger the DESTROY method of arbitrary classes.\nA perl/hash:Class tag blesses a hash into the class it names. The document supplies the object's fields, and Perl calls DESTROY when it goes out of scope.\nWhat DESTROY does depends on the classes the process has loaded. With File::Temp::Dir from core Perl, it can delete a directory tree the document names.\n\nCVE-2019-25777:\nYAML versions before 1.27_001 for Perl allow a loaded perl/glob document to replace any package variable, which can lead to arbitrary code execution.\nA perl/glob document names a package and a symbol, and supplies the value assigned to it. Nothing restricts the name, so the target can be @INC or YAML's own load options.\nA perl/glob document that sets $YAML::LoadCode or $YAML::UseCode turns on code loading, which is off by default, for every later Load() in the process. A perl/code document is then passed to a string eval, so an attacker who supplies two documents to separate Load() calls in one process can execute arbitrary Perl code.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2017-20285",
+      "cvss3": "7.4/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H"
+    },
+    {
+      "id": "CVE-2019-25777",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-YAML",
+      "epoch": "0",
+      "version": "1.24",
+      "release": "4.module+an8.10.0+11525+4ea4d6cb"
+    }
+  ]
+}

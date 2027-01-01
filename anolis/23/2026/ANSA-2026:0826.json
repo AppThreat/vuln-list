@@ -1,0 +1,41 @@
+{
+  "id": "ANSA-2026:0826",
+  "title": "ANSA-2026:0826: libsndfile security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-06-09",
+  "updated": "2026-06-09 12:16:56",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-37555:\nAn issue was discovered in libsndfile 1.2.2 IMA ADPCM codec. The AIFF code path (line 241) was fixed with (sf_count_t) cast, but the WAV code path (line 235) and close path (line 167) were not. When samplesperblock (int) * blocks (int) exceeds INT_MAX, the 32-bit multiplication overflows before being assigned to sf.frames (sf_count_t/int64). With samplesperblock=50000 and blocks=50000, the product 2500000000 overflows to -1794967296. This causes incorrect frame count leading to heap buffer overflow or denial of service. Both values come from the WAV file header and are attacker-controlled. This issue was discovered after an incomplete fix for CVE-2022-33065.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-37555",
+      "cvss3": "8.2/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "libsndfile",
+      "epoch": "0",
+      "version": "1.2.2",
+      "release": "3.an23"
+    },
+    {
+      "name": "libsndfile-devel",
+      "epoch": "0",
+      "version": "1.2.2",
+      "release": "3.an23"
+    },
+    {
+      "name": "libsndfile-doc",
+      "epoch": "0",
+      "version": "1.2.2",
+      "release": "3.an23"
+    },
+    {
+      "name": "libsndfile-utils",
+      "epoch": "0",
+      "version": "1.2.2",
+      "release": "3.an23"
+    }
+  ]
+}

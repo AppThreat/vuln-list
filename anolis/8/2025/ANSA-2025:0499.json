@@ -1,0 +1,157 @@
+{
+  "id": "ANSA-2025:0499",
+  "title": "ANSA-2025:0499: kernel  security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2025-08-08",
+  "updated": "2025-08-08 16:14:51",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2022-50020:\nIn the Linux kernel, the following vulnerability has been resolved:\next4: avoid resizing to a partial cluster size\nThis patch avoids an attempt to resize the filesystem to an\nunaligned cluster boundary.  An online resize to a size that is not\nintegral to cluster size results in the last iteration attempting to\ngrow the fs by a negative amount, which trips a BUG_ON and leaves the fs\nwith a corrupted in-memory superblock.\n\nCVE-2025-21928:\nIn the Linux kernel, the following vulnerability has been resolved:\nHID: intel-ish-hid: Fix use-after-free issue in ishtp_hid_remove()\nThe system can experience a random crash a few minutes after the driver is\nremoved. This issue occurs due to improper handling of memory freeing in\nthe ishtp_hid_remove() function.\nThe function currently frees the `driver_data` directly within the loop\nthat destroys the HID devices, which can lead to accessing freed memory.\nSpecifically, `hid_destroy_device()` uses `driver_data` when it calls\n`hid_ishtp_set_feature()` to power off the sensor, so freeing\n`driver_data` beforehand can result in accessing invalid memory.\nThis patch resolves the issue by storing the `driver_data` in a temporary\nvariable before calling `hid_destroy_device()`, and then freeing the\n`driver_data` after the device is destroyed.\n\nCVE-2025-22020:\nIn the Linux kernel, the following vulnerability has been resolved:\nmemstick: rtsx_usb_ms: Fix slab-use-after-free in rtsx_usb_ms_drv_remove\nThis fixes the following crash:\n==================================================================\nBUG: KASAN: slab-use-after-free in rtsx_usb_ms_poll_card+0x159/0x200 [rtsx_usb_ms]\nRead of size 8 at addr ffff888136335380 by task kworker/6:0/140241\nCPU: 6 UID: 0 PID: 140241 Comm: kworker/6:0 Kdump: loaded Tainted: G            E      6.14.0-rc6+ #1\nTainted: [E]=UNSIGNED_MODULE\nHardware name: LENOVO 30FNA1V7CW/1057, BIOS S0EKT54A 07/01/2024\nWorkqueue: events rtsx_usb_ms_poll_card [rtsx_usb_ms]\nCall Trace:\n\u003cTASK\u003e\ndump_stack_lvl+0x51/0x70\nprint_address_description.constprop.0+0x27/0x320\n? rtsx_usb_ms_poll_card+0x159/0x200 [rtsx_usb_ms]\nprint_report+0x3e/0x70\nkasan_report+0xab/0xe0\n? rtsx_usb_ms_poll_card+0x159/0x200 [rtsx_usb_ms]\nrtsx_usb_ms_poll_card+0x159/0x200 [rtsx_usb_ms]\n? __pfx_rtsx_usb_ms_poll_card+0x10/0x10 [rtsx_usb_ms]\n? __pfx___schedule+0x10/0x10\n? kick_pool+0x3b/0x270\nprocess_one_work+0x357/0x660\nworker_thread+0x390/0x4c0\n? __pfx_worker_thread+0x10/0x10\nkthread+0x190/0x1d0\n? __pfx_kthread+0x10/0x10\nret_from_fork+0x2d/0x50\n? __pfx_kthread+0x10/0x10\nret_from_fork_asm+0x1a/0x30\n\u003c/TASK\u003e\nAllocated by task 161446:\nkasan_save_stack+0x20/0x40\nkasan_save_track+0x10/0x30\n__kasan_kmalloc+0x7b/0x90\n__kmalloc_noprof+0x1a7/0x470\nmemstick_alloc_host+0x1f/0xe0 [memstick]\nrtsx_usb_ms_drv_probe+0x47/0x320 [rtsx_usb_ms]\nplatform_probe+0x60/0xe0\ncall_driver_probe+0x35/0x120\nreally_probe+0x123/0x410\n__driver_probe_device+0xc7/0x1e0\ndriver_probe_device+0x49/0xf0\n__device_attach_driver+0xc6/0x160\nbus_for_each_drv+0xe4/0x160\n__device_attach+0x13a/0x2b0\nbus_probe_device+0xbd/0xd0\ndevice_add+0x4a5/0x760\nplatform_device_add+0x189/0x370\nmfd_add_device+0x587/0x5e0\nmfd_add_devices+0xb1/0x130\nrtsx_usb_probe+0x28e/0x2e0 [rtsx_usb]\nusb_probe_interface+0x15c/0x460\ncall_driver_probe+0x35/0x120\nreally_probe+0x123/0x410\n__driver_probe_device+0xc7/0x1e0\ndriver_probe_device+0x49/0xf0\n__device_attach_driver+0xc6/0x160\nbus_for_each_drv+0xe4/0x160\n__device_attach+0x13a/0x2b0\nrebind_marked_interfaces.isra.0+0xcc/0x110\nusb_reset_device+0x352/0x410\nusbdev_do_ioctl+0xe5c/0x1860\nusbdev_ioctl+0xa/0x20\n__x64_sys_ioctl+0xc5/0xf0\ndo_syscall_64+0x59/0x170\nentry_SYSCALL_64_after_hwframe+0x76/0x7e\nFreed by task 161506:\nkasan_save_stack+0x20/0x40\nkasan_save_track+0x10/0x30\nkasan_save_free_info+0x36/0x60\n__kasan_slab_free+0x34/0x50\nkfree+0x1fd/0x3b0\ndevice_release+0x56/0xf0\nkobject_cleanup+0x73/0x1c0\nrtsx_usb_ms_drv_remove+0x13d/0x220 [rtsx_usb_ms]\nplatform_remove+0x2f/0x50\ndevice_release_driver_internal+0x24b/0x2e0\nbus_remove_device+0x124/0x1d0\ndevice_del+0x239/0x530\nplatform_device_del.part.0+0x19/0xe0\nplatform_device_unregister+0x1c/0x40\nmfd_remove_devices_fn+0x167/0x170\ndevice_for_each_child_reverse+0xc9/0x130\nmfd_remove_devices+0x6e/0xa0\nrtsx_usb_disconnect+0x2e/0xd0 [rtsx_usb]\nusb_unbind_interface+0xf3/0x3f0\ndevice_release_driver_internal+0x24b/0x2e0\nproc_disconnect_claim+0x13d/0x220\nusbdev_do_ioctl+0xb5e/0x1860\nusbdev_ioctl+0xa/0x20\n__x64_sys_ioctl+0xc5/0xf0\ndo_syscall_64+0x59/0x170\nentry_SYSCALL_64_after_hwframe+0x76/0x7e\nLast potentially related work creation:\nkasan_save_stack+0x20/0x40\nkasan_record_aux_stack+0x85/0x90\ninsert_work+0x29/0x100\n__queue_work+0x34a/0x540\ncall_timer_fn+0x2a/0x160\nexpire_timers+0x5f/0x1f0\n__run_timer_base.part.0+0x1b6/0x1e0\nrun_timer_softirq+0x8b/0xe0\nhandle_softirqs+0xf9/0x360\n__irq_exit_rcu+0x114/0x130\nsysvec_apic_timer_interrupt+0x72/0x90\nasm_sysvec_apic_timer_interrupt+0x16/0x20\nSecond to last potentially related work creation:\nkasan_save_stack+0x20/0x40\nkasan_record_aux_stack+0x85/0x90\ninsert_work+0x29/0x100\n__queue_work+0x34a/0x540\ncall_timer_fn+0x2a/0x160\nexpire_timers+0x5f/0x1f0\n__run_timer_base.part.0+0x1b6/0x1e0\nrun_timer_softirq+0x8b/0xe0\nhandle_softirqs+0xf9/0x\n---truncated---\n\nCVE-2025-37890:\nIn the Linux kernel, the following vulnerability has been resolved:\nnet_sched: hfsc: Fix a UAF vulnerability in class with netem as child qdisc\nAs described in Gerrard's report [1], we have a UAF case when an hfsc class\nhas a netem child qdisc. The crux of the issue is that hfsc is assuming\nthat checking for cl-\u003eqdisc-\u003eq.qlen == 0 guarantees that it hasn't inserted\nthe class in the vttree or eltree (which is not true for the netem\nduplicate case).\nThis patch checks the n_active class variable to make sure that the code\nwon't insert the class in the vttree or eltree twice, catering for the\nreentrant case.\n[1] https://lore.kernel.org/netdev/CAHcdcOm+03OD2j6R0=YHKqmy=VgJ8xEOKuP6c7mSgnp-TEJJbw@mail.gmail.com/\n\nCVE-2025-38052:\nIn the Linux kernel, the following vulnerability has been resolved:\nnet/tipc: fix slab-use-after-free Read in tipc_aead_encrypt_done\nSyzbot reported a slab-use-after-free with the following call trace:\n==================================================================\nBUG: KASAN: slab-use-after-free in tipc_aead_encrypt_done+0x4bd/0x510 net/tipc/crypto.c:840\nRead of size 8 at addr ffff88807a733000 by task kworker/1:0/25\nCall Trace:\nkasan_report+0xd9/0x110 mm/kasan/report.c:601\ntipc_aead_encrypt_done+0x4bd/0x510 net/tipc/crypto.c:840\ncrypto_request_complete include/crypto/algapi.h:266\naead_request_complete include/crypto/internal/aead.h:85\ncryptd_aead_crypt+0x3b8/0x750 crypto/cryptd.c:772\ncrypto_request_complete include/crypto/algapi.h:266\ncryptd_queue_worker+0x131/0x200 crypto/cryptd.c:181\nprocess_one_work+0x9fb/0x1b60 kernel/workqueue.c:3231\nAllocated by task 8355:\nkzalloc_noprof include/linux/slab.h:778\ntipc_crypto_start+0xcc/0x9e0 net/tipc/crypto.c:1466\ntipc_init_net+0x2dd/0x430 net/tipc/core.c:72\nops_init+0xb9/0x650 net/core/net_namespace.c:139\nsetup_net+0x435/0xb40 net/core/net_namespace.c:343\ncopy_net_ns+0x2f0/0x670 net/core/net_namespace.c:508\ncreate_new_namespaces+0x3ea/0xb10 kernel/nsproxy.c:110\nunshare_nsproxy_namespaces+0xc0/0x1f0 kernel/nsproxy.c:228\nksys_unshare+0x419/0x970 kernel/fork.c:3323\n__do_sys_unshare kernel/fork.c:3394\nFreed by task 63:\nkfree+0x12a/0x3b0 mm/slub.c:4557\ntipc_crypto_stop+0x23c/0x500 net/tipc/crypto.c:1539\ntipc_exit_net+0x8c/0x110 net/tipc/core.c:119\nops_exit_list+0xb0/0x180 net/core/net_namespace.c:173\ncleanup_net+0x5b7/0xbf0 net/core/net_namespace.c:640\nprocess_one_work+0x9fb/0x1b60 kernel/workqueue.c:3231\nAfter freed the tipc_crypto tx by delete namespace, tipc_aead_encrypt_done\nmay still visit it in cryptd_queue_worker workqueue.\nI reproduce this issue by:\nip netns add ns1\nip link add veth1 type veth peer name veth2\nip link set veth1 netns ns1\nip netns exec ns1 tipc bearer enable media eth dev veth1\nip netns exec ns1 tipc node set key this_is_a_master_key master\nip netns exec ns1 tipc bearer disable media eth dev veth1\nip netns del ns1\nThe key of reproduction is that, simd_aead_encrypt is interrupted, leading\nto crypto_simd_usable() return false. Thus, the cryptd_queue_worker is\ntriggered, and the tipc_crypto tx will be visited.\ntipc_disc_timeout\ntipc_bearer_xmit_skb\ntipc_crypto_xmit\ntipc_aead_encrypt\ncrypto_aead_encrypt\n// encrypt()\nsimd_aead_encrypt\n// crypto_simd_usable() is false\nchild = \u0026ctx-\u003ecryptd_tfm-\u003ebase;\nsimd_aead_encrypt\ncrypto_aead_encrypt\n// encrypt()\ncryptd_aead_encrypt_enqueue\ncryptd_aead_enqueue\ncryptd_enqueue_request\n// trigger cryptd_queue_worker\nqueue_work_on(smp_processor_id(), cryptd_wq, \u0026cpu_queue-\u003ework)\nFix this by holding net reference count before encrypt.\n\nCVE-2025-38079:\nIn the Linux kernel, the following vulnerability has been resolved:\ncrypto: algif_hash - fix double free in hash_accept\nIf accept(2) is called on socket type algif_hash with\nMSG_MORE flag set and crypto_ahash_import fails,\nsk2 is freed. However, it is also freed in af_alg_release,\nleading to slab-use-after-free error.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2022-50020",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-21928",
+      "cvss3": "6.7/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-22020",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-37890",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-38052",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-38079",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-abi-stablelists",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-cross-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-doc",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.66.1.0.1.an8"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "ANSA-2026:1842",
+  "title": "ANSA-2026:1842: kernel security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-12-02",
+  "updated": "2026-12-02 19:13:49",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-64487:\nIn the Linux kernel, the following vulnerability has been resolved:\nALSA: caiaq: fix out-of-bounds read in the Traktor Kontrol S4 input parser\nsnd_usb_caiaq_tks4_dispatch() decodes the Traktor Kontrol S4 input\nstream in fixed 16-byte (TKS4_MSGBLOCK_SIZE) message blocks. On every\niteration it advances buf and subtracts the block size while looping on\n\"while (len)\".\nlen is urb-\u003eactual_length. That value is supplied by the device and is\nnot guaranteed to be a multiple of 16. When a final short block leaves\nlen between 1 and 15, the loop runs once more, reads up to buf[15], and\nthen does \"len -= TKS4_MSGBLOCK_SIZE\". As len is unsigned this underflows\nto a huge value. The loop then keeps iterating and walking buf far past\nthe end of the 512-byte ep4_in_buf, reading out of bounds until a bogus\nblock id happens to be hit.\nIterate only while a full message block is available. This stops the\nunsigned underflow and silently drops any trailing partial block, which\ncarries no complete control value anyway.\nThe sibling endpoint-4 parsers are not affected. The Traktor Kontrol X1\nand Maschine arms in snd_usb_caiaq_ep4_reply_dispatch() floor\nurb-\u003eactual_length before dispatching.\n\nCVE-2026-72084:\nIn the Linux kernel, the following vulnerability has been resolved:\nscsi: target: Bound PR-OUT TransportID parsing to the received buffer\ncore_scsi3_decode_spec_i_port() and core_scsi3_emulate_register_and_move()\nhand the raw PERSISTENT RESERVE OUT parameter buffer to\ntarget_parse_pr_out_transport_id() without telling it how many bytes are\nvalid.  For an iSCSI TransportID (FORMAT CODE 01b),\niscsi_parse_pr_out_transport_id() locates the \",i,0x\" ISID separator with\nan unbounded strstr() (and on the error path prints the name with a further\nunbounded \"%s\").  An initiator can submit a TransportID whose iSCSI name\ncontains neither a \",i,0x\" substring nor a NUL terminator, filling the\nparameter list to its end, so the scan runs off the end of the buffer.\nWhen the parameter list spans more than one page the buffer is a multi-page\nvmap (transport_kmap_data_sg()), so the over-read walks into the trailing\nvmalloc guard page and oopses (KASAN: vmalloc-out-of-bounds in strstr).  It\nis reachable by any fabric that delivers a PR OUT to a device exported\nthrough an iSCSI TPG, including a guest via vhost-scsi.\nPass the number of received bytes down to the parser and validate the iSCSI\nTransportID's own self-described length (ADDITIONAL LENGTH + 4) once, up\nfront: reject it if it is below the spc4r17 minimum or larger than the\nreceived buffer, then bound the separator search, the ISID walk and the\nname copy by that length.  This is the length check the callers already\nperform after the parse (core_scsi3_decode_spec_i_port() compares tid_len\nagainst tpdl, core_scsi3_emulate_register_and_move() validates it against\ndata_length), moved ahead of the scan.  Also drop the unbounded \"%s\" of the\nunterminated name.\nAdd per-format explicit name-length checks before copying into i_str,\nrather than silently truncating with min_t: for FORMAT CODE 00b reject if\nthe descriptor body (tid_len - 4 bytes) cannot fit in\ni_str[TRANSPORT_IQN_LEN]; for FORMAT CODE 01b reject if the name portion\n(from \u0026buf[4] up to the separator) cannot fit.  Both checks make the bounds\nintent explicit at each format branch.\nWhile here, also reject a FORMAT CODE 01b TransportID whose \",i,0x\"\nseparator sits at the very end of the descriptor: that leaves an empty ISID\nand points the returned port nexus pointer at buf + tid_len, one past the\ndescriptor, which the registration code (__core_scsi3_locate_pr_reg(),\n__core_scsi3_alloc_registration()) then dereferences as the ISID string --\nthe same over-read of the parameter buffer for a malformed descriptor.\n\nCVE-2026-74394:\nIn the Linux kernel, the following vulnerability has been resolved:\nRDMA/srpt: fix integer overflow in immediate data length check\nimm_buf-\u003elen is a user-controlled uint32_t received from the network.\nAdding it to imm_data_offset without overflow checking allows a\nmalicious initiator to send len=0xFFFFFFFF, causing req_size to wrap\naround to a small value, bypassing the bounds check, and subsequently\npassing a ~4GB length to sg_init_one().\nUse check_add_overflow() to detect wrapping before the comparison.\n\nCVE-2026-90294:\nIn the Linux kernel, the following vulnerability has been resolved:\nIB/isert: delay the final Login Response until the session is registered\nisert_put_login_tx() puts the final Login Response on the wire before\n__transport_register_session(), which iscsi_post_login_handler() reaches\nonly after iscsi_target_do_login() returns.  An initiator that issues a\nSCSI command as soon as it sees that response can have it executed against\nan se_session whose se_tpg is still NULL, and the ib-comp-wq worker oopses\non the NULL dereference.\nOops: general protection fault, probably for non-canonical address 0xdffffc000000000f: 0000 [#1] SMP KASAN NOPTI\nKASAN: null-ptr-deref in range [0x0000000000000078-0x000000000000007f]\nCPU: 0 UID: 0 PID: 178 Comm: kworker/0:1H Not tainted 7.2.0-rc5-V2CTL-gf5098b6bae76 #10 PREEMPT(lazy)\nHardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014\nWorkqueue: ib-comp-wq ib_cq_poll_work\nRIP: 0010:target_submit+0xbe/0x390\nCode: fa 48 c1 ea 03 80 3c 02 00 0f 85 89 02 00 00 48 b8 00 00 00 00 00 fc ff df 4d 8b 64 24 18 49 8d 7c 24 78 48 89 fa 48 c1 ea 03 \u003c80\u003e 3c 02 00 0f 85 5a 02 00 00 48 8d 7b 78 4d 8b 6c 24 78 48 b8 00\nRSP: 0018:ffff8881058cfa78 EFLAGS: 00010206\nRAX: dffffc0000000000 RBX: ffff88810c78c6f0 RCX: ffffffff964bb363\nRDX: 000000000000000f RSI: 00000000fffffe00 RDI: 0000000000000078\nRBP: 1ffff11020b19f52 R08: 0000000000000001 R09: ffffed1020b19f52\nR10: 0000000000000003 R11: ffff88810596c000 R12: 0000000000000000\nR13: ffff88810c61b000 R14: ffff88810c6a3400 R15: ffff88810c61b044\nFS:  0000000000000000(0000) GS:ffff8881822b2000(0000) knlGS:0000000000000000\nCS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033\nCR2: 00007f1f1b83c000 CR3: 000000006fe72001 CR4: 0000000000770ef0\nPKRU: 55555554\nCall Trace:\n\u003cTASK\u003e\n? __pfx__raw_spin_lock_bh+0x10/0x10\n? __pfx_target_submit+0x10/0x10\n? mutex_lock+0x81/0xe0\n? __pfx_mutex_lock+0x10/0x10\n? iscsit_execute_cmd+0x650/0x850\niscsit_sequence_cmd+0x186/0x3d0\niscsit_process_scsi_cmd+0x87/0x300\nisert_recv_done+0x1002/0x2390\n? __pfx_isert_recv_done+0x10/0x10\n? rxe_poll_cq+0x253/0x3d0\n? finish_task_switch.isra.0+0x1dc/0xa70\n__ib_process_cq+0xe1/0x390\nib_cq_poll_work+0x46/0x150\nprocess_one_work+0x633/0x1030\n? assign_work+0x11d/0x370\nworker_thread+0x45b/0xd10\n? __pfx_worker_thread+0x10/0x10\n? __pfx_worker_thread+0x10/0x10\nkthread+0x2c6/0x3b0\n? recalc_sigpending+0x15c/0x1e0\n? __pfx_kthread+0x10/0x10\nret_from_fork+0x36e/0x5a0\n? __pfx_ret_from_fork+0x10/0x10\n? __switch_to+0x572/0xdd0\n? __pfx_kthread+0x10/0x10\nret_from_fork_asm+0x1a/0x30\n\u003c/TASK\u003e\nModules linked in:\n---[ end trace 0000000000000000 ]---\nDelay the final Login Response instead.  isert_get_rx_pdu() runs from\niscsi_target_rx_thread() after conn-\u003erx_login_comp, completed by\niscsi_post_login_handler() after __transport_register_session(); iscsi-TCP\nand cxgbit already take PDUs from that thread, isert alone does not.  The\nbuffers are still posted first, so the initiator's first command does not\nmeet an empty receive queue and nothing depends on RNR flow control, and\nthe header and payload live in isert_conn, not in the struct iscsi_login\nthat iscsi_target_nego_release() frees first.\nOver rxe, 400 login cycles per run, the oops appeared in 10 of 20\nunpatched runs and in none of 20 runs with this patch.  An\ninitiator that never waits is handled by the next patch.\nNot tested: iWARP, discovery sessions over iSER, and real HCAs.\n\nCVE-2026-90413:\nIn the Linux kernel, the following vulnerability has been resolved:\nIB/isert: reject login PDUs declaring more data than was received\nisert_login_recv_done() records how many bytes the HCA actually placed in\nthe login buffer, but nothing compares that against the length the login\nPDU's BHS declares.  isert_rx_login_req() copies min(login_req_len,\nMAX_KEY_VALUE_PAIRS) bytes into login-\u003ereq_buf, and the login code then\nreads the declared length back out of that buffer - for the first PDU in\niscsi_target_locate_portal(),\npayload_length = ntoh24(login_req-\u003edlength);\ntmpbuf = kmemdup_nul(login-\u003ereq_buf, payload_length, GFP_KERNEL);\nand for the ones after it in iscsi_decode_text_input(), reached from\niscsi_target_do_login().\nlogin-\u003ereq_buf is a fixed MAX_KEY_VALUE_PAIRS (8192) byte allocation, so\nan initiator that declares more than it sends reads off the end of it,\nbefore authentication and with the length under its control:\nBUG: KASAN: slab-out-of-bounds in kmemdup_nul+0x43/0x80\nRead of size 8193 at addr ffff8881056a8000 by task iscsi_np/167\n__asan_memcpy+0x23/0x60\nkmemdup_nul+0x43/0x80\niscsi_target_locate_portal+0x48d/0x1180\niscsi_target_login_thread+0x19a9/0x3350\nAllocated by task 167:\n__kmalloc_cache_noprof+0x158/0x370\niscsi_target_login_thread+0x971/0x3350\nwhich belongs to the cache kmalloc-8k of size 8192\nallocated 8192-byte region\nFalsifying the second login PDU instead reaches the other reader, on the\nsame buffer:\nBUG: KASAN: slab-out-of-bounds in kmemdup_nul+0x43/0x80\nRead of size 8193 at addr ffff888104d10000 by task kworker/1:1/50\nWorkqueue: isert_login_wq iscsi_target_do_login_rx\n__asan_memcpy+0x23/0x60\nkmemdup_nul+0x43/0x80\niscsi_decode_text_input+0xc6/0x11c0\niscsi_target_do_login+0x261/0x1470\niscsi_target_do_login_rx+0x51d/0x7d0\niscsit over TCP is not exposed: iscsit_get_login_rx() validates the\ndeclared length with iscsi_target_check_login_request() and then reads\nexactly that many bytes off the socket, so the declared length governs\nhow much arrives rather than how much is copied out of an already-filled\nbuffer.  isert does not call iscsi_target_check_login_request() at all.\nReject a login PDU whose declared DataSegmentLength exceeds what was\nreceived, in both paths that reach isert_rx_login_req():\nisert_get_login_rx() for the first login PDU and isert_login_recv_done()\nfor the ones after it.  dlength \u003c= login_req_len is allowed because the\nreceived count can include up to three bytes of iSCSI padding.\nOnce the check is in place the copy out can no longer exceed the copy in:\nthe posted login SGE is ISER_RX_PAYLOAD_SIZE, so login_req_len cannot\nexceed MAX_KEY_VALUE_PAIRS and the min() in isert_rx_login_req() is\nlogin_req_len.\nLike the existing short-PDU check added by 29e7b925ae6d, the reject in\nisert_login_recv_done() returns without completing login_req_comp, so a\nmalformed subsequent PDU leaves the login to be torn down by the login\ntimer rather than failing immediately.  The first-PDU path returns an\nerror and fails straight away.\nReproduced on 7.2.0-rc4 with soft-RoCE (rdma_rxe) under KASAN, using an\ninitiator that sends the real key=value payload while declaring 8193 in\nthe BHS, on the first login PDU and on the second in separate runs.  The\nreported read size tracks the declared value exactly; 16384 and 61440\nbehave the same.  Unpatched 3 of 3 runs report on each of the two paths,\npatched 0 of 3 on both, run alternately in a single session, and a normal\nlogin still completes on the patched build.\n\nCVE-2026-90414:\nIn the Linux kernel, the following vulnerability has been resolved:\nIB/isert: reject PDUs declaring more data than was received\nisert_recv_done() hands each received PDU to the opcode handlers without\never looking at wc-\u003ebyte_len, the number of bytes the HCA actually placed\nin the receive descriptor. The handlers then copy that many bytes - the\ndata-segment length the initiator declared in the BHS\n(ntoh24(hdr-\u003edlength), via the derived unsol_data_len / imm_data_len) -\nout of the fixed-size descriptor:\nisert_handle_iscsi_dataout():\nsg_copy_from_buffer(sg_start, sg_nents, isert_get_data(rx_desc),\nunsol_data_len);\nisert_handle_scsi_cmd():\nsg_copy_from_buffer(cmd-\u003ese_cmd.t_data_sg, sg_nents,\nisert_get_data(rx_desc), imm_data_len);\nBecause the declared length is never checked against wc-\u003ebyte_len, an\ninitiator can declare a data segment larger than the bytes it actually\nsent (and larger than the descriptor) and cause an out-of-bounds read of\nthe receive buffer.\nNothing upstream of isert closes this door:\n- __iscsit_check_dataout_hdr() bounds the inbound payload against\nconn_ops-\u003eMaxXmitDataSegmentLength (MXDSL) - a transmit parameter,\nused here for the inbound check.\n- iscsi_set_connection_parameters() sets\nops-\u003eMaxXmitDataSegmentLength = ops-\u003eTargetRecvDataSegmentLength;\nand TARGETRECVDATASEGMENTLENGTH is absent from the min()-clamp list in\niscsi_check_acceptor_state(), so the value the initiator declares is\nadopted verbatim (type range 512..16777215). The initiator effectively\nraises its own ceiling.\n- isert never clamps the negotiated value to its own fixed receive\ndescriptor (ISER_RX_SIZE, 9216 bytes), so the target core's bound and\nthe descriptor size are unrelated.\nThe imm_data_len == data_len path is more than an over-read: it aliases\nthe receive descriptor via sg_set_buf() and passes it to the backend as\nthe data source for the SCSI WRITE, so an over-declared length causes heap\ncontents past the descriptor to be written through the backend to the\nbacking store. The backend is the victim of the oversized scatterlist\nisert hands it, not the cause; no read-back of the written bytes was\ndemonstrated.\nTrigger: after login completes (full feature phase), an initiator that has\ndeclared a large TargetRecvDataSegmentLength and a FirstBurstLength that\npermits unsolicited/immediate data sends a PDU whose declared data-segment\nlength exceeds what was received. With KASAN:\nBUG: KASAN: slab-out-of-bounds in sg_copy_buffer+0x150/0x1c0\nRead of size 4096 at addr ffff888109720800 by task kworker/1:0H/25\nWorkqueue: ib-comp-wq ib_cq_poll_work\nCall Trace:\nsg_copy_buffer+0x150/0x1c0\nisert_recv_done+0xba6/0x2390\n__ib_process_cq+0xe1/0x390\nib_cq_poll_work+0x46/0x150\nisert_recv_done+0xba6 resolves to isert_handle_iscsi_dataout()\n(ib_isert.c:1160), inlined through isert_rx_opcode().\nValidate wc-\u003ebyte_len against the framing in isert_recv_done() before the\nPDU reaches any handler, and reinstate the connection if it is short.\nBecause the test compares without subtracting the header length, it also\nrejects PDUs shorter than the iSER and iSCSI headers, which would otherwise\nbe parsed out of stale descriptor contents. The login handler rejects PDUs\nshorter than ISER_HEADERS_LEN (commit 29e7b925ae6d (\"IB/isert: Reject login\nPDUs shorter than ISER_HEADERS_LEN\")) but does not bound the declared\nlength either; that is fixed in the next patch. The data handlers had no\nlength check at all.\nisert reads the data segment from a fixed offset: isert_get_data()\nreturns the iSER header plus ISER_HEADERS_LEN and makes no adjustment for\nan AHS.  The bytes the handlers touch are therefore exactly\n[ISER_HEADERS_LEN, ISER_HEADERS_LEN + dlength), and comparing that sum\nagainst wc-\u003ebyte_len bounds precisely the region that is read.  An AHS\nterm would only make the test stricter without bounding anything furth\n---truncated---\n\nCVE-2026-92508:\nIn the Linux kernel, the following vulnerability has been resolved:\nRDMA/core: Fix potential use after free in ib_free_cq()\nWhen accessing a CQ via the netlink path the only synchronization\nmechanism for the said CQ is rdma_restrack_get().\nCurrently, rdma_restrack_del() is invoked at the end of\nib_free_cq(), which is too late, since by that point\nvendor-specific resources associated with the CQ might already be\nfreed. This can leave a short window where the CQ remains accessible\nthrough restrack, leading to a potential use-after-free.\nFix this by moving the rdma_restrack_del() call to be before the freeing\nof the vendor-specific resources ensuring that the CQ is removed from\nrestrack before its internal resources are released.\nThis guarantees that no new users hold references to a CQ that is in\nthe process of destruction.\n\nCVE-2026-92511:\nIn the Linux kernel, the following vulnerability has been resolved:\nRDMA/core: Fix potential use after free in ib_destroy_cq_user()\nWhen accessing a CQ via the netlink path the only synchronization\nmechanism for the said CQ is rdma_restrack_get().\nCurrently, rdma_restrack_del() is invoked at the end of\nib_destroy_cq_user(), which is too late, since by that point\nvendor-specific resources associated with the CQ might already be\nfreed. This can leave a short window where the CQ remains accessible\nthrough restrack, leading to a potential use-after-free.\nFix this by moving the rdma_restrack_begin_del() call to the start of\nib_destroy_cq_user(), ensuring that the CQ is removed from restrack\nbefore its internal resources are released. This guarantees that no new\nusers hold references to a CQ that is in the process of destruction.\nIn addition, this change preserves the intended inverted order\nbetween create and destroy routines: resources are added to\nrestrack at the end of successful creation, and hence shall be removed\nfrom the restrack first thing during the destruction flow, which keeps\nthe lifecycle management consistent and predictable.\n\nCVE-2026-93054:\nIn the Linux kernel, the following vulnerability has been resolved:\nuio: Fix stale info pointer in failed registration path\nAfter device_add(), the UIO device is visible to userspace and /dev/uioX\ncan be opened. If a later setup step fails, __uio_register_device()\nunwinds the device but leaves idev-\u003einfo pointing at the caller-owned\nstruct uio_info.\nThat is unsafe when an opener races with the failed registration path.\nThe open file keeps a reference to the uio_device, while the caller sees\nregistration failure and may free its struct uio_info. Later file\noperations can then follow idev-\u003einfo and dereference freed memory.\nHandle post-device_add() failures like unregister: remove UIO attributes\nwhile the info pointer is still valid, then clear idev-\u003einfo under\ninfo_lock and wake existing waiters/async users before removing the\ndevice and minor. This makes already-open file descriptors observe the\nsame \"device gone\" state as normal uio_unregister_device().\n\nCVE-2026-98549:\nIn the Linux kernel, the following vulnerability has been resolved:\ntcp: prevent collapsing skbs across boundary in rtx queue\ntcp_write_collapse_fence() sets TCP_SKB_CB(skb)-\u003eeor = 1 on\ntcp_write_queue_tail(sk) to prevent skbs queued after a switch to\ndevice encryption from being collapsed into earlier skbs.\nThe fence is a no-op if all earlier data has already been transmitted\nwhen the switch happens: sk-\u003esk_write_queue is empty. The not yet\nacknowledged earlier skbs wait in sk-\u003etcp_rtx_queue with eor 0.\nOn a subsequent retransmit or SACK shift, tcp_retrans_try_collapse() or\ntcp_shift_skb_data() can then merge an skb queued after the switch into\none queued before it.\nBoth users of the fence are affected:\n- psp: devices only encrypt skbs with skb-\u003edecrypted set. The merged skb\nkeeps decrypted = 0 from the earlier skb, so merged data sent after\npsp_sock_assoc_set_tx() is retransmitted in cleartext.\n- tls device offload: the merged skb straddles the start marker set in\ntls_set_device_offload(). The software fallback (fill_sg_in() returns\n-EINVAL) and the mlx5, nfp and funeth drivers cannot handle such an\nskb and drop it. Every retransmit rebuilds the same skb, so the\nconnection stalls.\nFix this in two places, for defense in depth:\n1. Fall back to tcp_rtx_queue_tail(sk) in tcp_write_collapse_fence()\nwhen tcp_write_queue_tail(sk) is NULL.\n2. Check !skb_cmp_decrypted(to, from) in tcp_skb_can_collapse(), as\ntcp_skb_can_collapse_rx() does on receive. skb_shift(), which both\ncollapse paths call, already has a DEBUG_NET_WARN_ON_ONCE() for this\ncondition.\n\nCVE-2026-99235:\nIn the Linux kernel, the following vulnerability has been resolved:\ntracing: Save the event file instead of the compatible histogram\ncreate_field_var_hist() creates a histogram on the matched event to\nsupply a field variable, and records it on the target so it can be torn\ndown later:\nhist_data = find_compatible_hist(target_hist_data, file);\n...\n/* Save the compatible histogram information */\nvar_hist-\u003ehist_data = hist_data;\nhist_data is not the histogram it creates. It is one that was already\nthere, whose keys the new one copies. The saved pointer has a single\nuser, unregister_field_var_hists(), which runs when the target is\nremoved:\nfile = hist_data-\u003efield_var_hists[i]-\u003ehist_data-\u003eevent_file;\nfind_compatible_hist() matches on keys alone, so it can pick one with no\nvariables of its own. check_var_refs() then returns false and the user\ncan remove it while the target still points at it:\nBUG: KASAN: slab-use-after-free in event_hist_trigger_free+0x2b2/0x320\nRead of size 8 at addr ffff8880093b90e0 by task init/1\nFreed by task 1:\nkfree+0x154/0x420\nevent_hist_trigger_free+0x1d5/0x320\nevent_hist_trigger_parse+0x35f3/0x69e0\ntrigger_process_regex+0x1a6/0x250\nSave the event file instead. It is all the dereference ever wanted, and\nit does not go away when the user removes a trigger.\n\nCVE-2026-99288:\nIn the Linux kernel, the following vulnerability has been resolved:\ninet: reject unhashed sockets during established lookups\nTCP established ehash lookups are lockless. The socket caches involved\nuse SLAB_TYPESAFE_BY_RCU, so memory can be reused before an RCU reader\nthat retained its old address has finished.\nAfter a tuple match, __inet_lookup_established() and\n__inet6_lookup_established() acquire a reference and repeat the tuple\ncheck. They do not check whether the new object is hashed. If the\naddress is reused for a socket with the same tuple, the lookup can\nacquire a reference to the new object and return it while its nulls node\nis unhashed.\nA PoC that drives reuse with a SYN cookie request socket reproduced the\ncrash. The new request socket is unhashed and has a NULL rsk_listener.\nA lookup that had loaded the address of the old request socket acquired\nthe reference published by tcp_get_cookie_sock() and returned the new\nobject. tcp_v4_rcv() then read sk_state through the NULL listener.\nThe resulting crash was:\nBUG: kernel NULL pointer dereference, address: 0000000000000012\n#PF: supervisor read access in kernel mode\n#PF: error_code(0x0000) - not-present page\n...\nOops: Oops: 0000 [#1] SMP NOPTI\nCPU: 4 UID: 0 PID: 0 Comm: swapper/4 Not tainted 7.3.0-00591-g0e135910deec #1 PREEMPT(lazy)\n...\nRIP: 0010:tcp_v4_rcv+0x44e/0x1280\n...\nR10: 0000000000000001 R11: 00000000024ca8c0 R12: 0000000000000000\n...\nCR2: 0000000000000012 CR3: 0000000103d50004 CR4: 0000000000770ef0\n...\nCall Trace:\n\u003cIRQ\u003e\n? raw_local_deliver+0xae/0x240\nip_protocol_deliver_rcu+0x2d/0x180\nip_local_deliver_finish+0x84/0x100\nip_sublist_rcv_finish+0x5f/0x70\nip_sublist_rcv+0x12a/0x1d0\nip_list_rcv+0xfd/0x130\n__netif_receive_skb_list_core+0x223/0x250\nnetif_receive_skb_list_internal+0x1d2/0x2c0\n? try_fill_recv+0x39/0x7b0\nnapi_complete_done+0x74/0x170\nvirtnet_poll+0x445/0x600\n__napi_poll+0x27/0x1e0\nnet_rx_action+0x2fe/0x3b0\nhandle_softirqs+0xc2/0x2c0\n__irq_exit_rcu+0x74/0xd0\ncommon_interrupt+0x7f/0x90\n\u003c/IRQ\u003e\n...\nKernel panic - not syncing: Fatal exception in interrupt\nAfter taking a reference, check whether the nulls node is unhashed in\nboth IPv4 and IPv6 established lookups. If it is unhashed or the tuple\nno longer matches, drop the reference and restart the lookup.\nLookups racing with the TIME_WAIT hashdance, or with a request being\nreplaced by its child, now restart and find the new socket instead of\nreturning the old one.\nRequest sockets that were never inserted into ehash can have a nonzero\nrefcount, and a stale lookup can hold a transient reference. Therefore,\nwhen SYN cookie, Fast Open, and request migration paths fail after\nsetting a nonzero refcount, release the references held by those paths\nwith reqsk_put() instead of freeing the request directly.\n\nCVE-2026-99661:\nIn the Linux kernel, the following vulnerability has been resolved:\nmm/gup: check for overflow when converting nr_pages to bytes in GUP-fast\nThe overflow check in gup_fast_fallback() only covers the addition to\nstart. The preceding nr_pages \u003c\u003c PAGE_SHIFT can already have truncated\nthe length on 32bit.\nUsers such as RapidIO's rio_dma_transfer() can derive such page counts\nfrom a 64-bit userspace length.\nLet's just check_shl_overflow() to reject any such overflow with\n-EOVERFLOW early.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-64487",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-72084",
+      "cvss3": "7.1/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-74394",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-90294",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-90413",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-90414",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-92508",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-92511",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-93054",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-98549",
+      "cvss3": "7.4/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-99235",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-99288",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-99661",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-abi-stablelists",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-cross-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-doc",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.189.1.0.1.an8"
+    }
+  ]
+}

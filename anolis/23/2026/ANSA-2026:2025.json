@@ -1,0 +1,121 @@
+{
+  "id": "ANSA-2026:2025",
+  "title": "ANSA-2026:2025: git security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-12-17",
+  "updated": "2026-12-17 16:01:39",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-105437:\nAffected versions of Git have a heap buffer overflow in the three-way merge code (xdiff), which an attacker can trigger through a repository they control. When Git merges a file, it first adds up the size of the merged output, allocates a buffer of that size, and then writes the output into it. That total was kept in a 32-bit signed integer. The conflict-marker-size attribute, which can be set from a committed .gitattributes file, accepts any positive integer, and the markers are written several times for every conflict. A small file with a huge marker size and many separate conflicts can therefore push the total past 4 GiB, so the integer wraps to a small value and Git writes attacker-controlled merge output past the end of a buffer that is too small. At minimum this crashes Git, and because the overflow is large and its contents are largely attacker-controlled, worse heap corruption is possible. Any command that does a textual three-way merge can trigger it, such as git-merge(1), git-rebase(1), git-cherry-pick(1), and git-merge-tree(1). The latter is most likely a target for Git forges, which might use git-merge-tree(1) on the server-side to check mergeability. When the server reads attributes from trees in the repository (for example through attr.tree or --attr-source), any user who can push branches and request that they be merged (for example by opening a pull or merge request) can trigger the overflow without anyone else doing anything, and the data they push is small because the oversized output only appears during the merge. The problem has been patched by computing the size as size_t and checking every addition for overflow, so Git stops with an error instead of overflowing. Servers that cannot upgrade right away can add * conflict-marker-size=7 to each repository's info/attributes as a workaround, which overrides any in-tree .gitattributes, or turn off server-side mergeability checks for untrusted repositories.\n\nCVE-2026-111760:\nGit is a fast, scalable, distributed revision control system with an unusually rich command set that provides both high-level operations and full access to internals. Prior to 2.50.2, 2.51.3, 2.52.1, 2.53.1, 2.54.1, 2.55.1, and 2.56.1, an attacker-controlled repository hosted by the attacker rather than on a normal forge site can exploit git clone --recurse-submodules by causing Git to overwrite a submodule gitfile with a symbolic link. The symbolic link can point to a directory containing attacker-controlled Git configuration or hooks, allowing those hooks or configuration to execute code on the cloning user's system. The issue requires the recursive-submodule option, and users should avoid cloning repositories from untrusted sources. This issue is fixed in versions 2.50.2, 2.51.3, 2.52.1, 2.53.1, 2.54.1, 2.55.1, and 2.56.1.\n\nCVE-2026-114466:\nArbitrary data can be read or written through git-fast-import(1) and git-fast-export(1) features not marked unsafe\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-105437",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-111760",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-114466",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "git",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "git-all",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "git-core",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "git-core-doc",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "git-credential-libsecret",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "git-daemon",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "git-email",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "git-gui",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "git-instaweb",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "git-p4",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "git-subtree",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "git-svn",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "gitk",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "gitweb",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "perl-Git",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    },
+    {
+      "name": "perl-Git-SVN",
+      "epoch": "0",
+      "version": "2.56.1",
+      "release": "1.an23"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "ANSA-2026:0899",
+  "title": "ANSA-2026:0899: edk2 security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-06-26",
+  "updated": "2026-06-26 19:04:35",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2025-2296:\nEDK2 contains a vulnerability in BIOS where an attacker may cause “ Improper Input Validation” by local access. Successful exploitation of this vulnerability could alter control flow in unexpected ways, potentially allowing arbitrary command execution and impacting Confidentiality, Integrity, and Availability.\n\nCVE-2026-31790:\nIssue summary: Applications using RSASVE key encapsulation to establish\na secret encryption key can send contents of an uninitialized memory buffer to\na malicious peer.\n\nImpact summary: The uninitialized buffer might contain sensitive data from the\nprevious execution of the application process which leads to sensitive data\nleakage to an attacker.\n\nRSA_public_encrypt() returns the number of bytes written on success and -1\non error. The affected code tests only whether the return value is non-zero.\nAs a result, if RSA encryption fails, encapsulation can still return success to\nthe caller, set the output lengths, and leave the caller to use the contents of\nthe ciphertext buffer as if a valid KEM ciphertext had been produced.\n\nIf applications use EVP_PKEY_encapsulate() with RSA/RSASVE on an\nattacker-supplied invalid RSA public key without first validating that key,\nthen this may cause stale or uninitialized contents of the caller-provided\nciphertext buffer to be disclosed to the attacker in place of the KEM\nciphertext.\n\nAs a workaround calling EVP_PKEY_public_check() or\nEVP_PKEY_public_check_quick() before EVP_PKEY_encapsulate() will mitigate\nthe issue.\n\nThe FIPS modules in 3.6, 3.5, 3.4, 3.3, 3.1 and 3.0 are affected by this issue.\n\nCVE-2026-45447:\nIssue summary: A specially crafted PKCS#7 or S/MIME signed message could\ntrigger a use-after-free during PKCS#7 signature verification.\n\nImpact summary: A use-after-free may result in process crashes, heap\ncorruption, or potentially remote code execution.\n\nWhen processing a PKCS#7 or S/MIME signed message, if the SignedData\ndigestAlgorithms field is present as an empty ASN.1 SET, OpenSSL may\nincorrectly free a caller-owned BIO during PKCS7_verify(). A subsequent\nuse of the BIO by the calling application results in a use-after-free\ncondition.\n\nIn the common case this occurs when the application later calls\nBIO_free() on the BIO originally passed to PKCS7_verify(). Depending\non allocator behavior and application-specific BIO usage patterns, this\nmay result in a crash or other memory corruption. In some application\ncontexts this may potentially be exploitable for remote code execution.\n\nApplications that process PKCS#7 or S/MIME signed messages using OpenSSL\nPKCS#7 APIs may be affected. Applications using the CMS APIs for this\nprocessing are not affected.\n\nThe FIPS modules in 4.0, 3.6, 3.5, 3.4, and 3.0 are not affected by this\nissue, as the affected code is outside the OpenSSL FIPS module boundary.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2025-2296",
+      "cvss3": "8.2/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-31790",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-45447",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "edk2",
+      "epoch": "0",
+      "version": "202402",
+      "release": "28.an23"
+    },
+    {
+      "name": "edk2-aarch64",
+      "epoch": "0",
+      "version": "202402",
+      "release": "28.an23"
+    },
+    {
+      "name": "edk2-loongarch64",
+      "epoch": "0",
+      "version": "202402",
+      "release": "28.an23"
+    },
+    {
+      "name": "edk2-ovmf",
+      "epoch": "0",
+      "version": "202402",
+      "release": "28.an23"
+    },
+    {
+      "name": "edk2-riscv64",
+      "epoch": "0",
+      "version": "202402",
+      "release": "28.an23"
+    },
+    {
+      "name": "edk2-tools",
+      "epoch": "0",
+      "version": "202402",
+      "release": "28.an23"
+    },
+    {
+      "name": "edk2-tools-doc",
+      "epoch": "0",
+      "version": "202402",
+      "release": "28.an23"
+    }
+  ]
+}

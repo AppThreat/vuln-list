@@ -1,0 +1,35 @@
+{
+  "id": "ANSA-2024:0047",
+  "title": "ANSA-2024:0047: container-tools:4.0 security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2024-02-04",
+  "updated": "2024-02-04 16:02:50",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2024-21626:\nA file descriptor leak issue was found in the runc package. While a user performs `O_CLOEXEC` all file descriptors before executing the container code, the file descriptor is open when performing `setcwd(2)`, which means that the reference can be kept alive in the container by configuring the working directory to be a path resolved through the file descriptor. The non-dumpable bit is unset after `execve`, meaning there are multiple ways to attack this other than bad configurations. The only way to defend against it entirely is to close all unneeded file descriptors.",
+  "cves": [
+    {
+      "id": "CVE-2024-21626",
+      "cvss3": "8.6/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "cockpit-podman",
+      "epoch": "0",
+      "version": "46",
+      "release": "1.module+an8.6.0+11018+de2343fa"
+    },
+    {
+      "name": "oci-seccomp-bpf-hook",
+      "epoch": "0",
+      "version": "1.2.5",
+      "release": "2.0.1.module+an8.8.0+11078+befb3ff3"
+    },
+    {
+      "name": "runc",
+      "epoch": "1",
+      "version": "1.1.5",
+      "release": "3.0.1.module+an8.9.0+11172+c5f51a15"
+    }
+  ]
+}

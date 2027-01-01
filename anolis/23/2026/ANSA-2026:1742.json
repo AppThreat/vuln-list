@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:1742",
+  "title": "ANSA-2026:1742: perl-Text-CSV_XS security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-11-13",
+  "updated": "2026-11-13 16:44:12",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-110759:\nText::CSV_XS versions before 1.65 for Perl return a 0xFF byte that is not in the input for an empty last field followed by a lone CR in parse.\nWhen the input to parse ends in a separator and a lone CR, the parser treats the end of the input as the next character and stores the end-of-file marker in the field as the byte 0xFF. With binary set, parse(\"a,\\r\") returns the fields \"a\" and \"\\xFF\". On UTF-8 flagged input the last field is a UTF-8 flagged string holding that lone byte, which is malformed UTF-8. The same input with a non-empty last field is rejected as an error.\nA CRLF file read line by line and chomped ends this way when its last column is empty, so the application receives a byte that is not in its input.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-110759",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-Text-CSV_XS",
+      "epoch": "0",
+      "version": "1.64",
+      "release": "7.an23"
+    },
+    {
+      "name": "perl-Text-CSV_XS-doc",
+      "epoch": "0",
+      "version": "1.64",
+      "release": "7.an23"
+    }
+  ]
+}

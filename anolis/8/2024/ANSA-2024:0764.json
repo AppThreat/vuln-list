@@ -1,0 +1,39 @@
+{
+  "id": "ANSA-2024:0764",
+  "title": "ANSA-2024:0764: python-werkzeug security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2024-08-05",
+  "updated": "2024-08-05 15:35:17",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2023-23934:\nWerkzeug is a comprehensive WSGI web application library. Browsers may allow \"nameless\" cookies that look like `=value` instead of `key=value`. A vulnerable browser may allow a compromised application on an adjacent subdomain to exploit this to set a cookie like `=__Host-test=bad` for another subdomain. Werkzeug prior to 2.2.3 will parse the cookie `=__Host-test=bad` as __Host-test=bad`. If a Werkzeug application is running next to a vulnerable or malicious subdomain which sets such a cookie using a vulnerable browser, the Werkzeug application will see the bad cookie value but the valid cookie key. The issue is fixed in Werkzeug 2.2.3.\n\nCVE-2023-25577:\nWerkzeug is a comprehensive WSGI web application library. Prior to version 2.2.3, Werkzeug's multipart form data parser will parse an unlimited number of parts, including file parts. Parts can be a small amount of bytes, but each requires CPU time to parse and may use more memory as Python data. If a request can be made to an endpoint that accesses `request.data`, `request.form`, `request.files`, or `request.get_data(parse_form_data=False)`, it can cause unexpectedly high resource usage. This allows an attacker to cause a denial of service by sending crafted multipart data to an endpoint that will parse it. The amount of CPU time required can block worker processes from handling legitimate requests. The amount of RAM required can trigger an out of memory kill of the process. Unlimited file parts can use up memory and file handles. If many concurrent requests are sent continuously, this can exhaust or kill all available workers. Version 2.2.3 contains a patch for this issue.",
+  "cves": [
+    {
+      "id": "CVE-2023-23934",
+      "cvss3": "2.6/CVSS:3.1/AV:A/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N"
+    },
+    {
+      "id": "CVE-2023-25577",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "python-werkzeug",
+      "epoch": "0",
+      "version": "0.12.2",
+      "release": "7.an8"
+    },
+    {
+      "name": "python-werkzeug-doc",
+      "epoch": "0",
+      "version": "0.12.2",
+      "release": "7.an8"
+    },
+    {
+      "name": "python3-werkzeug",
+      "epoch": "0",
+      "version": "0.12.2",
+      "release": "7.an8"
+    }
+  ]
+}

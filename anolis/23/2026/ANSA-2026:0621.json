@@ -1,0 +1,39 @@
+{
+  "id": "ANSA-2026:0621",
+  "title": "ANSA-2026:0621: libgphoto2 security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-05-12",
+  "updated": "2026-05-12 18:24:59",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-40334:\nlibgphoto2 is a camera access and control library. In versions up to and including 2.5.33, a missing null terminator exists in ptp_unpack_Canon_FE() in camlibs/ptp2/ptp-pack.c (line 1377). The function copies a filename into a 13-byte buffer using strncpy without explicitly null-terminating the result. If the source data is exactly 13 bytes with no null terminator, the buffer is left unterminated, leading to out-of-bounds reads in any subsequent string operation. Commit 259fc7d3bfe534ce4b114c464f55b448670ab873 patches the issue.\n\nCVE-2026-40335:\nlibgphoto2 is a camera access and control library. Versions up to and including 2.5.33 have an out-of-bounds read in `ptp_unpack_DPV()` in `camlibs/ptp2/ptp-pack.c` (lines 622–629). The UINT128 and INT128 cases advance `*offset += 16` without verifying that 16 bytes remain in the buffer. The entry check at line 609 only guarantees `*offset \u003c total` (at least 1 byte available), leaving up to 15 bytes unvalidated. Commit 433bde9888d70aa726e32744cd751d7dbe94379a patches the issue.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-40334",
+      "cvss3": "3.5/CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L"
+    },
+    {
+      "id": "CVE-2026-40335",
+      "cvss3": "5.2/CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "libgphoto2",
+      "epoch": "0",
+      "version": "2.5.30",
+      "release": "5.an23"
+    },
+    {
+      "name": "libgphoto2-devel",
+      "epoch": "0",
+      "version": "2.5.30",
+      "release": "5.an23"
+    },
+    {
+      "name": "libgphoto2-doc",
+      "epoch": "0",
+      "version": "2.5.30",
+      "release": "5.an23"
+    }
+  ]
+}

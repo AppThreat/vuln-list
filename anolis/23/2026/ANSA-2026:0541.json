@@ -1,0 +1,49 @@
+{
+  "id": "ANSA-2026:0541",
+  "title": "ANSA-2026:0541: rpm-ostree security update (Moderate)",
+  "product": "Anolis 23",
+  "issued": "2026-04-27",
+  "updated": "2026-04-27 17:12:12",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-28390:\nIssue summary: During processing of a crafted CMS EnvelopedData message\nwith KeyTransportRecipientInfo a NULL pointer dereference can happen.\nImpact summary: Applications that process attacker-controlled CMS data may\ncrash before authentication or cryptographic operations occur resulting in\nDenial of Service.\nWhen a CMS EnvelopedData message that uses KeyTransportRecipientInfo with\nRSA-OAEP encryption is processed, the optional parameters field of\nRSA-OAEP SourceFunc algorithm identifier is examined without checking\nfor its presence. This results in a NULL pointer dereference if the field\nis missing.\nApplications and services that call CMS_decrypt() on untrusted input\n(e.g., S/MIME processing or CMS-based protocols) are vulnerable.\nThe FIPS modules in 3.6, 3.5, 3.4, 3.3 and 3.0 are not affected by this\nissue, as the affected code is outside the OpenSSL FIPS module boundary.\n\nCVE-2026-4105:\nA flaw was found in systemd. The systemd-machined service contains an Improper Access Control vulnerability due to insufficient validation of the class parameter in the RegisterMachine D-Bus (Desktop Bus) method. A local unprivileged user can exploit this by attempting to register a machine with a specific class value, which may leave behind a usable, attacker-controlled machine object. This allows the attacker to invoke methods on the privileged object, leading to the execution of arbitrary commands with root privileges on the host system.\nCVE-2026-29111:\nsystemd, a system and service manager, (as PID 1) hits an assert and freezes execution when an unprivileged IPC API call is made with spurious data. On version v249 and older the effect is not an assert, but stack overwriting, with the attacker controlled content. From version v250 and newer this is not possible as the safety check causes an assert instead. This IPC call was added in v239, so versions older than that are not affected. Versions 260-rc1, 259.2, 258.5, and 257.11 contain patches. No known workarounds are available.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-28390",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-29111",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-4105",
+      "cvss3": "6.7/CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "rpm-ostree",
+      "epoch": "0",
+      "version": "2025.5",
+      "release": "3.an23"
+    },
+    {
+      "name": "rpm-ostree-devel",
+      "epoch": "0",
+      "version": "2025.5",
+      "release": "3.an23"
+    },
+    {
+      "name": "rpm-ostree-doc",
+      "epoch": "0",
+      "version": "2025.5",
+      "release": "3.an23"
+    },
+    {
+      "name": "rpm-ostree-libs",
+      "epoch": "0",
+      "version": "2025.5",
+      "release": "3.an23"
+    }
+  ]
+}

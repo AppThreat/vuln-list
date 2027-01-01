@@ -1,0 +1,41 @@
+{
+  "id": "ANSA-2026:1494",
+  "title": "ANSA-2026:1494: expat security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-10-14",
+  "updated": "2026-10-14 14:04:17",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-77214:\nlibexpat before commit 13c5f63 contains a heap buffer over-read vulnerability in xmlparse.c. XML_ParseBuffer advances the parse buffer end with parser-\u003em_bufferEnd += len using a caller-supplied length that is not validated against the allocated buffer size, so repeated XML_ParseBuffer calls move m_bufferEnd past the end of the heap allocation and subsequent parsing reads out of bounds. Reaching this path requires a parse buffer to already be present; otherwise XML_ParseBuffer returns XML_ERROR_NO_BUFFER. A buffer is present after a prior call to XML_GetBuffer, either directly (the common case) or indirectly through a prior XML_Parse call that allocates the buffer internally. The over-read discloses adjacent heap memory to the calling application, recovering heap pointers, libc function pointers, and code pointers sufficient to defeat ASLR and build further exploitation primitives.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-77214",
+      "cvss3": "8.2/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "expat",
+      "epoch": "0",
+      "version": "2.5.0",
+      "release": "22.an23"
+    },
+    {
+      "name": "expat-devel",
+      "epoch": "0",
+      "version": "2.5.0",
+      "release": "22.an23"
+    },
+    {
+      "name": "expat-doc",
+      "epoch": "0",
+      "version": "2.5.0",
+      "release": "22.an23"
+    },
+    {
+      "name": "expat-static",
+      "epoch": "0",
+      "version": "2.5.0",
+      "release": "22.an23"
+    }
+  ]
+}

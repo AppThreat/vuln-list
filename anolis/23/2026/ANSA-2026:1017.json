@@ -1,0 +1,41 @@
+{
+  "id": "ANSA-2026:1017",
+  "title": "ANSA-2026:1017: perl-DBI security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-07-22",
+  "updated": "2026-07-22 10:01:27",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-14739:\nDBI versions before 1.650 for Perl have a heap overflow when preparsing SQL statements with an extreme number of placeholders.\nThe fix for CVE-2026-10879 did not allocate enough memory to handle approximately 1.2-million placeholders.\nDBI version 1.650 sets a hard limit of 99,999 placeholders.\n\nCVE-2026-14740:\nDBI versions before 1.650 for Perl read one byte out-of-bounds in preparse when deleting an initial SQL comment.\nThe preparse method normalises SQL and removes comments. When the SQL starts with a comment line, the deletion of that line during normalisation led to an out-of-bounds read by one byte. The result is a fault on memory-hardened builds and nondeterministic newline retention on normal builds.\n\nCVE-2026-15392:\nDBD::File versions before 1.651 for Perl do not ensure the table file is not a symlink to an untrusted location.\nThe complete_table_name method builds the absolute table file path without checking whether the file is a symbolic link. A link inside the data directory can point to a table file at any path outside of the configured f_dir and f_dir_search directories.\nCallers of file-based drivers can read or write files outside of the data directory.\n\nCVE-2026-60081:\nDBI::ProfileData versions before 1.651 for Perl do not limit the path index.\nThe path index column of profile dump files is used to allocate an array of data for the parser. An unbounded value allows an attacker to specify a large index and consume available memory.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-14739",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-14740",
+      "cvss3": "5.0/CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-15392",
+      "cvss3": "6.3/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:L"
+    },
+    {
+      "id": "CVE-2026-60081",
+      "cvss3": "2.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:N/I:N/A:L"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-DBI",
+      "epoch": "0",
+      "version": "1.651",
+      "release": "1.an23"
+    },
+    {
+      "name": "perl-DBI-doc",
+      "epoch": "0",
+      "version": "1.651",
+      "release": "1.an23"
+    }
+  ]
+}

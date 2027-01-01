@@ -1,0 +1,29 @@
+{
+  "id": "ANSA-2026:1190",
+  "title": "ANSA-2026:1190: perl-Cpanel-JSON-XS security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-08-21",
+  "updated": "2026-08-21 15:47:24",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-9516:\nCpanel::JSON::XS versions before 4.41 for Perl allow denial of service via UTF-8 BOM prefixed input when a decode filter callback throws. To skip a leading 3-byte UTF-8 BOM, decode_json() advances the input scalar'\\''s string pointer past the mark with SvPV_set() and restores it only on the normal return path. When decoding aborts through a Perl exception, for example a filter_json_object callback that croaks, the restore is skipped and the scalar is left with its string pointer offset into its own buffer and a shortened length. When that scalar is later freed, the allocator receives an invalid pointer and the interpreter aborts. A single BOM prefixed document decoded with a throwing filter callback crashes any caller.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-9516",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "perl-Cpanel-JSON-XS",
+      "epoch": "0",
+      "version": "4.40",
+      "release": "3.an23"
+    },
+    {
+      "name": "perl-Cpanel-JSON-XS-doc",
+      "epoch": "0",
+      "version": "4.40",
+      "release": "3.an23"
+    }
+  ]
+}

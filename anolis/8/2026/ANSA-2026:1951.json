@@ -1,0 +1,69 @@
+{
+  "id": "ANSA-2026:1951",
+  "title": "ANSA-2026:1951: clevis security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2026-12-11",
+  "updated": "2026-12-11 18:47:01",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-109968:\nA flaw was found in the clevis PKCS#11 pin. The clevis-pkcs11-afunix-socket-unlock daemon logs LUKS disk encryption passphrases in plaintext to a log file. The log file is created without restrictive permissions, making it world-readable under the default process umask. A local attacker can read the log file to obtain the LUKS passphrase.\n\nCVE-2026-109969:\nA flaw was found in the clevis PKCS#11 pin. The clevis-pkcs11-afunix-socket-unlock daemon creates AF_UNIX sockets without explicit permission restrictions or peer credential verification. Under a permissive process umask, any local user can connect to the control socket and inject arbitrary device/key pairs, or connect to the data socket to receive LUKS passphrases.\n\nCVE-2026-109970:\nA flaw was found in the clevis PKCS#11 pin. The clevis-luks-pkcs11-askpin script writes the PKCS#11 token PIN in plaintext to a file without setting restrictive permissions. Under the default process umask, the file is world-readable. Additionally, the PIN file is not reliably cleaned up if the decryption script exits early, leaving the PIN accessible indefinitely.\n\nCVE-2026-109971:\nA flaw was found in the clevis PKCS#11 pin. The clevis-decrypt-pkcs11 script passes the PKCS#11 token PIN as a command-line argument to pkcs11-tool, making it visible to any local user through process listing or the /proc filesystem.\n\nCVE-2026-109976:\nA flaw was found in the clevis PKCS#11 pin. The clevis-pkcs11-afunix-socket-unlock daemon crashes when an AF_UNIX client connects to the data socket without a bound address, due to an integer underflow in the getpeername result handling. This causes a denial of service, preventing LUKS disk decryption from completing during boot.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-109968",
+      "cvss3": "5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-109969",
+      "cvss3": "4.7/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-109970",
+      "cvss3": "4.7/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-109971",
+      "cvss3": "4.7/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2026-109976",
+      "cvss3": "4.7/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "clevis",
+      "epoch": "0",
+      "version": "24",
+      "release": "1.an8"
+    },
+    {
+      "name": "clevis-dracut",
+      "epoch": "0",
+      "version": "24",
+      "release": "1.an8"
+    },
+    {
+      "name": "clevis-luks",
+      "epoch": "0",
+      "version": "24",
+      "release": "1.an8"
+    },
+    {
+      "name": "clevis-pin-pkcs11",
+      "epoch": "0",
+      "version": "24",
+      "release": "1.an8"
+    },
+    {
+      "name": "clevis-systemd",
+      "epoch": "0",
+      "version": "24",
+      "release": "1.an8"
+    },
+    {
+      "name": "clevis-udisks2",
+      "epoch": "0",
+      "version": "24",
+      "release": "1.an8"
+    }
+  ]
+}

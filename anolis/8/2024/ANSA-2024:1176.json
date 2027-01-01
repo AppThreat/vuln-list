@@ -1,0 +1,279 @@
+{
+  "id": "ANSA-2024:1176",
+  "title": "ANSA-2024:1176: php:7.4 security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2024-12-13",
+  "updated": "2024-12-13 10:07:39",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2023-0567:\nIn PHP 8.0.X before 8.0.28, 8.1.X before 8.1.16 and 8.2.X before 8.2.3, password_verify() function may accept some invalid Blowfish hashes as valid. If such invalid hash ever ends up in the password database, it may lead to an application allowing any password for this entry as valid. \n\nCVE-2023-0568:\nIn PHP 8.0.X before 8.0.28, 8.1.X before 8.1.16 and 8.2.X before 8.2.3, core path resolution function allocate buffer one byte too small. When resolving paths with lengths close to system MAXPATHLEN setting, this may lead to the byte after the allocated buffer being overwritten with NUL value, which might lead to unauthorized data access or modification. \n\nCVE-2023-3247:\nIn PHP versions 8.0.* before 8.0.29, 8.1.* before 8.1.20, 8.2.* before 8.2.7 when using SOAP HTTP Digest Authentication, random value generator was not checked for failure, and was using narrower range of values than it should have. In case of random generator failure, it could lead to a disclosure of 31 bits of uninitialized memory from the client to the server, and it also made easier to a malicious server to guess the client's nonce. \n\nCVE-2023-3823:\nIn PHP versions 8.0.* before 8.0.30, 8.1.* before 8.1.22, and 8.2.* before 8.2.8 various XML functions rely on libxml global state to track configuration variables, like whether external entities are loaded. This state is assumed to be unchanged unless the user explicitly changes it by calling appropriate function. However, since the state is process-global, other modules - such as ImageMagick - may also use this library within the same process, and change that global state for their internal purposes, and leave it in a state where external entities loading is enabled. This can lead to the situation where external XML is parsed with external entities loaded, which can lead to disclosure of any local files accessible to PHP. This vulnerable state may persist in the same process across many requests, until the process is shut down. \n\nCVE-2023-3824:\nIn PHP version 8.0.* before 8.0.30,  8.1.* before 8.1.22, and 8.2.* before 8.2.8, when loading phar file, while reading PHAR directory entries, insufficient length checking may lead to a stack buffer overflow, leading potentially to memory corruption or RCE. \n\nCVE-2024-2756:\nDue to an incomplete fix to  CVE-2022-31629 https://github.com/advisories/GHSA-c43m-486j-j32p , network and same-site attackers can set a standard insecure cookie in the victim's browser which is treated as a __Host- or __Secure- cookie by PHP applications. \n\nCVE-2024-3096:\nIn PHP  version 8.1.* before 8.1.28, 8.2.* before 8.2.18, 8.3.* before 8.3.5, if a password stored with password_hash() starts with a null byte (\\x00), testing a blank string as the password via password_verify() will incorrectly return true.\n\nCVE-2024-5458:\nIn PHP versions 8.1.* before 8.1.29, 8.2.* before 8.2.20, 8.3.* before 8.3.8, due to a code logic error, filtering functions such as filter_var when validating URLs (FILTER_VALIDATE_URL) for certain types of URLs the function will result in invalid user information (username + password part of URLs) being treated as valid user information. This may lead to the downstream code accepting invalid URLs as valid and parsing them incorrectly.\n\nCVE-2024-8925:\nIn PHP versions 8.1.* before 8.1.30, 8.2.* before 8.2.24, 8.3.* before 8.3.12, erroneous parsing of multipart form data contained in an HTTP POST request could lead to legitimate data not being processed. This could lead to malicious attacker able to control part of the submitted data being able to exclude portion of other data, potentially leading to erroneous application behavior.\n\nCVE-2024-8927:\nIn PHP versions 8.1.* before 8.1.30, 8.2.* before 8.2.24, 8.3.* before 8.3.12, HTTP_REDIRECT_STATUS variable is used to check whether or not CGI binary is being run by the HTTP server. However, in certain scenarios, the content of this variable can be controlled by the request submitter via HTTP headers, which can lead to cgi.force_redirect option not being correctly applied. In certain configurations this may lead to arbitrary file inclusion in PHP.\n\nCVE-2024-9026:\nIn PHP versions 8.1.* before 8.1.30, 8.2.* before 8.2.24, 8.3.* before 8.3.12, when using PHP-FPM SAPI and it is configured to catch workers output through catch_workers_output = yes, it may be possible to pollute the final log or remove up to 4 characters from the log messages by manipulating log message content. Additionally, if PHP-FPM is configured to use syslog output, it may be possible to further remove log data using the same vulnerability.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2023-0567",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+    },
+    {
+      "id": "CVE-2023-0568",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2023-3247",
+      "cvss3": "4.3/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+      "id": "CVE-2023-3823",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2023-3824",
+      "cvss3": "7.0/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:H"
+    },
+    {
+      "id": "CVE-2024-2756",
+      "cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2024-3096",
+      "cvss3": "4.8/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2024-5458",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+    },
+    {
+      "id": "CVE-2024-8925",
+      "cvss3": "5.3/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N"
+    },
+    {
+      "id": "CVE-2024-8927",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+      "id": "CVE-2024-9026",
+      "cvss3": "3.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "apcu-panel",
+      "epoch": "0",
+      "version": "5.1.18",
+      "release": "1.module+an8.8.0+11049+c29125d0"
+    },
+    {
+      "name": "libzip",
+      "epoch": "0",
+      "version": "1.6.1",
+      "release": "1.module+an8.7.0+10886+394d5055"
+    },
+    {
+      "name": "libzip-devel",
+      "epoch": "0",
+      "version": "1.6.1",
+      "release": "1.module+an8.7.0+10886+394d5055"
+    },
+    {
+      "name": "libzip-tools",
+      "epoch": "0",
+      "version": "1.6.1",
+      "release": "1.module+an8.7.0+10886+394d5055"
+    },
+    {
+      "name": "php",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-bcmath",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-cli",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-common",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-dba",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-dbg",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-devel",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-embedded",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-enchant",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-ffi",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-fpm",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-gd",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-gmp",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-intl",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-json",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-ldap",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-mbstring",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-mysqlnd",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-odbc",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-opcache",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-pdo",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-pear",
+      "epoch": "1",
+      "version": "1.10.13",
+      "release": "1.0.1.module+an8.8.0+11049+c29125d0"
+    },
+    {
+      "name": "php-pecl-apcu",
+      "epoch": "0",
+      "version": "5.1.18",
+      "release": "1.module+an8.8.0+11049+c29125d0"
+    },
+    {
+      "name": "php-pecl-apcu-devel",
+      "epoch": "0",
+      "version": "5.1.18",
+      "release": "1.module+an8.8.0+11049+c29125d0"
+    },
+    {
+      "name": "php-pecl-rrd",
+      "epoch": "0",
+      "version": "2.0.1",
+      "release": "1.module+an8.8.0+11049+c29125d0"
+    },
+    {
+      "name": "php-pecl-xdebug",
+      "epoch": "0",
+      "version": "2.9.5",
+      "release": "1.module+an8.8.0+11049+c29125d0"
+    },
+    {
+      "name": "php-pecl-zip",
+      "epoch": "0",
+      "version": "1.18.2",
+      "release": "1.module+an8.8.0+11049+c29125d0"
+    },
+    {
+      "name": "php-pgsql",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-process",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-snmp",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-soap",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-xml",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    },
+    {
+      "name": "php-xmlrpc",
+      "epoch": "0",
+      "version": "7.4.33",
+      "release": "2.0.1.module+an8.9.0+11280+cc7df3ec"
+    }
+  ]
+}

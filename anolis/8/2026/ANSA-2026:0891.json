@@ -1,0 +1,129 @@
+{
+  "id": "ANSA-2026:0891",
+  "title": "ANSA-2026:0891: postgresql:13 security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-06-26",
+  "updated": "2026-06-26 15:29:21",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-6637:\nA flaw was found in PostgreSQL. A stack buffer overflow in the 'refint' module allows an unprivileged database user to execute arbitrary code as the operating system user running the database. Additionally, a separate vulnerability exists where, if an application uses a user-controlled column as a 'refint' cascade primary key and allows user-controlled updates, a SQL injection can enable an attacker to execute arbitrary SQL commands as the database user performing the update.\n\nCVE-2026-6473:\nInteger wraparound in multiple PostgreSQL server features allows an unprivileged database user to cause the server to undersize an allocation and write out-of-bounds.  This may execute arbitrary code as the operating system user running the database.  In applications that pass gigabyte-scale user inputs to the relevant database functions, the application input provider may achieve a segmentation fault.  Versions before PostgreSQL 18.4, 17.10, 16.14, 15.18, and 14.23 are affected.\n\nCVE-2026-6475:\nSymlink following in PostgreSQL pg_basebackup plain format and in pg_rewind allows an origin superuser to overwrite local files, e.g. /var/lib/postgres/.bashrc, that hijack the operating system account.  It will remain the case that starting the server after these commands implicitly trusts the origin superuser, due to features like shared_preload_libraries.  Hence, the attack has practical implications only if one takes relevant action between these commands and server start, like moving the files to a different VM or snapshotting the VM.  Versions before PostgreSQL 18.4, 17.10, 16.14, 15.18, and 14.23 are affected.\n\nCVE-2026-6477:\nUse of inherently dangerous function PQfn(..., result_is_int=0, ...) in PostgreSQL libpq lo_export(), lo_read(), lo_lseek64(), and lo_tell64() functions allows the server superuser to overwrite a client stack buffer with an arbitrarily-large response.  Like gets(), PQfn(..., result_is_int=0, ...) stores arbitrary-length, server-determined data into a buffer of unspecified size.  Because both the \\lo_export command in psql and pg_dump call lo_read(), the server superuser can overwrite pg_dump or psql stack memory.  Versions before PostgreSQL 18.4, 17.10, 16.14, 15.18, and 14.23 are affected.\n\nCVE-2026-6478:\nCovert timing channel in comparison of MD5-hashed password in PostgreSQL authentication allows an attacker to recover user credentials sufficient to authenticate.  This does not affect scram-sha-256 passwords, the default in all supported releases.  However, current databases may have MD5-hashed passwords originating in upgrades from PostgreSQL 13 or earlier.  Versions before PostgreSQL 18.4, 17.10, 16.14, 15.18, and 14.23 are affected.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-6473",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-6475",
+      "cvss3": "6.7/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-6477",
+      "cvss3": "8.4/CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-6478",
+      "cvss3": "8.2/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N"
+    },
+    {
+      "id": "CVE-2026-6637",
+      "cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "pg_repack",
+      "epoch": "0",
+      "version": "1.4.6",
+      "release": "3.module+an8.7.0+10999+939f2fc1"
+    },
+    {
+      "name": "pgaudit",
+      "epoch": "0",
+      "version": "1.5.0",
+      "release": "1.module+an8.10.0+11418+4b4f11d9"
+    },
+    {
+      "name": "postgres-decoderbufs",
+      "epoch": "0",
+      "version": "0.10.0",
+      "release": "2.module+an8.10.0+11418+4b4f11d9"
+    },
+    {
+      "name": "postgresql",
+      "epoch": "0",
+      "version": "13.23",
+      "release": "3.0.1.module+an8.10.0+11418+4b4f11d9"
+    },
+    {
+      "name": "postgresql-contrib",
+      "epoch": "0",
+      "version": "13.23",
+      "release": "3.0.1.module+an8.10.0+11418+4b4f11d9"
+    },
+    {
+      "name": "postgresql-docs",
+      "epoch": "0",
+      "version": "13.23",
+      "release": "3.0.1.module+an8.10.0+11418+4b4f11d9"
+    },
+    {
+      "name": "postgresql-plperl",
+      "epoch": "0",
+      "version": "13.23",
+      "release": "3.0.1.module+an8.10.0+11418+4b4f11d9"
+    },
+    {
+      "name": "postgresql-plpython3",
+      "epoch": "0",
+      "version": "13.23",
+      "release": "3.0.1.module+an8.10.0+11418+4b4f11d9"
+    },
+    {
+      "name": "postgresql-pltcl",
+      "epoch": "0",
+      "version": "13.23",
+      "release": "3.0.1.module+an8.10.0+11418+4b4f11d9"
+    },
+    {
+      "name": "postgresql-server",
+      "epoch": "0",
+      "version": "13.23",
+      "release": "3.0.1.module+an8.10.0+11418+4b4f11d9"
+    },
+    {
+      "name": "postgresql-server-devel",
+      "epoch": "0",
+      "version": "13.23",
+      "release": "3.0.1.module+an8.10.0+11418+4b4f11d9"
+    },
+    {
+      "name": "postgresql-static",
+      "epoch": "0",
+      "version": "13.23",
+      "release": "3.0.1.module+an8.10.0+11418+4b4f11d9"
+    },
+    {
+      "name": "postgresql-test",
+      "epoch": "0",
+      "version": "13.23",
+      "release": "3.0.1.module+an8.10.0+11418+4b4f11d9"
+    },
+    {
+      "name": "postgresql-test-rpm-macros",
+      "epoch": "0",
+      "version": "13.23",
+      "release": "3.0.1.module+an8.10.0+11418+4b4f11d9"
+    },
+    {
+      "name": "postgresql-upgrade",
+      "epoch": "0",
+      "version": "13.23",
+      "release": "3.0.1.module+an8.10.0+11418+4b4f11d9"
+    },
+    {
+      "name": "postgresql-upgrade-devel",
+      "epoch": "0",
+      "version": "13.23",
+      "release": "3.0.1.module+an8.10.0+11418+4b4f11d9"
+    }
+  ]
+}

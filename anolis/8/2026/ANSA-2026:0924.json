@@ -1,0 +1,39 @@
+{
+  "id": "ANSA-2026:0924",
+  "title": "ANSA-2026:0924: rsync  security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-07-03",
+  "updated": "2026-07-03 15:47:20",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-29518:\nRsync versions before 3.4.3 contain a time-of-check to time-of-use (TOCTOU) race condition in daemon file handling that allows attackers to redirect file writes outside intended directories by replacing parent directory components with symbolic links. Attackers with write access to a module path can exploit this race condition to create or overwrite arbitrary files, potentially modifying sensitive system files and achieving privilege escalation when the daemon runs with elevated privileges. This vulnerability can only be triggered if the chroot setting is false.\n\nCVE-2026-43618:\nRsync version 3.4.2 and prior contain an integer overflow vulnerability in the compressed-token decoder where a 32-bit signed counter is not checked for overflow, allowing a malicious sender to trigger an overflow that causes the receiver process to read and return data from outside the intended buffer bounds. Attackers can exploit this vulnerability to disclose process memory contents including environment variables, passwords, heap and stack data, and library memory pointers, significantly reducing ASLR effectiveness and facilitating further exploitation.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-29518",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-43618",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "rsync",
+      "epoch": "0",
+      "version": "3.1.3",
+      "release": "27.0.1.an8"
+    },
+    {
+      "name": "rsync-daemon",
+      "epoch": "0",
+      "version": "3.1.3",
+      "release": "27.0.1.an8"
+    },
+    {
+      "name": "rsync-doc",
+      "epoch": "0",
+      "version": "3.1.3",
+      "release": "27.0.1.an8"
+    }
+  ]
+}

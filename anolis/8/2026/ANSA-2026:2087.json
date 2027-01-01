@@ -1,0 +1,135 @@
+{
+  "id": "ANSA-2026:2087",
+  "title": "ANSA-2026:2087: kernel security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-12-22",
+  "updated": "2026-12-22 18:04:10",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-64560:\nIn the Linux kernel, the following vulnerability has been resolved:\nposix-cpu-timers: Prevent UAF caused by non-leader exec() race\nWongi and Jungwoo decoded and reported a non-leader exec() related race\nwhich can result in an UAF:\nsys_timer_delete()exec()\nposix_cpu_timer_del()\n// Observes old leader\np = pid_task(pid, pid_type);de_thread()\nswitch_leader();\nrelease_task(old_leader)\n__exit_signal(old_leader)\nsighand = lock(old_leader, sighand);\nposix_cpu_timers*_exit();\nsighand = lock_task_sighand(p)      unhash_task(old_leader);\nsh = lock(p, sighand)          old_leader-\u003esighand = NULL;\nunlock(sighand);\n(p-\u003esighand == NULL)\nunlock(sh)\nreturn NULL;\n// Returns without action\nif(!sighand)\nreturn 0;\nfree_posix_timer();\nThis is \"harmless\" unless the deleted timer was armed and enqueued in\np-\u003esignal because on exec() a TGID targeted timer is inherited.\nAs sys_timer_delete() freed the underlying posix timer object\nrun_posix_cpu_timers() or any timerqueue related add/delete operations on\nother timers will access the freed object's timerqueue node, which results\nin an UAF.\nThere is a similar problem vs. posix_cpu_timer_set(). For regular posix\ntimers it just transiently returns -ESRCH to user space, but for the use\ncase in do_cpu_nanosleep() it's the same UAF just that the k_itimer is\nallocated on the stack.\nAlso posix_cpu_timer_rearm() fails to rearm the timer, which means it stops\nto expire.\nWhile debating solutions Frederic pointed out another problem:\nposix_cpu_timer_del(tmr)\n__exit_signal(p)\nposix_cpu_timers*_exit(p);\nunhash_task(p);\np-\u003esighand = NULL;\nsh = lock_task_sighand(p)\nsighand = p-\u003esighand;\nif (!sighand)\nreturn NULL;\nlock(sighand);\nif (!sh)\nWARN_ON_ONCE(timer_queued(tmr));\nOn weakly ordered architectures it is not guaranteed that\nposix_cpu_timer_del() will observe the stores in posix_cpu_timers*_exit()\nwhen p-\u003esighand is observed as NULL, which means the WARN() can be a false\npositive.\nSolve these issues by:\n1) Changing the store in __exit_signal() to smp_store_release().\n2) Adding a smp_acquire__after_ctrl_dep() into the !sighand path\nof lock_task_sighand().\n3) Creating a helper function for looking up the task and locking sighand\nwhich does not return when sighand == NULL. Instead it retries the\ntask lookup and only if that fails it gives up.\n4) Using that helper in the three affected functions.\n#1/#2 ensures that the reader side which observes sighand == NULL also\nobserves all preceeding stores, i.e. the stores in posix_cpu_timers*_exit()\nand the ones in unhash_task().\n#3 ensures that the above described non-leader exec() situation is handled\ngracefully. When the task lookup returns the old leader, but sighand ==\nNULL then it retries. In the non-leader exec() case the subsequent task\nlookup will observe the new leader due to #1/#2. In normal exit() scenarios\nthe subsequent lookup fails.\nWhen the task lookup fails, the function also checks whether the timer is\nstill enqueued and issues a warning if that's the case. Unfortunately there\nis nothing which can be done about it, but as the task is already not\nlonger visible the timer should not be accessed anymore. This check also\nrequires memory ordering, which is not provided when the first lookup\nfails. To achieve that the check is preceeded by a smp_rmb() which pairs\nwith the smp_wmb() in write_seqlock() in __exit_signal(). That ensures that\nthe stores in posix_cpu_timers*_exit() are visible.\nThe history of the non-leader exec() issue goes back to the early days of\nposix CPU timers, which stored a pointer to the group leader task in the\ntimer. That obviously fails when a non-leader exec() switches the leader.\ncommit e0a70217107e (\"posix-cpu-timers: workaround to suppress the problems\nwith mt exec\") added a temporary workaround for that in 2010 which surv\n---truncated---\n\nCVE-2026-98260:\nIn the Linux kernel, the following vulnerability has been resolved:\nexec: Cleanup POSIX timers right after de_thread()\nA per-thread CPU timer holds a reference to the PID of the thread it is\nattached to and, while it is armed, its node is queued in that thread's\nposix_cputimers. The task is looked up by that PID.\nWhen a non-leader thread exec()s, de_thread() changes which task owns\nthat PID. pid_task(timer-\u003eit.cpu.pid, PIDTYPE_PID) then returns NULL,\nbut the node is still queued on tsk, which is alive. timer_lock_sighand()\ntakes a failed lookup to mean that the node is already dequeued, so it\nhas nothing to undo.\nbegin_new_exec() calls posix_cpu_timers_exit(me) right after\nexec_task_namespaces() and that removes the leftover node, so the state\nnormally stays invisible. But bprm-\u003epoint_of_no_return is set before\nde_thread(), so if unshare_files(), set_mm_exe_file(), exec_mmap() or\nexec_task_namespaces() fails, the task dies before it gets there.\nexit_itimers() then frees the k_itimer while its node is still queued,\nand reaping tsk later erases that freed node from the rbtree.\nIn short:\nthe non-leader thread B           the parent\ntimer_create(CLOCK_THREAD_CPUTIME_ID)\ntimer_settime()\narm_timer()            // the node is queued on B\nexecve()\nde_thread(B)\nexchange_tids(B, leader)  // B's PID now belongs to the leader\nrelease_task(leader)\n__exit_signal(leader)\nposix_cpu_timers_exit(leader)  // cleans leader's queue, not B's\n__unhash_process(leader)  // that PID has no task anymore\nexec_mmap()\nmmap_read_lock_killable(old_mm)\nkill(B, SIGKILL)\n// -EINTR\nget_signal()\ndo_exit()\nexit_itimers()\nposix_timer_delete()\nposix_cpu_timer_del()\nposix_timer_unhash_and_free()  // freed while still queued\nwait4()\nrelease_task(B)\nposix_cpu_timers_exit(B)\ncleanup_timerqueue()\ntimerqueue_del()  // use-after-free\nMove the POSIX timer cleanup right after de_thread() before any of the\nlater failure conditions brings the task into do_exit().\n[ tglx: Move the cleanup right after de_thread() ]\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-64560",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-98260",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel-core",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel-debug-modules-internal",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel-modules-internal",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "5.10.134",
+      "release": "20.3.an8"
+    }
+  ]
+}

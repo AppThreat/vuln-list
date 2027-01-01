@@ -1,0 +1,35 @@
+{
+  "id": "ANSA-2026:1950",
+  "title": "ANSA-2026:1950: frr security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-12-11",
+  "updated": "2026-12-11 18:46:15",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-119776:\nIn all prior released versions of FRRouting, the OSPFv3 (for IPv6) implementation does not check that OSPFv3 packets have a link-local source address and either a link-local destination or one of the protocol multicast destination groups.  This may enable malicious actors to establish OSPFv3 adjacencies from unexpectedly, distant IPv6 hosts. Proper usage of OSPFv3 authentication trailers (RFC 7166, as is best practice) prevents full exploitation of this issue, though may allow a malicious actor to waste CPU on authentication checks.\nNote the linked PR #23935 is not sufficient to fix the issue as it only verifies the source address. It is the destination address that must be checked.\nRequired configuration: The OSPFv3 for IPv6 routing protocol must be running (ospf6d process) and in use (enabled globally with \"router ospf6\" and on specific interfaces with \"ipv6 ospf6 area\".)\nWorkaround: either:\n*  configure OSPFv3 authentication trailers (\"ipv6 ospf6 authentication\")\n*  or ensure through firewall configuration that only packets with link-local or multicast destination addresses are accepted on input for IPv6 protocol 89 (OSPF). Note that checking the source address is insufficient, as some routers may (unexpectedly) forward packets with global-scoped IPv6 destination addresses even if they have link-local source addresses.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-119776",
+      "cvss3": "7.7/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "frr",
+      "epoch": "0",
+      "version": "7.5.1",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "frr-doc",
+      "epoch": "0",
+      "version": "7.5.1",
+      "release": "26.0.1.an8"
+    },
+    {
+      "name": "frr-selinux",
+      "epoch": "0",
+      "version": "7.5.1",
+      "release": "26.0.1.an8"
+    }
+  ]
+}

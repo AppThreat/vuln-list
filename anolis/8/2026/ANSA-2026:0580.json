@@ -1,0 +1,91 @@
+{
+  "id": "ANSA-2026:0580",
+  "title": "ANSA-2026:0580: go-toolset:an8 security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-05-09",
+  "updated": "2026-05-09 14:17:44",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2026-27140:\nSWIG file names containing 'cgo' and well-crafted payloads could lead to code smuggling and arbitrary code execution at build time due to trust layer bypass.\n\nCVE-2026-27143:\nArithmetic over induction variables in loops were not correctly checked for underflow or overflow. As a result, the compiler would allow for invalid indexing to occur at runtime, potentially leading to memory corruption.\n\nCVE-2026-27144:\nThe compiler is meant to unwrap pointers which are the operands of a memory move; a no-op interface conversion prevented the compiler from making the correct determination about non-overlapping moves, potentially leading to memory corruption at runtime.\n\nCVE-2026-32280:\nA flaw was found in the Go standard library packages `crypto/x509` and `crypto/tls`. During the process of building a certificate chain, an attacker can provide a large number of intermediate certificates. This excessive input is not properly limited, leading to an uncontrolled amount of work being performed. This can result in a denial of service (DoS) condition, making the affected system or application unavailable to legitimate users.\n\nCVE-2026-32282:\nOn Linux, if the target of Root.Chmod is replaced with a symlink while the chmod operation is in progress, Chmod can operate on the target of the symlink, even when the target lies outside the root. The Linux fchmodat syscall silently ignores the AT_SYMLINK_NOFOLLOW flag, which Root.Chmod uses to avoid symlink traversal. Root.Chmod checks its target before acting and returns an error if the target is a symlink lying outside the root, so the impact is limited to cases where the target is replaced with a symlink between the check and operation.\n\nCVE-2026-32283:\nA flaw was found in the `crypto/tls` package within the Go (golang) standard library, specifically affecting TLS 1.3 connections. A remote attacker can exploit this vulnerability by sending multiple key update messages in a single record after the handshake. This can cause the connection to deadlock, leading to uncontrolled consumption of resources and ultimately a denial of service (DoS).\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-27140",
+      "cvss3": "9.0/CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-27143",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-27144",
+      "cvss3": "8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-32280",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-32282",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2026-32283",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "delve",
+      "epoch": "0",
+      "version": "1.25.2",
+      "release": "1.0.2.module+an8.10.0+11371+4273d36b"
+    },
+    {
+      "name": "go-toolset",
+      "epoch": "0",
+      "version": "1.25.9",
+      "release": "1.0.1.module+an8.10.0+11401+cb617364"
+    },
+    {
+      "name": "golang",
+      "epoch": "0",
+      "version": "1.25.9",
+      "release": "1.0.1.module+an8.10.0+11401+cb617364"
+    },
+    {
+      "name": "golang-bin",
+      "epoch": "0",
+      "version": "1.25.9",
+      "release": "1.0.1.module+an8.10.0+11401+cb617364"
+    },
+    {
+      "name": "golang-docs",
+      "epoch": "0",
+      "version": "1.25.9",
+      "release": "1.0.1.module+an8.10.0+11401+cb617364"
+    },
+    {
+      "name": "golang-misc",
+      "epoch": "0",
+      "version": "1.25.9",
+      "release": "1.0.1.module+an8.10.0+11401+cb617364"
+    },
+    {
+      "name": "golang-race",
+      "epoch": "0",
+      "version": "1.25.9",
+      "release": "1.0.1.module+an8.10.0+11401+cb617364"
+    },
+    {
+      "name": "golang-src",
+      "epoch": "0",
+      "version": "1.25.9",
+      "release": "1.0.1.module+an8.10.0+11401+cb617364"
+    },
+    {
+      "name": "golang-tests",
+      "epoch": "0",
+      "version": "1.25.9",
+      "release": "1.0.1.module+an8.10.0+11401+cb617364"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "id": "ANSA-2026:0230",
+  "title": "ANSA-2026:0230: kernel  security update (Important)",
+  "product": "Anolis 8",
+  "issued": "2026-02-28",
+  "updated": "2026-02-28 16:49:04",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2022-50673:\nIn the Linux kernel, the following vulnerability has been resolved:\next4: fix use-after-free in ext4_orphan_cleanup\nI caught a issue as follows:\n==================================================================\nBUG: KASAN: use-after-free in __list_add_valid+0x28/0x1a0\nRead of size 8 at addr ffff88814b13f378 by task mount/710\nCPU: 1 PID: 710 Comm: mount Not tainted 6.1.0-rc3-next #370\nCall Trace:\n\u003cTASK\u003e\ndump_stack_lvl+0x73/0x9f\nprint_report+0x25d/0x759\nkasan_report+0xc0/0x120\n__asan_load8+0x99/0x140\n__list_add_valid+0x28/0x1a0\next4_orphan_cleanup+0x564/0x9d0 [ext4]\n__ext4_fill_super+0x48e2/0x5300 [ext4]\next4_fill_super+0x19f/0x3a0 [ext4]\nget_tree_bdev+0x27b/0x450\next4_get_tree+0x19/0x30 [ext4]\nvfs_get_tree+0x49/0x150\npath_mount+0xaae/0x1350\ndo_mount+0xe2/0x110\n__x64_sys_mount+0xf0/0x190\ndo_syscall_64+0x35/0x80\nentry_SYSCALL_64_after_hwframe+0x63/0xcd\n\u003c/TASK\u003e\n[...]\n==================================================================\nAbove issue may happen as follows:\n-------------------------------------\next4_fill_super\next4_orphan_cleanup\n--- loop1: assume last_orphan is 12 ---\nlist_add(\u0026EXT4_I(inode)-\u003ei_orphan, \u0026EXT4_SB(sb)-\u003es_orphan)\next4_truncate --\u003e return 0\next4_inode_attach_jinode --\u003e return -ENOMEM\niput(inode) --\u003e free inode\u003c12\u003e\n--- loop2: last_orphan is still 12 ---\nlist_add(\u0026EXT4_I(inode)-\u003ei_orphan, \u0026EXT4_SB(sb)-\u003es_orphan);\n// use inode\u003c12\u003e and trigger UAF\nTo solve this issue, we need to propagate the return value of\next4_inode_attach_jinode() appropriately.\n\nCVE-2023-53762:\nIn the Linux kernel, the following vulnerability has been resolved:\nBluetooth: hci_sync: Fix UAF in hci_disconnect_all_sync\nUse-after-free can occur in hci_disconnect_all_sync if a connection is\ndeleted by concurrent processing of a controller event.\nTo prevent this the code now tries to iterate over the list backwards\nto ensure the links are cleanup before its parents, also it no longer\nrelies on a cursor, instead it always uses the last element since\nhci_abort_conn_sync is guaranteed to call hci_conn_del.\nUAF crash log:\n==================================================================\nBUG: KASAN: slab-use-after-free in hci_set_powered_sync\n(net/bluetooth/hci_sync.c:5424) [bluetooth]\nRead of size 8 at addr ffff888009d9c000 by task kworker/u9:0/124\nCPU: 0 PID: 124 Comm: kworker/u9:0 Tainted: G        W\n6.5.0-rc1+ #10\nHardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS\n1.16.2-1.fc38 04/01/2014\nWorkqueue: hci0 hci_cmd_sync_work [bluetooth]\nCall Trace:\n\u003cTASK\u003e\ndump_stack_lvl+0x5b/0x90\nprint_report+0xcf/0x670\n? __virt_addr_valid+0xdd/0x160\n? hci_set_powered_sync+0x2c9/0x4a0 [bluetooth]\nkasan_report+0xa6/0xe0\n? hci_set_powered_sync+0x2c9/0x4a0 [bluetooth]\n? __pfx_set_powered_sync+0x10/0x10 [bluetooth]\nhci_set_powered_sync+0x2c9/0x4a0 [bluetooth]\n? __pfx_hci_set_powered_sync+0x10/0x10 [bluetooth]\n? __pfx_lock_release+0x10/0x10\n? __pfx_set_powered_sync+0x10/0x10 [bluetooth]\nhci_cmd_sync_work+0x137/0x220 [bluetooth]\nprocess_one_work+0x526/0x9d0\n? __pfx_process_one_work+0x10/0x10\n? __pfx_do_raw_spin_lock+0x10/0x10\n? mark_held_locks+0x1a/0x90\nworker_thread+0x92/0x630\n? __pfx_worker_thread+0x10/0x10\nkthread+0x196/0x1e0\n? __pfx_kthread+0x10/0x10\nret_from_fork+0x2c/0x50\n\u003c/TASK\u003e\nAllocated by task 1782:\nkasan_save_stack+0x33/0x60\nkasan_set_track+0x25/0x30\n__kasan_kmalloc+0x8f/0xa0\nhci_conn_add+0xa5/0xa80 [bluetooth]\nhci_bind_cis+0x881/0x9b0 [bluetooth]\niso_connect_cis+0x121/0x520 [bluetooth]\niso_sock_connect+0x3f6/0x790 [bluetooth]\n__sys_connect+0x109/0x130\n__x64_sys_connect+0x40/0x50\ndo_syscall_64+0x60/0x90\nentry_SYSCALL_64_after_hwframe+0x6e/0xd8\nFreed by task 695:\nkasan_save_stack+0x33/0x60\nkasan_set_track+0x25/0x30\nkasan_save_free_info+0x2b/0x50\n__kasan_slab_free+0x10a/0x180\n__kmem_cache_free+0x14d/0x2e0\ndevice_release+0x5d/0xf0\nkobject_put+0xdf/0x270\nhci_disconn_complete_evt+0x274/0x3a0 [bluetooth]\nhci_event_packet+0x579/0x7e0 [bluetooth]\nhci_rx_work+0x287/0xaa0 [bluetooth]\nprocess_one_work+0x526/0x9d0\nworker_thread+0x92/0x630\nkthread+0x196/0x1e0\nret_from_fork+0x2c/0x50\n==================================================================\n\nCVE-2025-38129:\nIn the Linux kernel, the following vulnerability has been resolved:\npage_pool: Fix use-after-free in page_pool_recycle_in_ring\nsyzbot reported a uaf in page_pool_recycle_in_ring:\nBUG: KASAN: slab-use-after-free in lock_release+0x151/0xa30 kernel/locking/lockdep.c:5862\nRead of size 8 at addr ffff8880286045a0 by task syz.0.284/6943\nCPU: 0 UID: 0 PID: 6943 Comm: syz.0.284 Not tainted 6.13.0-rc3-syzkaller-gdfa94ce54f41 #0\nHardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 09/13/2024\nCall Trace:\n\u003cTASK\u003e\n__dump_stack lib/dump_stack.c:94 [inline]\ndump_stack_lvl+0x241/0x360 lib/dump_stack.c:120\nprint_address_description mm/kasan/report.c:378 [inline]\nprint_report+0x169/0x550 mm/kasan/report.c:489\nkasan_report+0x143/0x180 mm/kasan/report.c:602\nlock_release+0x151/0xa30 kernel/locking/lockdep.c:5862\n__raw_spin_unlock_bh include/linux/spinlock_api_smp.h:165 [inline]\n_raw_spin_unlock_bh+0x1b/0x40 kernel/locking/spinlock.c:210\nspin_unlock_bh include/linux/spinlock.h:396 [inline]\nptr_ring_produce_bh include/linux/ptr_ring.h:164 [inline]\npage_pool_recycle_in_ring net/core/page_pool.c:707 [inline]\npage_pool_put_unrefed_netmem+0x748/0xb00 net/core/page_pool.c:826\npage_pool_put_netmem include/net/page_pool/helpers.h:323 [inline]\npage_pool_put_full_netmem include/net/page_pool/helpers.h:353 [inline]\nnapi_pp_put_page+0x149/0x2b0 net/core/skbuff.c:1036\nskb_pp_recycle net/core/skbuff.c:1047 [inline]\nskb_free_head net/core/skbuff.c:1094 [inline]\nskb_release_data+0x6c4/0x8a0 net/core/skbuff.c:1125\nskb_release_all net/core/skbuff.c:1190 [inline]\n__kfree_skb net/core/skbuff.c:1204 [inline]\nsk_skb_reason_drop+0x1c9/0x380 net/core/skbuff.c:1242\nkfree_skb_reason include/linux/skbuff.h:1263 [inline]\n__skb_queue_purge_reason include/linux/skbuff.h:3343 [inline]\nroot cause is:\npage_pool_recycle_in_ring\nptr_ring_produce\nspin_lock(\u0026r-\u003eproducer_lock);\nWRITE_ONCE(r-\u003equeue[r-\u003eproducer++], ptr)\n//recycle last page to pool\npage_pool_release\npage_pool_scrub\npage_pool_empty_ring\nptr_ring_consume\npage_pool_return_page  //release all page\n__page_pool_destroy\nfree_percpu(pool-\u003erecycle_stats);\nfree(pool) //free\nspin_unlock(\u0026r-\u003eproducer_lock); //pool-\u003ering uaf read\nrecycle_stat_inc(pool, ring);\npage_pool can be free while page pool recycle the last page in ring.\nAdd producer-lock barrier to page_pool_release to prevent the page\npool from being free before all pages have been recycled.\nrecycle_stat_inc() is empty when CONFIG_PAGE_POOL_STATS is not\nenabled, which will trigger Wempty-body build warning. Add definition\nfor pool stat macro to fix warning.\n\nCVE-2025-38248:\nIn the Linux kernel, the following vulnerability has been resolved:\nbridge: mcast: Fix use-after-free during router port configuration\nThe bridge maintains a global list of ports behind which a multicast\nrouter resides. The list is consulted during forwarding to ensure\nmulticast packets are forwarded to these ports even if the ports are not\nmember in the matching MDB entry.\nWhen per-VLAN multicast snooping is enabled, the per-port multicast\ncontext is disabled on each port and the port is removed from the global\nrouter port list:\n# ip link add name br1 up type bridge vlan_filtering 1 mcast_snooping 1\n# ip link add name dummy1 up master br1 type dummy\n# ip link set dev dummy1 type bridge_slave mcast_router 2\n$ bridge -d mdb show | grep router\nrouter ports on br1: dummy1\n# ip link set dev br1 type bridge mcast_vlan_snooping 1\n$ bridge -d mdb show | grep router\nHowever, the port can be re-added to the global list even when per-VLAN\nmulticast snooping is enabled:\n# ip link set dev dummy1 type bridge_slave mcast_router 0\n# ip link set dev dummy1 type bridge_slave mcast_router 2\n$ bridge -d mdb show | grep router\nrouter ports on br1: dummy1\nSince commit 4b30ae9adb04 (\"net: bridge: mcast: re-implement\nbr_multicast_{enable, disable}_port functions\"), when per-VLAN multicast\nsnooping is enabled, multicast disablement on a port will disable the\nper-{port, VLAN} multicast contexts and not the per-port one. As a\nresult, a port will remain in the global router port list even after it\nis deleted. This will lead to a use-after-free [1] when the list is\ntraversed (when adding a new port to the list, for example):\n# ip link del dev dummy1\n# ip link add name dummy2 up master br1 type dummy\n# ip link set dev dummy2 type bridge_slave mcast_router 2\nSimilarly, stale entries can also be found in the per-VLAN router port\nlist. When per-VLAN multicast snooping is disabled, the per-{port, VLAN}\ncontexts are disabled on each port and the port is removed from the\nper-VLAN router port list:\n# ip link add name br1 up type bridge vlan_filtering 1 mcast_snooping 1 mcast_vlan_snooping 1\n# ip link add name dummy1 up master br1 type dummy\n# bridge vlan add vid 2 dev dummy1\n# bridge vlan global set vid 2 dev br1 mcast_snooping 1\n# bridge vlan set vid 2 dev dummy1 mcast_router 2\n$ bridge vlan global show dev br1 vid 2 | grep router\nrouter ports: dummy1\n# ip link set dev br1 type bridge mcast_vlan_snooping 0\n$ bridge vlan global show dev br1 vid 2 | grep router\nHowever, the port can be re-added to the per-VLAN list even when\nper-VLAN multicast snooping is disabled:\n# bridge vlan set vid 2 dev dummy1 mcast_router 0\n# bridge vlan set vid 2 dev dummy1 mcast_router 2\n$ bridge vlan global show dev br1 vid 2 | grep router\nrouter ports: dummy1\nWhen the VLAN is deleted from the port, the per-{port, VLAN} multicast\ncontext will not be disabled since multicast snooping is not enabled\non the VLAN. As a result, the port will remain in the per-VLAN router\nport list even after it is no longer member in the VLAN. This will lead\nto a use-after-free [2] when the list is traversed (when adding a new\nport to the list, for example):\n# ip link add name dummy2 up master br1 type dummy\n# bridge vlan add vid 2 dev dummy2\n# bridge vlan del vid 2 dev dummy1\n# bridge vlan set vid 2 dev dummy2 mcast_router 2\nFix these issues by removing the port from the relevant (global or\nper-VLAN) router port list in br_multicast_port_ctx_deinit(). The\nfunction is invoked during port deletion with the per-port multicast\ncontext and during VLAN deletion with the per-{port, VLAN} multicast\ncontext.\nNote that deleting the multicast router timer is not enough as it only\ntakes care of the temporary multicast router states (1 or 3) and not the\npermanent one (2).\n[1]\nBUG: KASAN: slab-out-of-bounds in br_multicast_add_router.part.0+0x3f1/0x560\nWrite of size 8 at addr ffff888004a67328 by task ip/384\n[...]\nCall Trace:\n\u003cTASK\u003e\ndump_stack\n---truncated---\n\nCVE-2025-38403:\nIn the Linux kernel, the following vulnerability has been resolved:\nvsock/vmci: Clear the vmci transport packet properly when initializing it\nIn vmci_transport_packet_init memset the vmci_transport_packet before\npopulating the fields to avoid any uninitialised data being left in the\nstructure.\n\nCVE-2025-40064:\nIn the Linux kernel, the following vulnerability has been resolved:\nsmc: Fix use-after-free in __pnet_find_base_ndev().\nsyzbot reported use-after-free of net_device in __pnet_find_base_ndev(),\nwhich was called during connect(). [0]\nsmc_pnet_find_ism_resource() fetches sk_dst_get(sk)-\u003edev and passes\ndown to pnet_find_base_ndev(), where RTNL is held.  Then, UAF happened\nat __pnet_find_base_ndev() when the dev is first used.\nThis means dev had already been freed before acquiring RTNL in\npnet_find_base_ndev().\nWhile dev is going away, dst-\u003edev could be swapped with blackhole_netdev,\nand the dev's refcnt by dst will be released.\nWe must hold dev's refcnt before calling smc_pnet_find_ism_resource().\nAlso, smc_pnet_find_roce_resource() has the same problem.\nLet's use __sk_dst_get() and dst_dev_rcu() in the two functions.\n[0]:\nBUG: KASAN: use-after-free in __pnet_find_base_ndev+0x1b1/0x1c0 net/smc/smc_pnet.c:926\nRead of size 1 at addr ffff888036bac33a by task syz.0.3632/18609\nCPU: 1 UID: 0 PID: 18609 Comm: syz.0.3632 Not tainted syzkaller #0 PREEMPT(full)\nHardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 08/18/2025\nCall Trace:\n\u003cTASK\u003e\ndump_stack_lvl+0x189/0x250 lib/dump_stack.c:120\nprint_address_description mm/kasan/report.c:378 [inline]\nprint_report+0xca/0x240 mm/kasan/report.c:482\nkasan_report+0x118/0x150 mm/kasan/report.c:595\n__pnet_find_base_ndev+0x1b1/0x1c0 net/smc/smc_pnet.c:926\npnet_find_base_ndev net/smc/smc_pnet.c:946 [inline]\nsmc_pnet_find_ism_by_pnetid net/smc/smc_pnet.c:1103 [inline]\nsmc_pnet_find_ism_resource+0xef/0x390 net/smc/smc_pnet.c:1154\nsmc_find_ism_device net/smc/af_smc.c:1030 [inline]\nsmc_find_proposal_devices net/smc/af_smc.c:1115 [inline]\n__smc_connect+0x372/0x1890 net/smc/af_smc.c:1545\nsmc_connect+0x877/0xd90 net/smc/af_smc.c:1715\n__sys_connect_file net/socket.c:2086 [inline]\n__sys_connect+0x313/0x440 net/socket.c:2105\n__do_sys_connect net/socket.c:2111 [inline]\n__se_sys_connect net/socket.c:2108 [inline]\n__x64_sys_connect+0x7a/0x90 net/socket.c:2108\ndo_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]\ndo_syscall_64+0xfa/0x3b0 arch/x86/entry/syscall_64.c:94\nentry_SYSCALL_64_after_hwframe+0x77/0x7f\nRIP: 0033:0x7f47cbf8eba9\nCode: ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 40 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 \u003c48\u003e 3d 01 f0 ff ff 73 01 c3 48 c7 c1 a8 ff ff ff f7 d8 64 89 01 48\nRSP: 002b:00007f47ccdb1038 EFLAGS: 00000246 ORIG_RAX: 000000000000002a\nRAX: ffffffffffffffda RBX: 00007f47cc1d5fa0 RCX: 00007f47cbf8eba9\nRDX: 0000000000000010 RSI: 0000200000000280 RDI: 000000000000000b\nRBP: 00007f47cc011e19 R08: 0000000000000000 R09: 0000000000000000\nR10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000\nR13: 00007f47cc1d6038 R14: 00007f47cc1d5fa0 R15: 00007ffc512f8aa8\n\u003c/TASK\u003e\nThe buggy address belongs to the physical page:\npage: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffff888036bacd00 pfn:0x36bac\nflags: 0xfff00000000000(node=0|zone=1|lastcpupid=0x7ff)\nraw: 00fff00000000000 ffffea0001243d08 ffff8880b863fdc0 0000000000000000\nraw: ffff888036bacd00 0000000000000000 00000000ffffffff 0000000000000000\npage dumped because: kasan: bad access detected\npage_owner tracks the page as freed\npage last allocated via order 2, migratetype Unmovable, gfp_mask 0x446dc0(GFP_KERNEL_ACCOUNT|__GFP_ZERO|__GFP_NOWARN|__GFP_RETRY_MAYFAIL|__GFP_COMP), pid 16741, tgid 16741 (syz-executor), ts 343313197788, free_ts 380670750466\nset_page_owner include/linux/page_owner.h:32 [inline]\npost_alloc_hook+0x240/0x2a0 mm/page_alloc.c:1851\nprep_new_page mm/page_alloc.c:1859 [inline]\nget_page_from_freelist+0x21e4/0x22c0 mm/page_alloc.c:3858\n__alloc_frozen_pages_noprof+0x181/0x370 mm/page_alloc.c:5148\nalloc_pages_mpol+0x232/0x4a0 mm/mempolicy.c:2416\n___kmalloc_large_node+0x5f/0x1b0 mm/slub.c:4317\n__kmalloc_large_node_noprof+0x18/0x90 mm/slub.c:4348\n__do_kmalloc_node mm/slub.c:4364 [inline]\n__kvmalloc_node\n---truncated---\n\nCVE-2025-40135:\nIn the Linux kernel, the following vulnerability has been resolved:\nipv6: use RCU in ip6_xmit()\nUse RCU in ip6_xmit() in order to use dst_dev_rcu() to prevent\npossible UAF.\n\nCVE-2025-40158:\nIn the Linux kernel, the following vulnerability has been resolved:\nipv6: use RCU in ip6_output()\nUse RCU in ip6_output() in order to use dst_dev_rcu() to prevent\npossible UAF.\nWe can remove rcu_read_lock()/rcu_read_unlock() pairs\nfrom ip6_finish_output2().\n\nCVE-2025-40168:\nIn the Linux kernel, the following vulnerability has been resolved:\nsmc: Use __sk_dst_get() and dst_dev_rcu() in smc_clc_prfx_match().\nsmc_clc_prfx_match() is called from smc_listen_work() and\nnot under RCU nor RTNL.\nUsing sk_dst_get(sk)-\u003edev could trigger UAF.\nLet's use __sk_dst_get() and dst_dev_rcu().\nNote that the returned value of smc_clc_prfx_match() is not\nused in the caller.\n\nCVE-2025-40170:\nIn the Linux kernel, the following vulnerability has been resolved:\nnet: use dst_dev_rcu() in sk_setup_caps()\nUse RCU to protect accesses to dst-\u003edev from sk_setup_caps()\nand sk_dst_gso_max_size().\nAlso use dst_dev_rcu() in ip6_dst_mtu_maybe_forward(),\nand ip_dst_mtu_maybe_forward().\nip4_dst_hoplimit() can use dst_dev_net_rcu().\n\nCVE-2025-40269:\nIn the Linux kernel, the following vulnerability has been resolved:\nALSA: usb-audio: Fix potential overflow of PCM transfer buffer\nThe PCM stream data in USB-audio driver is transferred over USB URB\npacket buffers, and each packet size is determined dynamically.  The\npacket sizes are limited by some factors such as wMaxPacketSize USB\ndescriptor.  OTOH, in the current code, the actually used packet sizes\nare determined only by the rate and the PPS, which may be bigger than\nthe size limit above.  This results in a buffer overflow, as reported\nby syzbot.\nBasically when the limit is smaller than the calculated packet size,\nit implies that something is wrong, most likely a weird USB\ndescriptor.  So the best option would be just to return an error at\nthe parameter setup time before doing any further operations.\nThis patch introduces such a sanity check, and returns -EINVAL when\nthe packet size is greater than maxpacksize.  The comparison with\nep-\u003epacksize[1] alone should suffice since it's always equal or\ngreater than ep-\u003epacksize[0].\n\nCVE-2025-40304:\nIn the Linux kernel, the following vulnerability has been resolved:\nfbdev: Add bounds checking in bit_putcs to fix vmalloc-out-of-bounds\nAdd bounds checking to prevent writes past framebuffer boundaries when\nrendering text near screen edges. Return early if the Y position is off-screen\nand clip image height to screen boundary. Break from the rendering loop if the\nX position is off-screen. When clipping image width to fit the screen, update\nthe character count to match the clipped width to prevent buffer size\nmismatches.\nWithout the character count update, bit_putcs_aligned and bit_putcs_unaligned\nreceive mismatched parameters where the buffer is allocated for the clipped\nwidth but cnt reflects the original larger count, causing out-of-bounds writes.\n\nCVE-2025-68349:\nIn the Linux kernel, the following vulnerability has been resolved:\nNFSv4/pNFS: Clear NFS_INO_LAYOUTCOMMIT in pnfs_mark_layout_stateid_invalid\nFixes a crash when layout is null during this call stack:\nwrite_inode\n-\u003e nfs4_write_inode\n-\u003e pnfs_layoutcommit_inode\npnfs_set_layoutcommit relies on the lseg refcount to keep the layout\naround. Need to clear NFS_INO_LAYOUTCOMMIT otherwise we might attempt\nto reference a null layout.\n\nCVE-2025-68800:\nIn the Linux kernel, the following vulnerability has been resolved:\nmlxsw: spectrum_mr: Fix use-after-free when updating multicast route stats\nCited commit added a dedicated mutex (instead of RTNL) to protect the\nmulticast route list, so that it will not change while the driver\nperiodically traverses it in order to update the kernel about multicast\nroute stats that were queried from the device.\nOne instance of list entry deletion (during route replace) was missed\nand it can result in a use-after-free [1].\nFix by acquiring the mutex before deleting the entry from the list and\nreleasing it afterwards.\n[1]\nBUG: KASAN: slab-use-after-free in mlxsw_sp_mr_stats_update+0x4a5/0x540 drivers/net/ethernet/mellanox/mlxsw/spectrum_mr.c:1006 [mlxsw_spectrum]\nRead of size 8 at addr ffff8881523c2fa8 by task kworker/2:5/22043\nCPU: 2 UID: 0 PID: 22043 Comm: kworker/2:5 Not tainted 6.18.0-rc1-custom-g1a3d6d7cd014 #1 PREEMPT(full)\nHardware name: Mellanox Technologies Ltd. MSN2010/SA002610, BIOS 5.6.5 08/24/2017\nWorkqueue: mlxsw_core mlxsw_sp_mr_stats_update [mlxsw_spectrum]\nCall Trace:\n\u003cTASK\u003e\ndump_stack_lvl+0xba/0x110\nprint_report+0x174/0x4f5\nkasan_report+0xdf/0x110\nmlxsw_sp_mr_stats_update+0x4a5/0x540 drivers/net/ethernet/mellanox/mlxsw/spectrum_mr.c:1006 [mlxsw_spectrum]\nprocess_one_work+0x9cc/0x18e0\nworker_thread+0x5df/0xe40\nkthread+0x3b8/0x730\nret_from_fork+0x3e9/0x560\nret_from_fork_asm+0x1a/0x30\n\u003c/TASK\u003e\nAllocated by task 29933:\nkasan_save_stack+0x30/0x50\nkasan_save_track+0x14/0x30\n__kasan_kmalloc+0x8f/0xa0\nmlxsw_sp_mr_route_add+0xd8/0x4770 [mlxsw_spectrum]\nmlxsw_sp_router_fibmr_event_work+0x371/0xad0 drivers/net/ethernet/mellanox/mlxsw/spectrum_router.c:7965 [mlxsw_spectrum]\nprocess_one_work+0x9cc/0x18e0\nworker_thread+0x5df/0xe40\nkthread+0x3b8/0x730\nret_from_fork+0x3e9/0x560\nret_from_fork_asm+0x1a/0x30\nFreed by task 29933:\nkasan_save_stack+0x30/0x50\nkasan_save_track+0x14/0x30\n__kasan_save_free_info+0x3b/0x70\n__kasan_slab_free+0x43/0x70\nkfree+0x14e/0x700\nmlxsw_sp_mr_route_add+0x2dea/0x4770 drivers/net/ethernet/mellanox/mlxsw/spectrum_mr.c:444 [mlxsw_spectrum]\nmlxsw_sp_router_fibmr_event_work+0x371/0xad0 drivers/net/ethernet/mellanox/mlxsw/spectrum_router.c:7965 [mlxsw_spectrum]\nprocess_one_work+0x9cc/0x18e0\nworker_thread+0x5df/0xe40\nkthread+0x3b8/0x730\nret_from_fork+0x3e9/0x560\nret_from_fork_asm+0x1a/0x30\n\nCVE-2026-22998:\nIn the Linux kernel, the following vulnerability has been resolved:\nnvme-tcp: fix NULL pointer dereferences in nvmet_tcp_build_pdu_iovec\nCommit efa56305908b (\"nvmet-tcp: Fix a kernel panic when host sends an invalid H2C PDU length\")\nadded ttag bounds checking and data_offset\nvalidation in nvmet_tcp_handle_h2c_data_pdu(), but it did not validate\nwhether the command's data structures (cmd-\u003ereq.sg and cmd-\u003eiov) have\nbeen properly initialized before processing H2C_DATA PDUs.\nThe nvmet_tcp_build_pdu_iovec() function dereferences these pointers\nwithout NULL checks. This can be triggered by sending H2C_DATA PDU\nimmediately after the ICREQ/ICRESP handshake, before\nsending a CONNECT command or NVMe write command.\nAttack vectors that trigger NULL pointer dereferences:\n1. H2C_DATA PDU sent before CONNECT → both pointers NULL\n2. H2C_DATA PDU for READ command → cmd-\u003ereq.sg allocated, cmd-\u003eiov NULL\n3. H2C_DATA PDU for uninitialized command slot → both pointers NULL\nThe fix validates both cmd-\u003ereq.sg and cmd-\u003eiov before calling\nnvmet_tcp_build_pdu_iovec(). Both checks are required because:\n- Uninitialized commands: both NULL\n- READ commands: cmd-\u003ereq.sg allocated, cmd-\u003eiov NULL\n- WRITE commands: both allocated\n\nCVE-2026-23074:\nIn the Linux kernel, the following vulnerability has been resolved:\nnet/sched: Enforce that teql can only be used as root qdisc\nDesign intent of teql is that it is only supposed to be used as root qdisc.\nWe need to check for that constraint.\nAlthough not important, I will describe the scenario that unearthed this\nissue for the curious.\nGangMin Kim \u003ckm.kim1503@gmail.com\u003e managed to concot a scenario as follows:\nROOT qdisc 1:0 (QFQ)\n├── class 1:1 (weight=15, lmax=16384) netem with delay 6.4s\n└── class 1:2 (weight=1, lmax=1514) teql\nGangMin sends a packet which is enqueued to 1:1 (netem).\nAny invocation of dequeue by QFQ from this class will not return a packet\nuntil after 6.4s. In the meantime, a second packet is sent and it lands on\n1:2. teql's enqueue will return success and this will activate class 1:2.\nMain issue is that teql only updates the parent visible qlen (sch-\u003eq.qlen)\nat dequeue. Since QFQ will only call dequeue if peek succeeds (and teql's\npeek always returns NULL), dequeue will never be called and thus the qlen\nwill remain as 0. With that in mind, when GangMin updates 1:2's lmax value,\nthe qfq_change_class calls qfq_deact_rm_from_agg. Since the child qdisc's\nqlen was not incremented, qfq fails to deactivate the class, but still\nfrees its pointers from the aggregate. So when the first packet is\nrescheduled after 6.4 seconds (netem's delay), a dangling pointer is\naccessed causing GangMin's causing a UAF.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2022-50673",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2023-53762",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-38129",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:H"
+    },
+    {
+      "id": "CVE-2025-38248",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-38403",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2025-40064",
+      "cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+    },
+    {
+      "id": "CVE-2025-40135",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-40158",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-40168",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-40170",
+      "cvss3": "7.4/CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2025-40269",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:H"
+    },
+    {
+      "id": "CVE-2025-40304",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:H"
+    },
+    {
+      "id": "CVE-2025-68349",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2025-68800",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-22998",
+      "cvss3": "6.4/CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-23074",
+      "cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-abi-stablelists",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-cross-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-core",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-debug-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-doc",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-headers",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "kernel-tools-libs-devel",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    },
+    {
+      "name": "python3-perf",
+      "epoch": "0",
+      "version": "4.18.0",
+      "release": "553.107.1.0.1.an8"
+    }
+  ]
+}

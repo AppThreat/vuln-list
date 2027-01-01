@@ -1,0 +1,39 @@
+{
+  "id": "ANSA-2026:1458",
+  "title": "ANSA-2026:1458: libsoup3 security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-10-09",
+  "updated": "2026-10-09 10:39:29",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-15712:\nA heap buffer over-read vulnerability was discovered in libsoup's (versions: libsoup 3.0 to 3.7.0) HTTP/2 connection tracking framework. When the library processes an HTTP/2 GOAWAY frame, it improperly handles the \"Additional Debug Data\" payload by assuming the data stream is a safely NUL-terminated C-string. Because the parser lacks strict length-boundary verification before reading this data, a remote, unauthenticated attacker can intentionally send a malformed GOAWAY frame missing the appropriate null delimiter. This causes the library to read past the end of the allocated buffer, triggering an application crash that results in a denial of service (DoS), or potentially exposing fragments of memory contents.\n\nCVE-2026-85197:\nA flaw was found in libsoup. A malicious HTTP/2 server or a Man-in-the-Middle (MITM) attacker can exploit a heap use-after-free vulnerability in the HTTP/2 client implementation. This occurs when a GNOME application uploads a file using HTTP/2, and the server sends a GOAWAY frame while the file body is being read asynchronously. This can lead to memory corruption, potentially resulting in information disclosure or arbitrary code execution.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-15712",
+      "cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-85197",
+      "cvss3": "7.6/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "libsoup3",
+      "epoch": "0",
+      "version": "3.6.5",
+      "release": "17.an23"
+    },
+    {
+      "name": "libsoup3-devel",
+      "epoch": "0",
+      "version": "3.6.5",
+      "release": "17.an23"
+    },
+    {
+      "name": "libsoup3-doc",
+      "epoch": "0",
+      "version": "3.6.5",
+      "release": "17.an23"
+    }
+  ]
+}

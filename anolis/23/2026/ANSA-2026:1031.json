@@ -1,0 +1,69 @@
+{
+  "id": "ANSA-2026:1031",
+  "title": "ANSA-2026:1031: python-pillow security update (Important)",
+  "product": "Anolis 23",
+  "issued": "2026-07-24",
+  "updated": "2026-07-24 17:21:06",
+  "severity": "Important",
+  "description": "Package updates are available for Anolis 23 that fix the following vulnerabilities:\n\nCVE-2026-54059:\nPillow is a Python imaging library. Prior to 12.3.0, PIL/PcfFontFile.py _load_bitmaps() read glyph dimensions from the PCF METRICS section and passed them directly to Image.frombytes() without calling Image._decompression_bomb_check(), allowing crafted PCF font data to cause excessive memory allocation. This issue is fixed in version 12.3.0.\n\nCVE-2026-54060:\nPillow is a Python imaging library. Prior to 12.3.0, PIL/FontFile.py FontFile.compile() assembled per-glyph images into a combined bitmap with Image.new(\"1\", (xsize, ysize)) without calling Image._decompression_bomb_check(), allowing a font to trigger excessive allocation during conversion or saving. This issue is fixed in version 12.3.0.\n\nCVE-2026-55379:\nPillow is a Python imaging library. Prior to 12.3.0, PIL/BdfFontFile.py bdf_char() read the BBX width and height field from a BDF font file and passed attacker-controlled dimensions to Image.new() without calling Image._decompression_bomb_check(), bypassing Pillow's documented decompression bomb protection and allowing excessive memory allocation. This issue is fixed in version 12.3.0.\n\nCVE-2026-59197:\nPillow is a Python imaging library. Prior to 12.3.0, Pillow's public rank-filter API can trigger a native heap out-of-bounds write when given a very large odd filter size because ImageFilter.RankFilter.filter() calls image.expand(size // 2, size // 2) before rank-filter size validation and ImagingExpand() computes output dimensions with unchecked signed int arithmetic. This issue is fixed in version 12.3.0.\n\nCVE-2026-59204:\nPillow is a Python imaging library. From 8.2.0 through 12.2.0, src/libImaging/Jpeg2KDecode.c accumulates total_component_width across every tile in a JPEG2000 image instead of recomputing it per tile, allowing a crafted tiled JPEG2000 file to force substantially higher transient memory usage and trigger out-of-memory failures during decoding. This issue is fixed in version 12.3.0.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2026-54059",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-54060",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-55379",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2026-59197",
+      "cvss3": "8.2/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H"
+    },
+    {
+      "id": "CVE-2026-59204",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "python-pillow",
+      "epoch": "0",
+      "version": "12.3.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "python3-pillow",
+      "epoch": "0",
+      "version": "12.3.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "python3-pillow-devel",
+      "epoch": "0",
+      "version": "12.3.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "python3-pillow-doc",
+      "epoch": "0",
+      "version": "12.3.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "python3-pillow-qt",
+      "epoch": "0",
+      "version": "12.3.0",
+      "release": "1.an23"
+    },
+    {
+      "name": "python3-pillow-tk",
+      "epoch": "0",
+      "version": "12.3.0",
+      "release": "1.an23"
+    }
+  ]
+}

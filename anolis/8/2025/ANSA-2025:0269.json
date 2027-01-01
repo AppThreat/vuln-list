@@ -1,0 +1,213 @@
+{
+  "id": "ANSA-2025:0269",
+  "title": "ANSA-2025:0269: ruby:2.5 security update (Moderate)",
+  "product": "Anolis 8",
+  "issued": "2025-05-20",
+  "updated": "2025-05-20 16:47:26",
+  "severity": "Moderate",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2019-19012:\nAn integer overflow in the search_in_range function in regexec.c in Oniguruma 6.x before 6.9.4_rc2 leads to an out-of-bounds read, in which the offset of this read is under the control of an attacker. (This only affects the 32-bit compiled version). Remote attackers can cause a denial-of-service or information disclosure, or possibly have unspecified other impact, via a crafted regular expression.\n\nCVE-2021-43809:\n`Bundler` is a package for managing application dependencies in Ruby. In `bundler` versions before 2.2.33, when working with untrusted and apparently harmless `Gemfile`'s, it is not expected that they lead to execution of external code, unless that's explicit in the ruby code inside the `Gemfile` itself. However, if the `Gemfile` includes `gem` entries that use the `git` option with invalid, but seemingly harmless, values with a leading dash, this can be false. To handle dependencies that come from a Git repository instead of a registry, Bundler uses various commands, such as `git clone`. These commands are being constructed using user input (e.g. the repository URL). When building the commands, Bundler versions before 2.2.33 correctly avoid Command Injection vulnerabilities by passing an array of arguments instead of a command string. However, there is the possibility that a user input starts with a dash (`-`) and is therefore treated as an optional argument instead of a positional one. This can lead to Code Execution because some of the commands have options that can be leveraged to run arbitrary executables. Since this value comes from the `Gemfile` file, it can contain any character, including a leading dash.\nTo exploit this vulnerability, an attacker has to craft a directory containing a `Gemfile` file that declares a dependency that is located in a Git repository. This dependency has to have a Git URL in the form of `-u./payload`. This URL will be used to construct a Git clone command but will be interpreted as the upload-pack argument. Then this directory needs to be shared with the victim, who then needs to run a command that evaluates the Gemfile, such as `bundle lock`, inside.\nThis vulnerability can lead to Arbitrary Code Execution, which could potentially lead to the takeover of the system. However, the exploitability is very low, because it requires a lot of user interaction. Bundler 2.2.33 has patched this problem by inserting `--` as an argument before any positional arguments to those Git commands that were affected by this issue. Regardless of whether users can upgrade or not, they should review any untrustred `Gemfile`'s before running any `bundler` commands that may read them, since they can contain arbitrary ruby code.\n  ",
+  "cves": [
+    {
+      "id": "CVE-2019-19012",
+      "cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+      "id": "CVE-2021-43809",
+      "cvss3": "7.3/CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "ruby",
+      "epoch": "0",
+      "version": "2.5.9",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "ruby-devel",
+      "epoch": "0",
+      "version": "2.5.9",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "ruby-doc",
+      "epoch": "0",
+      "version": "2.5.9",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "ruby-irb",
+      "epoch": "0",
+      "version": "2.5.9",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "ruby-libs",
+      "epoch": "0",
+      "version": "2.5.9",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygem-abrt",
+      "epoch": "0",
+      "version": "0.3.0",
+      "release": "4.module+an8.7.0+10870+bafb2688"
+    },
+    {
+      "name": "rubygem-abrt-doc",
+      "epoch": "0",
+      "version": "0.3.0",
+      "release": "4.module+an8.7.0+10870+bafb2688"
+    },
+    {
+      "name": "rubygem-bigdecimal",
+      "epoch": "0",
+      "version": "1.3.4",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygem-bson",
+      "epoch": "0",
+      "version": "4.3.0",
+      "release": "2.module+an8.7.0+10870+bafb2688"
+    },
+    {
+      "name": "rubygem-bson-doc",
+      "epoch": "0",
+      "version": "4.3.0",
+      "release": "2.module+an8.7.0+10870+bafb2688"
+    },
+    {
+      "name": "rubygem-bundler",
+      "epoch": "0",
+      "version": "1.16.1",
+      "release": "5.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygem-bundler-doc",
+      "epoch": "0",
+      "version": "1.16.1",
+      "release": "5.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygem-did_you_mean",
+      "epoch": "0",
+      "version": "1.2.0",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygem-io-console",
+      "epoch": "0",
+      "version": "0.4.6",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygem-json",
+      "epoch": "0",
+      "version": "2.1.0",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygem-minitest",
+      "epoch": "0",
+      "version": "5.10.3",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygem-mongo",
+      "epoch": "0",
+      "version": "2.5.1",
+      "release": "2.module+an8.7.0+10870+bafb2688"
+    },
+    {
+      "name": "rubygem-mongo-doc",
+      "epoch": "0",
+      "version": "2.5.1",
+      "release": "2.module+an8.7.0+10870+bafb2688"
+    },
+    {
+      "name": "rubygem-mysql2",
+      "epoch": "0",
+      "version": "0.4.10",
+      "release": "4.module+an8.7.0+10870+bafb2688"
+    },
+    {
+      "name": "rubygem-mysql2-doc",
+      "epoch": "0",
+      "version": "0.4.10",
+      "release": "4.module+an8.7.0+10870+bafb2688"
+    },
+    {
+      "name": "rubygem-net-telnet",
+      "epoch": "0",
+      "version": "0.1.1",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygem-openssl",
+      "epoch": "0",
+      "version": "2.1.2",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygem-pg",
+      "epoch": "0",
+      "version": "1.0.0",
+      "release": "3.0.1.module+an8.9.0+11145+17291727"
+    },
+    {
+      "name": "rubygem-pg-doc",
+      "epoch": "0",
+      "version": "1.0.0",
+      "release": "3.0.1.module+an8.9.0+11145+17291727"
+    },
+    {
+      "name": "rubygem-power_assert",
+      "epoch": "0",
+      "version": "1.1.1",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygem-psych",
+      "epoch": "0",
+      "version": "3.0.2",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygem-rake",
+      "epoch": "0",
+      "version": "12.3.3",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygem-rdoc",
+      "epoch": "0",
+      "version": "6.0.1.1",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygem-test-unit",
+      "epoch": "0",
+      "version": "3.2.7",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygem-xmlrpc",
+      "epoch": "0",
+      "version": "0.3.0",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygems",
+      "epoch": "0",
+      "version": "2.7.6.3",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    },
+    {
+      "name": "rubygems-devel",
+      "epoch": "0",
+      "version": "2.7.6.3",
+      "release": "114.0.1.module+an8.10.0+11315+eaab931c"
+    }
+  ]
+}

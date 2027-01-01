@@ -1,0 +1,82 @@
+{
+  "id": "ANSA-2023:0330",
+  "title": "ANSA-2023:0330: go-toolset:an8 security update (Critical)",
+  "product": "Anolis 8",
+  "issued": "2023-07-01",
+  "updated": "2023-07-01 16:34:29",
+  "severity": "Critical",
+  "description": "Package updates are available for Anolis 8 that fix the following vulnerabilities:\n\nCVE-2023-29402:\nThe go command may generate unexpected code at build time when using cgo. This may result in unexpected behavior when running a go program which uses cgo. This may occur when running an untrusted module which contains directories with newline characters in their names. Modules which are retrieved using the go command, i.e. via \"go get\", are not affected (modules retrieved using GOPATH-mode, i.e. GO111MODULE=off, may be affected).\n\nCVE-2023-29403:\nOn Unix platforms, the Go runtime does not behave differently when a binary is run with the setuid/setgid bits. This can be dangerous in certain cases, such as when dumping memory state, or assuming the status of standard i/o file descriptors. If a setuid/setgid binary is executed with standard I/O file descriptors closed, opening any files can result in unexpected content being read or written with elevated privileges. Similarly, if a setuid/setgid program is terminated, either via panic or signal, it may leak the contents of its registers.\n\nCVE-2023-29404:\nThe go command may execute arbitrary code at build time when using cgo. This may occur when running \"go get\" on a malicious module, or when running any other command which builds untrusted code. This is can by triggered by linker flags, specified via a \"#cgo LDFLAGS\" directive. The arguments for a number of flags which are non-optional are incorrectly considered optional, allowing disallowed flags to be smuggled through the LDFLAGS sanitization. This affects usage of both the gc and gccgo compilers.\n\nCVE-2023-29405:\nThe go command may execute arbitrary code at build time when using cgo. This may occur when running \"go get\" on a malicious module, or when running any other command which builds untrusted code. This is can by triggered by linker flags, specified via a \"#cgo LDFLAGS\" directive. Flags containing embedded spaces are mishandled, allowing disallowed flags to be smuggled through the LDFLAGS sanitization by including them in the argument of another flag. This only affects usage of the gccgo compiler.",
+  "cves": [
+    {
+      "id": "CVE-2023-29402",
+      "cvss3": "9.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2023-29403",
+      "cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2023-29404",
+      "cvss3": "9.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2023-29405",
+      "cvss3": "9.8/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "packages": [
+    {
+      "name": "delve",
+      "version": "1.9.1",
+      "release": "1.0.1.module+an8.7.0+11037+4596e89c"
+    },
+    {
+      "name": "go-toolset",
+      "epoch": "0",
+      "version": "1.19.10",
+      "release": "1.module+an8.8.0+11070+b9460bea"
+    },
+    {
+      "name": "golang",
+      "epoch": "0",
+      "version": "1.19.10",
+      "release": "1.0.1.module+an8.8.0+11070+b9460bea"
+    },
+    {
+      "name": "golang-bin",
+      "epoch": "0",
+      "version": "1.19.10",
+      "release": "1.0.1.module+an8.8.0+11070+b9460bea"
+    },
+    {
+      "name": "golang-docs",
+      "epoch": "0",
+      "version": "1.19.10",
+      "release": "1.0.1.module+an8.8.0+11070+b9460bea"
+    },
+    {
+      "name": "golang-misc",
+      "epoch": "0",
+      "version": "1.19.10",
+      "release": "1.0.1.module+an8.8.0+11070+b9460bea"
+    },
+    {
+      "name": "golang-race",
+      "epoch": "0",
+      "version": "1.19.10",
+      "release": "1.0.1.module+an8.8.0+11070+b9460bea"
+    },
+    {
+      "name": "golang-src",
+      "epoch": "0",
+      "version": "1.19.10",
+      "release": "1.0.1.module+an8.8.0+11070+b9460bea"
+    },
+    {
+      "name": "golang-tests",
+      "epoch": "0",
+      "version": "1.19.10",
+      "release": "1.0.1.module+an8.8.0+11070+b9460bea"
+    }
+  ]
+}
